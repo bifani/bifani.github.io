@@ -1,7 +1,8 @@
 ---
 title: "Enterprise Multi-agent Systems"
 description: "Financial services · Generative AI"
-date: 2026-11-04
+employer: "BIP xTech"
+weight: 10
 ---
 
 **Sector:** Financial services
