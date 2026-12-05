@@ -1,7 +1,8 @@
 ---
 title: "Public Health Analytics"
 description: "Healthcare · Statistical modelling"
-date: 2026-10-30
+employer: "Methods Analytics"
+weight: 10
 ---
 
 **Sector:** Public health
