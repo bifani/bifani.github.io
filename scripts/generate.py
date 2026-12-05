@@ -23,11 +23,15 @@ SYMBOLS = {
     "⁰": r"\ensuremath{^{0}}", "⁺": r"\ensuremath{^{+}}",
     "⁻": r"\ensuremath{^{-}}", "ℓ": r"\ensuremath{\ell}",
     "→": r"\ensuremath{\to}",
+    "±": r"\ensuremath{^{\pm}}", "π": r"\ensuremath{\pi}",
+    "γ": r"\ensuremath{\gamma}",
 }
 
 
 def tex(value):
     value = str(value)
+    if "√s" in value:
+        return r"\ensuremath{\sqrt{s}}".join(tex(part) for part in value.split("√s"))
     if "K*⁰" in value:
         return r"\ensuremath{K^{*0}}".join(tex(part) for part in value.split("K*⁰"))
     return "".join(TEX_CHARS.get(ch, SYMBOLS.get(ch, ch)) for ch in str(value))

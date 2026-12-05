@@ -110,3 +110,9 @@ def test_tex_escaping():
 def test_scientific_publication_markup(generated):
     assert r"K\*⁰" in generated["hugo/content/research.md"]
     assert r"K^{*0}" in generated[CV]
+
+
+def test_publication_doi_links(generated):
+    for doi in ("10.1016/j.physletb.2014.01.038", "10.1007/JHEP06(2012)058"):
+        assert "https://doi.org/" + doi in generated["hugo/content/research.md"]
+        assert "https://doi.org/" + doi in generated[CV]

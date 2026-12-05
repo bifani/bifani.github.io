@@ -549,6 +549,10 @@
               "year": {
                 "type": "integer",
                 "minimum": 1900
+              },
+              "doi": {
+                "type": "string",
+                "pattern": "^10\\.[0-9]{4,9}/[^\\s]+$"
               }
             },
             "required": [
