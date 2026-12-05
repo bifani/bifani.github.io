@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <div class="post">
+    <div class="post__content">
+      <h1>Selected Projects</h1>
+      <p>Selected AI, machine learning, analytics and software engineering projects, grouped by employer. Client names are omitted for confidentiality.</p>
+      {{ $pages := .RegularPages }}
+      {{ range slice "BIP xTech" "Intellera Consulting" "Methods Analytics" }}
+        {{ $employer := . }}
+        <h2>{{ $employer }}</h2>
+        <ul class="project-list">
+          {{ range (where $pages "Params.employer" $employer).ByWeight }}
+            <li>
+              <a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a>
+              {{ with .Description }}<br><small>{{ . }}</small>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}

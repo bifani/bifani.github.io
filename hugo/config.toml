@@ -12,14 +12,15 @@ enableRobotsTXT = true
 [params]
   title = "Simone Bifani"
   author = "Simone Bifani"
-  description = "Senior Data Scientist | PhD in Physics"
+  description = "Senior Data Scientist & Team Leader\nMachine Learning & Generative AI\nPhD in Physics"
   profilePicture = "images/profile2.jpg"
-  keywords = ""
+  keywords = "Data Science, Generative AI, Machine Learning, AI Engineering, Technical Leadership"
   favicon = "favicons/favicon.ico"
-  customCss = []
+  customCss = ["css/responsive.css"]
+  contentratio = 0.7
   customJs = []
   mainSections = ["home"]
-  images = [""]
+  images = ["images/profile2.jpg"]
 
 
 ## Math settings
@@ -65,21 +66,42 @@ enableRobotsTXT = true
 ## Menu settings
 
 [menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 100
 
   [[menu.main]]
     name = "About Me"
-#   identifier = "about"
     url = "/about/"
-    weight = 100
+    weight = 200
 
-#   [[menu.main]]
-#     name = "My Projects"
-#     identifier = "projects"
-#     url = "/projects/"
-#     weight = 200
+  [[menu.main]]
+    name = "Experience"
+    url = "/experience/"
+    weight = 300
+
+  [[menu.main]]
+    name = "Projects"
+    url = "/projects/"
+    weight = 400
+
+  [[menu.main]]
+    name = "Technical Skills"
+    url = "/expertise/"
+    weight = 500
+
+  [[menu.main]]
+    name = "Research"
+    url = "/research/"
+    weight = 600
+
+  [[menu.main]]
+    name = "Qualifications"
+    url = "/qualifications/"
+    weight = 700
 
   [[menu.main]]
     name = "Photo Gallery"
-    identifier = "photogallery"
     url = "https://bifani.github.io/photogallery/"
-    weight = 300
+    weight = 800
