@@ -1,7 +1,8 @@
 ---
 title: "Automated Predictive Modelling"
 description: "Financial services · Machine Learning"
-date: 2026-10-31
+employer: "BIP xTech"
+weight: 50
 ---
 
 **Sector:** Financial services
