@@ -359,10 +359,6 @@
       name: "linting"
       short: "linting"
     -
-      id: "pre-commit-hooks"
-      name: "pre-commit hooks"
-      short: "pre-commit hooks"
-    -
       id: "github-copilot"
       name: "GitHub Copilot"
       short: "GitHub Copilot"
@@ -415,10 +411,6 @@
       name: "Power BI"
       short: "Power BI"
     -
-      id: "matplotlib"
-      name: "Matplotlib"
-      short: "Matplotlib"
-    -
       id: "jira"
       name: "Jira"
       short: "Jira"
@@ -426,10 +418,6 @@
       id: "confluence"
       name: "Confluence"
       short: "Confluence"
-    -
-      id: "slack"
-      name: "Slack"
-      short: "Slack"
     -
       id: "latex"
       name: "LaTeX"

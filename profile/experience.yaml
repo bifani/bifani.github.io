@@ -56,8 +56,8 @@
       start: "2022-03"
       end: "2022-08"
       direct_reports: 2
-      cv_bullets: ["Designed and implemented an intelligent agent and reinforcement learning environment for network security in the defence sector.","Promoted version control workflows, code review, CI/CD, unit testing, linting and pre-commit hooks; managed and mentored [[methods_senior_team_size]] Data Scientists.","Won the company's inaugural hackathon with a prototype dashboard monitoring student vaccination rates across UK universities."]
-      web_bullets: ["Built an intelligent agent and reinforcement learning environment for network security.","Promoted Git workflows, code review, CI/CD, unit testing, linting and pre-commit hooks.","Mentored [[methods_senior_team_size]] Data Scientists; won an internal hackathon with a vaccination monitoring dashboard."]
+      cv_bullets: ["Designed and implemented an intelligent agent and reinforcement learning environment for network security in the defence sector.","Promoted version control workflows, code review, CI/CD, unit testing and linting; managed and mentored [[methods_senior_team_size]] Data Scientists.","Won the company's inaugural hackathon with a prototype dashboard monitoring student vaccination rates across UK universities."]
+      web_bullets: ["Built an intelligent agent and reinforcement learning environment for network security.","Promoted Git workflows, code review, CI/CD, unit testing and linting.","Mentored [[methods_senior_team_size]] Data Scientists; won an internal hackathon with a vaccination monitoring dashboard."]
     -
       id: "methods-ds"
       title: "Data Scientist"

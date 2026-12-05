@@ -209,7 +209,7 @@
   title: "Software Engineering Best Practices"
   industry: "Internal engineering"
   weight: 40
-  web_description: "Promoted Git workflows, code review, CI/CD, unit testing, linting and pre-commit hooks."
+  web_description: "Promoted Git workflows, code review, CI/CD, unit testing and linting."
   technologies: ["python","git","github-actions"]
   agents_range: null
   assistants_count: null
