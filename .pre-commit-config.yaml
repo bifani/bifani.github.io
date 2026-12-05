@@ -3,18 +3,18 @@ repos:
     hooks:
       - id: profile-validation
         name: Validate canonical public profile
-        entry: python -m scripts.validate_profile
+        entry: uv run --locked python -m scripts.validate_profile
         language: system
         pass_filenames: false
         files: ^(profile/|scripts/validate_profile.py)
       - id: profile-tests
         name: Profile and generation tests
-        entry: python -m pytest -q
+        entry: uv run --locked python -m pytest -q
         language: system
         pass_filenames: false
         files: ^(profile/|scripts/|templates/|tests/)
       - id: ruff
         name: Ruff lint
-        entry: python -m ruff check
+        entry: uv run --locked python -m ruff check
         language: system
         types: [python]

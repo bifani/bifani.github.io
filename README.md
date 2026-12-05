@@ -19,23 +19,24 @@ recorded additional technologies.
 
 ## Local development (Linux / WSL)
 
-Use Python 3.11 or 3.12 and Hugo Extended 0.125.5. The CI runs on Ubuntu 24.04;
+Use uv 0.11, Python 3.11 or 3.12 (3.12 selected by `.python-version`) and Hugo Extended 0.125.5. The CI runs on Ubuntu 24.04;
 TeX Live packages are installed from the distribution repositories.
 
 ```sh
 git submodule update --init hugo/themes/anatole
 sudo apt-get update
 sudo apt-get install -y --no-install-recommends make latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra poppler-utils
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-make validate-profile
-make test
+uv sync --locked
+make check
 make preview
 ```
 
 Open http://localhost:1313/. Install Hugo Extended from its official v0.125.5
 release if it is not already available.
+
+## Dependency management
+
+`pyproject.toml` declares runtime and development dependencies; `uv.lock` records their complete resolution. CI and Makefile targets use locked environments. To intentionally update dependencies, run `uv lock --upgrade-package PACKAGE`, then `uv sync --locked`, `make check` and review the lockfile diff. Do not edit the lockfile by hand.
 
 ## Build targets
 
@@ -73,4 +74,4 @@ https://github.com/bifani/photogallery.
 
 ## Quality checks
 
-Run `make check` for schema validation, tests and Ruff lint. Install pre-commit separately and run `pre-commit install` with the project virtual environment active. CI also checks published PDF content and annotations, internal resources and responsive browser rendering. External credential validation is manual; a reachable page alone is not proof of certificate ownership.
+Run `make check` for lockfile verification, schema validation, tests and Ruff lint. Run `uv run --locked pre-commit install` to install local hooks. Install Chromium with `uv run --locked python -m playwright install chromium` before running browser QA. CI also checks published PDF content and annotations, internal resources and responsive browser rendering. External credential validation is manual; a reachable page alone is not proof of certificate ownership.

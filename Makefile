@@ -1,4 +1,5 @@
-PYTHON ?= python3
+UV ?= uv
+PYTHON ?= $(UV) run --locked python
 HUGO ?= hugo
 LATEXMK ?= latexmk
 PDF_NAME := Simone_Bifani_CV.pdf
@@ -49,8 +50,14 @@ clean:
 	rm -rf cv/build hugo/public hugo/resources/_gen preview
 	rm -f $(SITE_PDF)
 
-.PHONY: check lint
-check: validate-profile test lint
+.PHONY: check lint sync lock-check
+sync:
+	$(UV) sync --locked
+
+lock-check:
+	$(UV) lock --check
+
+check: lock-check validate-profile test lint
 
 lint:
 	$(PYTHON) -m ruff check scripts tests
