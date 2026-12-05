@@ -1,0 +1,65 @@
+# {{ marker }}
+baseURL = {{ personal.links.website | toml_string }}
+languageCode = "en-us"
+title = {{ personal.name | toml_string }}
+theme = "anatole"
+summarylength = 10
+enableEmoji = true
+enableRobotsTXT = true
+
+[params]
+  title = {{ personal.name | toml_string }}
+  author = {{ personal.name | toml_string }}
+  description = {{ ([personal.title, personal.sidebar_specialisation, education[0].title] | join('\n')) | toml_string }}
+  profilePicture = "images/profile2.jpg"
+  keywords = "Data Science, Generative AI, Machine Learning, AI Engineering, Technical Leadership"
+  favicon = "favicons/"
+  customCss = ["css/responsive.css"]
+  contentratio = 0.7
+  customJs = []
+  mainSections = ["home"]
+  images = ["images/profile2.jpg"]
+  profileEmployers = {{ experience | map(attribute='company') | list | toml_string }}
+
+  [params.math]
+    enable = false
+    use = "katex"
+
+  [[params.socialIcons]]
+    icon = "fab fa-linkedin"
+    title = "LinkedIn"
+    url = {{ personal.links.linkedin | toml_string }}
+
+  [[params.socialIcons]]
+    icon = "fab fa-github"
+    title = "GitHub"
+    url = {{ personal.links.github | toml_string }}
+
+  [[params.socialIcons]]
+    icon = "fab fa-instagram"
+    title = "Instagram"
+    url = "https://www.instagram.com/tadayuki79"
+
+  [[params.socialIcons]]
+    icon = "fab fa-twitter"
+    title = "Twitter"
+    url = "https://twitter.com/tadayuki79"
+
+[menu]
+{% for label, url in [
+  ('Home', '/'),
+  ('About Me', '/about/'),
+  ('Experience', '/experience/'),
+  ('Projects', '/projects/'),
+  ('Technical Skills', '/expertise/'),
+  ('Research', '/research/'),
+  ('Qualifications', '/qualifications/'),
+  ('CV', '/cv/'),
+  ('Photo Gallery', 'https://bifani.github.io/photogallery/')
+] %}
+  [[menu.main]]
+    name = {{ label | toml_string }}
+    url = {{ url | toml_string }}
+    weight = {{ loop.index * 100 }}
+
+{% endfor %}

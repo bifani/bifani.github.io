@@ -71,6 +71,8 @@ def facts(profile):
     if assistants is None:
         raise ValueError("public-assistants requires assistants_count")
     result = {
+        "professional_title": profile["personal"]["title"].replace(" & ", " and "),
+        "degree_title": profile["education"][0]["title"],
         "years_experience": profile["personal"]["years_experience"],
         "bip_team_size": roles["bip-team-leader"]["direct_reports"],
         "intellera_team_size": roles["intellera-manager"]["direct_reports"],

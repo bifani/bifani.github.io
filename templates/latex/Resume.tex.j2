@@ -1,0 +1,130 @@
+% ((( marker )))
+% !TeX program = pdflatex
+% Canonical content: profile/*.yaml. Layout derived from the approved CV v7.
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage[margin=1.8cm,bottom=2cm]{geometry}
+\usepackage{microtype,enumitem,titlesec,fancyhdr,xcolor,hyperref}
+\usepackage{tcolorbox,lastpage,array}
+\definecolor{navy}{HTML}{213D59}
+\definecolor{muted}{HTML}{536474}
+\definecolor{wash}{HTML}{EAF0F5}
+\definecolor{ink}{HTML}{292F36}
+\color{ink}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{colorlinks=true,urlcolor=navy,pdftitle={((( personal.name|tex ))) - CV},pdfauthor={((( personal.name|tex )))}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=1pt,topsep=1pt,parsep=0pt,partopsep=0pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0pt}{}[\vspace{1pt}\color{navy!45}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\small\color{muted} ((( personal.name|upper|tex ))), ((( personal.degree|tex ))) \enspace/\enspace CURRICULUM VITAE}
+\fancyfoot[R]{\small\color{muted} 0\thepage\ / 0\pageref*{LastPage}}
+\setlength{\footskip}{25pt}
+\newcommand{\employer}[3]{\par\addvspace{5pt}{\large\bfseries\color{navy}#1}\hfill{\small\color{muted}#3}\\[-1pt]{\small\color{muted}#2}\par}
+\newcommand{\position}[2]{\textbf{#1}\hfill{\small\color{muted}#2}\par}
+\newcommand{\skill}[2]{{\color{navy}\textbf{#1:}} #2\par}
+\newcommand{\techstack}[1]{\begin{tcolorbox}[colback=wash,colframe=wash,boxrule=0pt,arc=0pt,left=5pt,right=5pt,top=2pt,bottom=2pt,boxsep=1pt,before skip=3pt,after skip=3pt,leftrule=2pt,colframe=navy!75]\small{\color{navy}\textbf{Technology Stack:}} #1\end{tcolorbox}}
+\newcommand{\scholar}{\href{((( personal.links.scholar|tex_url )))}{Google Scholar}}
+% Private contact values are never rendered by Jinja or loaded in public mode.
+\newcommand{\privatephone}{}
+\newcommand{\privateemail}{}
+\ifdefined\PrivateCV
+  \InputIfFileExists{personal.local.tex}{}{\PackageError{resume}{Missing personal.local.tex}{Copy personal.example.tex and fill in local contact fields.}}
+\fi
+\begin{document}
+{\color{navy}\rule{\linewidth}{2.8pt}}\par\vspace{4pt}
+{\fontsize{29}{31}\selectfont\bfseries\color{navy} ((( personal.name|tex )))}{\large\color{muted}, ((( personal.degree|tex )))}\par
+{\Large\bfseries ((( personal.title|tex )))}\par
+\textbf{((* for item in personal.tagline *))((( item|tex )))((* if not loop.last *)) \textbar{} ((* endif *))((* endfor *))}\par
+{\small ((( personal.location|tex )))%
+\ifdefined\PrivateCV
+  \ifx\privatephone\empty\else\ \textbar{} \privatephone\fi
+  \ifx\privateemail\empty\else\ \textbar{} \privateemail\fi
+\fi
+\\
+\href{((( personal.links.linkedin|tex_url )))}{LinkedIn} \textbar{} \href{((( personal.links.website|tex_url )))}{Personal website} \textbar{} \scholar}
+\par\vspace{5pt}
+\section*{Professional Summary}
+((( resolve(personal.cv_summary)|tex )))
+\section*{Core Expertise}
+\small
+((* for item in personal.core *))
+\skill{((( item.label|tex )))}{((( item.text|tex )))}
+((* endfor *))
+\skill{Industry Experience}{((( personal.industry|tex )))}
+\normalsize
+\section*{Professional Experience}
+((* for employer in experience *))
+((* if loop.index == 2 *))
+\newpage
+\section*{Professional Experience (continued)}
+((* endif *))
+\employer{((( employer.company|tex )))((* if employer.cv_company_suffix *)) -- ((( employer.cv_company_suffix|tex )))((* endif *))}{((( employer.location|tex )))}{((( dates(employer)|tex )))}
+((* for role in employer.roles *))
+\position{((( role.title|tex )))}{((* if employer.roles|length > 1 *))((( dates(role)|tex )))((* endif *))}
+\begin{itemize}[label=\textcolor{navy}{\textbullet}]
+((* for bullet in role.cv_bullets *))
+\item ((( resolve(bullet)|tex )))
+((* endfor *))
+\end{itemize}
+((* endfor *))
+\techstack{((* for group in stack_groups(employer) *))((* if group.label *))\textbf{((( group.label|tex ))):} ((* endif *))((( group.text|tex ))).((* if not loop.last *)) ((* endif *))((* endfor *))}
+((* endfor *))
+\section*{Research Experience}
+((* for item in research.appointments *))
+((* if item.compact *))
+\textbf{((( item.institution|tex ))), ((( item.location|tex )))} ((( dates(item)|tex ))): ((( item.title|tex ))); ((( item.cv_bullets[0]|tex )))\par
+((* else *))
+\employer{((( item.institution|tex )))}{((( item.location|tex )))}{((( dates(item)|tex )))}
+\position{((( academic_roles(item)|tex )))}{}
+((* if item.cv_bullets|length > 1 *))
+\begin{itemize}[label=\textcolor{navy}{\textbullet}]
+((* for bullet in item.cv_bullets *))
+\item ((( resolve(bullet)|tex )))
+((* endfor *))
+\end{itemize}
+((* else *))
+((( resolve(item.cv_bullets[0])|tex )))
+((* endif *))
+\techstack{((( names(item.stack)|tex ))).}
+((* endif *))
+((* endfor *))
+\newpage
+\section*{Technical Skills}
+\small
+((* for group in skills *))
+\skill{((( group.label|tex )))}{((( cv_skill_text(group)|tex ))).}
+((* endfor *))
+\normalsize
+\section*{Education}
+((* for item in education *))
+\position{((( item.title|tex ))) -- ((( item.institution|tex )))}{((( dates(item)|tex )))}
+((* endfor *))
+\section*{Certifications}
+\small
+((* for group in cert_groups *))
+\skill{((( group.issuer|tex )))}{((* for cert in group['items'] *))\href{((( cert.url|tex_url )))}{((( cert.name|tex )))}((* if not loop.last *)); ((* endif *))((* endfor *)).}
+((* endfor *))
+\normalsize
+\section*{Research Achievements \& Academic Recognition}
+\small
+\textbf{Italian National Scientific Qualification:} ((( research.qualification|tex )))\par
+\textbf{Selected fellowships:} ((* for item in research.fellowships *))((( item.name|tex ))) {(}((( item.period|tex ))){)}((* if not loop.last *)); ((* endif *))((* endfor *)).\par
+\textbf{Publications:} Author and co-author of over ((( research.publications_count ))) peer-reviewed publications; international conference speaker and workshop organiser. Full record: \scholar.
+\par\textbf{Selected publications}
+\begin{itemize}[label=\textcolor{navy}{\textbullet}]
+((* for publication in research.publications *))
+\item ((( publication.title|tex ))). \textit{((( publication.journal|tex )))} {(}((( publication.year ))){)}.
+((* endfor *))
+\end{itemize}
+\normalsize
+\section*{Languages}
+((* for language in languages *))((( language.name|tex ))) {(}((( language.proficiency|tex ))){)}((* if not loop.last *)) \textbar{} ((* endif *))((* endfor *)).
+\end{document}

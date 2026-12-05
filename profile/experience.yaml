@@ -1,7 +1,7 @@
 -
   id: "bip"
   company: "BIP xTech"
-  cv_company: "BIP xTech – Business Integration Partners"
+  cv_company_suffix: "Business Integration Partners"
   location: "Rome, Italy"
   start: "2023-06"
   end: null
@@ -27,7 +27,7 @@
 -
   id: "intellera"
   company: "Intellera Consulting"
-  cv_company: "Intellera Consulting"
+  cv_company_suffix: null
   location: "Rome, Italy"
   start: "2022-09"
   end: "2023-04"
@@ -45,7 +45,7 @@
 -
   id: "methods"
   company: "Methods Analytics"
-  cv_company: "Methods Analytics"
+  cv_company_suffix: null
   location: "Bristol, United Kingdom"
   start: "2021-01"
   end: "2022-08"

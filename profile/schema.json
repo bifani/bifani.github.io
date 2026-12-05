@@ -25,13 +25,6 @@
             "minLength": 1
           }
         },
-        "sidebar_tagline": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
         "location": {
           "type": "string",
           "minLength": 1
@@ -104,6 +97,10 @@
             ],
             "additionalProperties": false
           }
+        },
+        "sidebar_specialisation": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [
@@ -111,7 +108,6 @@
         "degree",
         "title",
         "tagline",
-        "sidebar_tagline",
         "location",
         "years_experience",
         "links",
@@ -119,7 +115,8 @@
         "cv_summary",
         "web_home",
         "web_about",
-        "core"
+        "core",
+        "sidebar_specialisation"
       ],
       "additionalProperties": false
     },
@@ -133,10 +130,6 @@
             "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           },
           "company": {
-            "type": "string",
-            "minLength": 1
-          },
-          "cv_company": {
             "type": "string",
             "minLength": 1
           },
@@ -240,18 +233,29 @@
               "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
             },
             "uniqueItems": true
+          },
+          "cv_company_suffix": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
           "id",
           "company",
-          "cv_company",
           "location",
           "start",
           "end",
           "roles",
           "stack_order",
-          "additional_technologies"
+          "additional_technologies",
+          "cv_company_suffix"
         ],
         "additionalProperties": false
       }

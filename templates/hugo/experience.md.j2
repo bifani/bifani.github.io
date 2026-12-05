@@ -1,0 +1,15 @@
+{% for employer in experience %}
+## {{ employer.company }} — {{ employer.location }}
+
+{% for role in employer.roles %}
+**{{ role.title }} | {{ dates(role) }}**
+
+{% for bullet in role.web_bullets %}
+- {{ resolve(bullet) }}
+{% endfor %}
+
+{% endfor %}
+**Technology stack:** {{ stack(employer) }}.
+
+{% endfor %}
+For my earlier scientific career, see [Research](/research/).

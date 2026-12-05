@@ -1,0 +1,6 @@
+{% for group in skills %}
+## {{ group.label }}
+
+{{ group['items'] | map(attribute='name') | join(', ') }}.
+
+{% endfor %}
