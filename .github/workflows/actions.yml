@@ -2,7 +2,9 @@ name: Publish GitHub Pages
 
 on:
   pull_request:
-    branches: [master]
+    branches:
+      - master
+      - feature/professional-website-refresh
   push:
     branches: [master]
   workflow_dispatch:
@@ -15,14 +17,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  hugo:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Initialise Anatole
         run: git submodule update --init hugo/themes/anatole
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
       - name: Install Hugo
         env:
           HUGO_VERSION: '0.125.5'
@@ -31,30 +42,80 @@ jobs:
           tar -xzf /tmp/hugo.tar.gz -C /tmp hugo
           sudo install /tmp/hugo /usr/local/bin/hugo
           hugo version
-      - name: Build
-        working-directory: hugo
-        run: hugo --cleanDestinationDir
-      - name: Validate generated pages
+      - name: Install LaTeX and PDF utilities
         run: |
-          for page in index.html about/index.html experience/index.html projects/index.html expertise/index.html research/index.html qualifications/index.html; do
-            test -s "hugo/public/$page"
-          done
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra poppler-utils
+          pdflatex --version
+          latexmk -v
+      - name: Validate canonical profile and generation
+        run: |
+          make validate-profile PYTHON=python
+          make test PYTHON=python
+          test -z "$(git ls-files cv/personal.local.tex cv/build hugo/static/documents/Simone_Bifani_CV.pdf)"
+          git check-ignore cv/personal.local.tex cv/build/private/Simone_Bifani_CV_private.pdf
+      - name: Test public and private compilation using synthetic contacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e cv/personal.local.tex
+          trap 'rm -f cv/personal.local.tex; rm -rf cv/build/private; rm -f /tmp/cv-public.txt /tmp/cv-private.txt' EXIT
+          printf '%s\n' '\renewcommand{\privatephone}{PRIVATEPHONEFIXTURE}' '\renewcommand{\privateemail}{private-fixture@example.invalid}' > cv/personal.local.tex
+          make cv-public PYTHON=python
+          pdftotext cv/build/public/Simone_Bifani_CV.pdf /tmp/cv-public.txt
+          if grep -F -e PRIVATEPHONEFIXTURE -e private-fixture@example.invalid /tmp/cv-public.txt; then
+            echo "Private fixture leaked into the public CV" >&2
+            exit 1
+          fi
+          test "$(pdfinfo cv/build/public/Simone_Bifani_CV.pdf | awk '/^Pages:/ {print $2}')" = 3
+          make cv-private PYTHON=python
+          pdftotext cv/build/private/Simone_Bifani_CV_private.pdf /tmp/cv-private.txt
+          grep -Fq PRIVATEPHONEFIXTURE /tmp/cv-private.txt
+          grep -Fq private-fixture@example.invalid /tmp/cv-private.txt
+      - name: Build website and public CV
+        run: make website PYTHON=python
       - name: Build local preview
-        if: github.event_name == 'pull_request'
-        working-directory: hugo
-        run: hugo --baseURL http://localhost:8000/ --destination ../preview --cleanDestinationDir
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: make preview-build PYTHON=python
       - name: Upload website preview
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: website-preview
           path: preview/
           if-no-files-found: error
           retention-days: 14
-      - name: Deploy
+      - name: Upload public CV
+        uses: actions/upload-artifact@v4
+        with:
+          name: curriculum-vitae
+          path: cv/build/public/Simone_Bifani_CV.pdf
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload deployment site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-site
+          path: hugo/public/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pages-site
+          path: site/
+      - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: hugo/public
+          folder: site/
           clean: true
