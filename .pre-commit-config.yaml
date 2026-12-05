@@ -1,14 +1,20 @@
 repos:
-
-  - repo: 'https://github.com/pre-commit/pre-commit-hooks'
-    rev: v4.4.0
+  - repo: local
     hooks:
-      - id: check-merge-conflict
-      - id: check-symlinks
-      - id: check-json
-      - id: check-xml
-      - id: check-yaml
-      - id: destroyed-symlinks
-      - id: end-of-file-fixer
-      - id: mixed-line-ending
-        args: ['--fix=lf']
+      - id: profile-validation
+        name: Validate canonical public profile
+        entry: uv run --locked python -m scripts.validate_profile
+        language: system
+        pass_filenames: false
+        files: ^(profile/|scripts/validate_profile.py)
+      - id: profile-tests
+        name: Profile and generation tests
+        entry: uv run --locked python -m pytest -q
+        language: system
+        pass_filenames: false
+        files: ^(profile/|scripts/|templates/|tests/)
+      - id: ruff
+        name: Ruff lint
+        entry: uv run --locked python -m ruff check
+        language: system
+        types: [python]

@@ -2,7 +2,9 @@ name: Publish GitHub Pages
 
 on:
   pull_request:
-    branches: [master]
+    branches:
+      - master
+      - feature/professional-website-refresh
   push:
     branches: [master]
   workflow_dispatch:
@@ -15,14 +17,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  hugo:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Initialise Anatole
         run: git submodule update --init hugo/themes/anatole
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.11.0'
+          enable-cache: true
+      - name: Synchronise locked Python environment
+        run: |
+          uv --version
+          uv lock --check
+          uv sync --locked --python 3.12
+          uv run --locked python --version
       - name: Install Hugo
         env:
           HUGO_VERSION: '0.125.5'
@@ -31,30 +49,95 @@ jobs:
           tar -xzf /tmp/hugo.tar.gz -C /tmp hugo
           sudo install /tmp/hugo /usr/local/bin/hugo
           hugo version
-      - name: Build
-        working-directory: hugo
-        run: hugo --cleanDestinationDir
-      - name: Validate generated pages
+      - name: Install LaTeX and PDF utilities
         run: |
-          for page in index.html about/index.html experience/index.html projects/index.html expertise/index.html research/index.html qualifications/index.html; do
-            test -s "hugo/public/$page"
-          done
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra poppler-utils
+          pdflatex --version
+          latexmk -v
+      - name: Validate canonical profile and generation
+        run: |
+          make check
+          test -z "$(git ls-files cv/personal.local.tex cv/build hugo/static/documents/Simone_Bifani_CV.pdf)"
+          git check-ignore cv/personal.local.tex cv/build/private/Simone_Bifani_CV_private.pdf
+      - name: Test public and private compilation using synthetic contacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e cv/personal.local.tex
+          trap 'rm -f cv/personal.local.tex; rm -rf cv/build/private; rm -f /tmp/cv-public.txt /tmp/cv-private.txt' EXIT
+          printf '%s\n' '\renewcommand{\privatephone}{PRIVATEPHONEFIXTURE}' '\renewcommand{\privateemail}{private-fixture@example.invalid}' > cv/personal.local.tex
+          make cv-public
+          pdftotext cv/build/public/Simone_Bifani_CV.pdf /tmp/cv-public.txt
+          if grep -F -e PRIVATEPHONEFIXTURE -e private-fixture@example.invalid /tmp/cv-public.txt; then
+            echo "Private fixture leaked into the public CV" >&2
+            exit 1
+          fi
+          test "$(pdfinfo cv/build/public/Simone_Bifani_CV.pdf | awk '/^Pages:/ {print $2}')" = 3
+          make cv-private
+          pdftotext cv/build/private/Simone_Bifani_CV_private.pdf /tmp/cv-private.txt
+          grep -Fq PRIVATEPHONEFIXTURE /tmp/cv-private.txt
+          grep -Fq private-fixture@example.invalid /tmp/cv-private.txt
+      - name: Build website and public CV
+        run: make website
       - name: Build local preview
-        if: github.event_name == 'pull_request'
-        working-directory: hugo
-        run: hugo --baseURL http://localhost:8000/ --destination ../preview --cleanDestinationDir
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: make preview-build
+      - name: Check public website and PDF regression
+        run: |
+          uv run --locked python -m scripts.qa_public hugo/public --base-url https://bifani.github.io/
+          if test -d preview; then
+            uv run --locked python -m scripts.qa_public preview --base-url http://localhost:8000/
+          fi
+      - name: Install browser test dependencies
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: |
+          uv run --locked python -m playwright install --with-deps chromium
+      - name: Responsive browser tests
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: uv run --locked python -m scripts.qa_browser
+      - name: Check external credential reachability
+        run: uv run --locked python -m scripts.qa_credentials
+        continue-on-error: true
       - name: Upload website preview
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v6
         with:
           name: website-preview
           path: preview/
           if-no-files-found: error
           retention-days: 14
-      - name: Deploy
+      - name: Upload public CV
+        uses: actions/upload-artifact@v6
+        with:
+          name: curriculum-vitae
+          path: cv/build/public/Simone_Bifani_CV.pdf
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload deployment site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v6
+        with:
+          name: pages-site
+          path: hugo/public/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: pages-site
+          path: site/
+      - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
-          folder: hugo/public
+          folder: site/
           clean: true

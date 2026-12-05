@@ -1,0 +1,43 @@
+[project]
+name = "professional-profile"
+version = "0.1.0"
+description = "Canonical professional profile and CV/website generator"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "Jinja2==3.1.6",
+  "PyYAML==6.0.2",
+  "jsonschema==4.23.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==8.3.5",
+  "ruff==0.11.13",
+  "playwright==1.51.0",
+  "pre-commit==4.2.0",
+]
+
+[tool.uv]
+package = false
+# Preserve the previously tested resolution while migrating package managers.
+constraint-dependencies = [
+  "MarkupSafe==3.0.2",
+  "attrs==25.3.0",
+  "jsonschema-specifications==2024.10.1",
+  "referencing==0.36.2",
+  "rpds-py==0.23.1",
+  "iniconfig==2.0.0",
+  "packaging==24.2",
+  "pluggy==1.5.0",
+  "typing_extensions==4.13.2",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

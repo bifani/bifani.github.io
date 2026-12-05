@@ -1,0 +1,15 @@
+## Education
+
+{% for item in education %}
+- **{{ item.title }}**, {{ item.institution }} ({{ dates(item, years=True) }}).
+{% endfor %}
+
+## Certifications
+
+{% for cert in certifications %}
+- {{ cert.issuer }} — [{{ cert.name }}]({{ cert.url }})
+{% endfor %}
+
+## Languages
+
+{% for language in languages %}{{ language.name }} ({{ language.proficiency }}){% if not loop.last %}, {% endif %}{% endfor %}.

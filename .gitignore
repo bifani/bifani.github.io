@@ -1,5 +1,26 @@
 *.idea
 *.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
 
-hugo/public/*
-mkdocs/site/*
+# Generated outputs; edit canonical YAML or Jinja templates instead.
+/cv/build/
+/cv/personal.local.tex
+/cv/personal.*.local.tex
+/hugo/config.toml
+/hugo/content/_index.md
+/hugo/content/about.md
+/hugo/content/experience.md
+/hugo/content/expertise.md
+/hugo/content/research.md
+/hugo/content/qualifications.md
+/hugo/content/cv.md
+# The portfolio section is exclusively managed by the profile generator.
+/hugo/content/projects/*.md
+/hugo/static/documents/Simone_Bifani_CV.pdf
+/hugo/public/
+/hugo/resources/_gen/
+/preview/
+/mkdocs/site/

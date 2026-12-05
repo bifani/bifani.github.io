@@ -1,0 +1,112 @@
+from copy import deepcopy
+import tomllib
+
+import pytest
+import yaml
+
+from scripts.generate import (
+    MARKER, clean_generated, employer_stack, render_all,
+    tex, tex_url, write_outputs,
+)
+from scripts.validate_profile import load_profile
+
+CV = "cv/build/generated/Resume.tex"
+
+
+@pytest.fixture
+def profile():
+    return load_profile()
+
+
+@pytest.fixture
+def generated(profile):
+    return render_all(profile)
+
+
+def test_generation_is_deterministic(profile, generated):
+    assert generated == render_all(profile)
+    assert all(MARKER in text[:512] for text in generated.values())
+
+
+def test_shared_facts_update_both_targets(profile):
+    modified = deepcopy(profile)
+    modified["experience"][0]["roles"][0]["direct_reports"] = 18
+    modified["research"]["publications_count"] = 750
+    output = render_all(modified)
+    assert "18 Data Scientists" in output[CV]
+    assert "18 Data Scientists" in output["hugo/content/_index.md"]
+    assert "750 peer-reviewed publications" in output[CV]
+    assert "750 peer-reviewed scientific publications" in output["hugo/content/research.md"]
+
+
+def test_technology_stack_is_derived(profile):
+    modified = deepcopy(profile)
+    modified["projects"][0]["technologies"].append("fastapi")
+    assert "fastapi" in employer_stack(modified, modified["experience"][0])
+    output = render_all(modified)
+    assert "FastAPI" in output["hugo/content/projects/enterprise-agents.md"]
+    assert "FastAPI" in output["hugo/content/experience.md"]
+
+
+def test_certification_links_shared(profile, generated):
+    for cert in profile["certifications"]:
+        assert cert["url"] in generated["hugo/content/qualifications.md"]
+        assert tex_url(cert["url"]) in generated[CV]
+
+
+def test_config_and_project_metadata(profile, generated):
+    config = tomllib.loads(generated["hugo/config.toml"])
+    assert config["theme"] == "anatole"
+    assert config["params"]["customCss"] == ["css/responsive.css"]
+    assert config["params"]["profileEmployers"] == [x["company"] for x in profile["experience"]]
+    assert any(item["url"] == "/cv/" for item in config["menu"]["main"])
+    assert any(item["url"].endswith("/photogallery/") for item in config["menu"]["main"])
+    for project in profile["projects"]:
+        if project["featured"]:
+            document = generated[f"hugo/content/projects/{project['id']}.md"]
+            metadata = yaml.safe_load(document.split("---", 2)[1])
+            assert "date" not in metadata
+            assert metadata["weight"] == project["weight"]
+
+
+def test_private_values_are_not_generated(tmp_path, generated):
+    local = tmp_path / "cv/personal.local.tex"
+    local.parent.mkdir()
+    local.write_text(r"\renewcommand{\privateemail}{private-sentinel@example.invalid}")
+    write_outputs(generated, tmp_path)
+    assert all("private-sentinel" not in text for text in generated.values())
+    assert "private-sentinel" in local.read_text()
+    assert r"\ifdefined\PrivateCV" in generated[CV]
+    assert r"\def\PrivateCV{1}" in generated["cv/build/generated/PrivateResume.tex"]
+
+
+def test_only_managed_output_is_removed(tmp_path, generated):
+    write_outputs(generated, tmp_path)
+    unrelated = tmp_path / "hugo/content/notes.md"
+    unrelated.write_text("Manually authored notes")
+    stale = tmp_path / "hugo/content/projects/stale.md"
+    stale.write_text(f"---\ngenerated_by: {MARKER}\n---\n")
+    write_outputs(generated, tmp_path)
+    assert not stale.exists()
+    assert unrelated.exists()
+    clean_generated(tmp_path)
+    assert unrelated.exists()
+    assert not (tmp_path / CV).exists()
+
+
+def test_refuse_to_overwrite_unmanaged_file(tmp_path, generated):
+    path = tmp_path / "hugo/content/about.md"
+    path.parent.mkdir(parents=True)
+    path.write_text("Manual page")
+    with pytest.raises(FileExistsError, match="unmanaged"):
+        write_outputs(generated, tmp_path)
+
+
+def test_tex_escaping():
+    assert tex("R&D_100% {x}") == r"R\&D\_100\% \{x\}"
+    assert tex_url("https://example.invalid?a=1&b=2") == r"https://example.invalid?a=1\&b=2"
+
+
+def test_scientific_publication_markup(generated):
+    assert r"K\*⁰" in generated["hugo/content/research.md"]
+    assert r"K^{*0}" in generated[CV]

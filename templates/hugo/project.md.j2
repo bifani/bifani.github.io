@@ -1,0 +1,7 @@
+**Sector:** {{ project.industry }}
+
+{{ resolve(project.web_description) }}
+
+{% if project.technologies %}
+**Technology stack:** {{ names(project.technologies) }}.
+{% endif %}
