@@ -31,8 +31,8 @@ tests/
   fixtures/                # synthetic contacts only
   test_profile.py
   test_generation.py
-requirements.in
-requirements.txt           # pinned dependencies
+pyproject.toml
+uv.lock                    # locked dependencies
 cv/
   personal.example.tex
   personal.local.tex       # local only, ignored
@@ -122,3 +122,7 @@ Confirm public email policy; default to omission. Inspect actual v7 source and c
 - Removed references to nonexistent PNG favicons by overriding the pinned theme head partial; retain existing ICO.
 - Updated official Actions to Node 24 compatible majors; deployment action unchanged. Added Ruff config, local pre-commit hooks, Dependabot and EditorConfig.
 - Remaining: verify new CI, browser theme toggle/mobile navigation specifically, external certificate reachability, exact content parity, uv lock generation and visual review before merge. No deployment authorised.
+
+## Final environment audit
+
+Run 47573418568 passed: uv resolved 28 packages; 19 pytest tests, Ruff, both PDF modes, internal references, responsive and interaction checks passed. Five credential URLs returned HTTP 200; FutureLearn returned HTTP 403 (inconclusive). Lockfile recovered directly from the runner's base64 log and committed; remove migration-only bootstrap and obsolete requirements files. Final clean locked build pending. No deployment authorised for PR #2.

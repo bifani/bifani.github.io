@@ -34,14 +34,7 @@ jobs:
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: '0.11.0'
-          enable-cache: ${{ hashFiles('uv.lock') != '' }}
-      - name: Bootstrap uv lockfile on migration branch
-        if: hashFiles('uv.lock') == '' && github.event_name == 'pull_request' && github.head_ref == 'feature/cv-ci-integration'
-        run: |
-          uv lock --python 3.12
-          uv lock --check
-          sha256sum uv.lock
-          base64 -w 120 uv.lock | sed 's/^/UVLOCK:/'
+          enable-cache: true
       - name: Synchronise locked Python environment
         run: |
           uv --version
