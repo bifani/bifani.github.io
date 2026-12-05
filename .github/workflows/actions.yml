@@ -39,6 +39,18 @@ jobs:
           for page in index.html about/index.html experience/index.html projects/index.html expertise/index.html research/index.html qualifications/index.html; do
             test -s "hugo/public/$page"
           done
+      - name: Build local preview
+        if: github.event_name == 'pull_request'
+        working-directory: hugo
+        run: hugo --baseURL http://localhost:8000/ --destination ../preview --cleanDestinationDir
+      - name: Upload website preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-preview
+          path: preview/
+          if-no-files-found: error
+          retention-days: 14
       - name: Deploy
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: JamesIves/github-pages-deploy-action@v4
