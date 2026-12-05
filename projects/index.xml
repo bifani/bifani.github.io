@@ -5,16 +5,213 @@
     <link>https://bifani.github.io/projects/</link>
     <description>Recent content in My Projects on Simone Bifani</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Fri, 01 May 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://bifani.github.io/projects/index.xml" rel="self" type="application/rss+xml" />
+    <language>en-us</language><atom:link href="https://bifani.github.io/projects/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Project I: Forecast at La Ginestra</title>
-      <link>https://bifani.github.io/projects/project-1/</link>
-      <pubDate>Fri, 01 May 2020 00:00:00 +0000</pubDate>
+      <title>Enterprise Multi-agent Systems</title>
+      <link>https://bifani.github.io/projects/enterprise-agents/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
-      <guid>https://bifani.github.io/projects/project-1/</guid>
+      <guid>https://bifani.github.io/projects/enterprise-agents/</guid>
       
-        <description>Forecast at La Ginestra</description>
+        <description>Financial services · Generative AI</description>
+      
+    </item>
+    
+    <item>
+      <title>Public Health Analytics</title>
+      <link>https://bifani.github.io/projects/public-health/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/public-health/</guid>
+      
+        <description>Healthcare · Statistical modelling</description>
+      
+    </item>
+    
+    <item>
+      <title>Tax Compliance &amp; Geospatial Analytics</title>
+      <link>https://bifani.github.io/projects/tax-compliance/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/tax-compliance/</guid>
+      
+        <description>Public administration</description>
+      
+    </item>
+    
+    <item>
+      <title>Chronic Disease Classification</title>
+      <link>https://bifani.github.io/projects/healthcare-classification/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/healthcare-classification/</guid>
+      
+        <description>Healthcare</description>
+      
+    </item>
+    
+    <item>
+      <title>Intelligent Agent for Network Security</title>
+      <link>https://bifani.github.io/projects/network-security/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/network-security/</guid>
+      
+        <description>Defence and cybersecurity</description>
+      
+    </item>
+    
+    <item>
+      <title>RAG-based Virtual Assistants</title>
+      <link>https://bifani.github.io/projects/public-assistants/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/public-assistants/</guid>
+      
+        <description>Public administration · Generative AI</description>
+      
+    </item>
+    
+    <item>
+      <title>Acronym Recognition &amp; Entity Extraction</title>
+      <link>https://bifani.github.io/projects/nlp-acronyms/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/nlp-acronyms/</guid>
+      
+        <description>Internal R&amp;D</description>
+      
+    </item>
+    
+    <item>
+      <title>Enterprise and Customer Assistants</title>
+      <link>https://bifani.github.io/projects/telecommunications-assistants/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/telecommunications-assistants/</guid>
+      
+        <description>Telecommunications · Generative AI</description>
+      
+    </item>
+    
+    <item>
+      <title>Gender Equality Analytics</title>
+      <link>https://bifani.github.io/projects/gender-equality/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/gender-equality/</guid>
+      
+        <description>Internal research</description>
+      
+    </item>
+    
+    <item>
+      <title>AI Agent Evaluation</title>
+      <link>https://bifani.github.io/projects/ai-evaluation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/ai-evaluation/</guid>
+      
+        <description>Financial services and public administration</description>
+      
+    </item>
+    
+    <item>
+      <title>Software Engineering Best Practices</title>
+      <link>https://bifani.github.io/projects/engineering-practices/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/engineering-practices/</guid>
+      
+        <description>Internal engineering</description>
+      
+    </item>
+    
+    <item>
+      <title>Automated Predictive Modelling</title>
+      <link>https://bifani.github.io/projects/predictive-modelling/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/predictive-modelling/</guid>
+      
+        <description>Financial services · Machine Learning</description>
+      
+    </item>
+    
+    <item>
+      <title>Student Vaccination Monitoring Dashboard</title>
+      <link>https://bifani.github.io/projects/vaccination-dashboard/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/vaccination-dashboard/</guid>
+      
+        <description>Internal hackathon</description>
+      
+    </item>
+    
+    <item>
+      <title>Multi-objective Negotiation Model</title>
+      <link>https://bifani.github.io/projects/negotiation-optimisation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/negotiation-optimisation/</guid>
+      
+        <description>Telecommunications infrastructure</description>
+      
+    </item>
+    
+    <item>
+      <title>Intelligent Document Processing</title>
+      <link>https://bifani.github.io/projects/document-processing/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/document-processing/</guid>
+      
+        <description>Financial services and telecommunications</description>
+      
+    </item>
+    
+    <item>
+      <title>Sustainability Document Generation</title>
+      <link>https://bifani.github.io/projects/sustainability-documents/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/sustainability-documents/</guid>
+      
+        <description>Employee benefits and payment services</description>
+      
+    </item>
+    
+    <item>
+      <title>Customer Churn Prediction</title>
+      <link>https://bifani.github.io/projects/churn-prediction/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/churn-prediction/</guid>
+      
+        <description>Telecommunications</description>
+      
+    </item>
+    
+    <item>
+      <title>Graph-based Entity Resolution</title>
+      <link>https://bifani.github.io/projects/entity-resolution/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/entity-resolution/</guid>
+      
+        <description>Internal R&amp;D / MarTech</description>
+      
+    </item>
+    
+    <item>
+      <title>Sales Performance Monitoring</title>
+      <link>https://bifani.github.io/projects/sales-monitoring/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/sales-monitoring/</guid>
+      
+        <description>Telecommunications</description>
       
     </item>
     

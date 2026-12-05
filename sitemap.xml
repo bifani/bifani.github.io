@@ -2,19 +2,60 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://bifani.github.io/projects/</loc>
-    <lastmod>2020-05-01T00:00:00+00:00</lastmod>
+    <loc>https://bifani.github.io/projects/enterprise-agents/</loc>
   </url><url>
-    <loc>https://bifani.github.io/projects/project-1/</loc>
-    <lastmod>2020-05-01T00:00:00+00:00</lastmod>
+    <loc>https://bifani.github.io/projects/public-health/</loc>
   </url><url>
-    <loc>https://bifani.github.io/</loc>
-    <lastmod>2020-05-01T00:00:00+00:00</lastmod>
+    <loc>https://bifani.github.io/projects/tax-compliance/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/healthcare-classification/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/network-security/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/public-assistants/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/nlp-acronyms/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/telecommunications-assistants/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/gender-equality/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/ai-evaluation/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/engineering-practices/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/predictive-modelling/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/vaccination-dashboard/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/negotiation-optimisation/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/document-processing/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/sustainability-documents/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/churn-prediction/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/entity-resolution/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/sales-monitoring/</loc>
   </url><url>
     <loc>https://bifani.github.io/about/</loc>
   </url><url>
     <loc>https://bifani.github.io/categories/</loc>
   </url><url>
+    <loc>https://bifani.github.io/qualifications/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/projects/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/experience/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/research/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/</loc>
+  </url><url>
     <loc>https://bifani.github.io/tags/</loc>
+  </url><url>
+    <loc>https://bifani.github.io/expertise/</loc>
   </url>
 </urlset>
