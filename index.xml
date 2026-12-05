@@ -13,7 +13,7 @@
       
       <guid>https://bifani.github.io/projects/enterprise-agents/</guid>
       
-        <description>Financial services · Generative AI</description>
+        <description>Financial services</description>
       
     </item>
     
@@ -24,7 +24,7 @@
       
       <guid>https://bifani.github.io/projects/public-health/</guid>
       
-        <description>Healthcare · Statistical modelling</description>
+        <description>Public health</description>
       
     </item>
     
@@ -68,7 +68,7 @@
       
       <guid>https://bifani.github.io/projects/public-assistants/</guid>
       
-        <description>Public administration · Generative AI</description>
+        <description>Public administration</description>
       
     </item>
     
@@ -90,7 +90,7 @@
       
       <guid>https://bifani.github.io/projects/telecommunications-assistants/</guid>
       
-        <description>Telecommunications · Generative AI</description>
+        <description>Telecommunications</description>
       
     </item>
     
@@ -134,7 +134,7 @@
       
       <guid>https://bifani.github.io/projects/predictive-modelling/</guid>
       
-        <description>Financial services · Machine Learning</description>
+        <description>Financial services</description>
       
     </item>
     
@@ -227,13 +227,24 @@
     </item>
     
     <item>
+      <title>Curriculum Vitae</title>
+      <link>https://bifani.github.io/cv/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/cv/</guid>
+      
+        <description>Download my curriculum vitae for an overview of my professional experience, technical expertise, education and research background.</description>
+      
+    </item>
+    
+    <item>
       <title>Education &amp; Certifications</title>
       <link>https://bifani.github.io/qualifications/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://bifani.github.io/qualifications/</guid>
       
-        <description>Education PhD in Physics, University of Turin, Italy (2005–2008). Master&amp;rsquo;s Degree in Physics, summa cum laude, University of Perugia, Italy (1998–2004).</description>
+        <description>Education PhD in Physics, University of Turin, Italy (2005 – 2008).</description>
       
     </item>
     
@@ -244,7 +255,7 @@
       
       <guid>https://bifani.github.io/experience/</guid>
       
-        <description>BIP xTech — Rome, Italy Team Leader | February 2024 – Present</description>
+        <description>BIP xTech — Rome, Italy Team Leader | Feb 2024 – Present</description>
       
     </item>
     
@@ -266,7 +277,7 @@
       
       <guid>https://bifani.github.io/expertise/</guid>
       
-        <description>Generative and agentic AI LLMs, RAG, multi-agent systems, orchestration, MCP, tool calling, structured outputs, embeddings, prompt engineering; LangChain, LangGraph, OpenAI SDK and Anthropic.</description>
+        <description>Generative &amp;amp; Agentic AI LLMs, RAG, multi-agent systems, agent orchestration, MCP, tool calling, structured outputs, embeddings, prompt engineering, LangChain, LangGraph, OpenAI SDK, Anthropic.</description>
       
     </item>
     
