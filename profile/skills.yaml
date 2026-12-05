@@ -139,10 +139,6 @@
       name: "spaCy"
       short: "spaCy"
     -
-      id: "numpy"
-      name: "NumPy"
-      short: "NumPy"
-    -
       id: "pandas"
       name: "Pandas"
       short: "Pandas"
