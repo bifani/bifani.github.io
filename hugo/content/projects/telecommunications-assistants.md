@@ -1,7 +1,8 @@
 ---
 title: "Enterprise and Customer Assistants"
 description: "Telecommunications · Generative AI"
-date: 2026-11-02
+employer: "BIP xTech"
+weight: 30
 ---
 
 **Sector:** Telecommunications
