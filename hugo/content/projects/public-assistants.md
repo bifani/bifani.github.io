@@ -1,7 +1,8 @@
 ---
 title: "RAG-based Virtual Assistants"
 description: "Public administration · Generative AI"
-date: 2026-11-03
+employer: "BIP xTech"
+weight: 20
 ---
 
 **Sector:** Public administration
