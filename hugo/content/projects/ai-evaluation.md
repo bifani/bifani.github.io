@@ -1,7 +1,8 @@
 ---
 title: "AI Agent Evaluation"
 description: "Financial services and public administration"
-date: 2026-11-01
+employer: "BIP xTech"
+weight: 40
 ---
 
 **Sectors:** Financial services and public administration
