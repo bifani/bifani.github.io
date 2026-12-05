@@ -4,8 +4,6 @@ from __future__ import annotations
 import argparse
 import calendar
 import json
-import re
-from pathlib import Path
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -29,6 +27,9 @@ SYMBOLS = {
 
 
 def tex(value):
+    value = str(value)
+    if "K*⁰" in value:
+        return r"\ensuremath{K^{*0}}".join(tex(part) for part in value.split("K*⁰"))
     return "".join(TEX_CHARS.get(ch, SYMBOLS.get(ch, ch)) for ch in str(value))
 
 
@@ -154,6 +155,7 @@ def environment(directory, latex=False):
             comment_start_string="((#", comment_end_string="#))",
         )
     env = Environment(**options)
+    env.filters["markdown_text"] = lambda value: "".join("\\" + ch if ch in "\\*_[]`" else ch for ch in value)
     env.filters["tex"] = tex
     env.filters["tex_url"] = tex_url
     env.filters["toml_string"] = lambda value: json.dumps(value, ensure_ascii=False)

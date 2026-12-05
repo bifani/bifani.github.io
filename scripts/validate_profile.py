@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Any
 
 import yaml
 from jsonschema import Draft202012Validator
@@ -126,7 +125,7 @@ def validate_profile(profile, root=ROOT):
         ))
 
     employers = index(profile["experience"])
-    roles = role_index(profile)
+    role_index(profile)
     skills = skill_index(profile)
     projects = project_index(profile)
     index(profile["skills"])

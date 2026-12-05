@@ -209,7 +209,7 @@
     -
       id: "microsoft-foundry"
       name: "Microsoft Foundry"
-      short: "Microsoft Foundry"
+      short: "Foundry"
     -
       id: "azure-openai"
       name: "Azure OpenAI"

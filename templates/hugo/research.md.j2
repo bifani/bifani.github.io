@@ -14,7 +14,7 @@ Author and co-author of more than {{ research.publications_count }} peer-reviewe
 Selected publications:
 
 {% for item in research.publications %}
-- *{{ item.title }}*, {{ item.journal }} ({{ item.year }}).
+- *{{ item.title | markdown_text }}*, {{ item.journal }} ({{ item.year }}).
 {% endfor %}
 
 [Google Scholar]({{ personal.links.scholar }})

@@ -1,5 +1,4 @@
 from copy import deepcopy
-from pathlib import Path
 import tomllib
 
 import pytest
@@ -106,3 +105,8 @@ def test_refuse_to_overwrite_unmanaged_file(tmp_path, generated):
 def test_tex_escaping():
     assert tex("R&D_100% {x}") == r"R\&D\_100\% \{x\}"
     assert tex_url("https://example.invalid?a=1&b=2") == r"https://example.invalid?a=1\&b=2"
+
+
+def test_scientific_publication_markup(generated):
+    assert r"K\*⁰" in generated["hugo/content/research.md"]
+    assert r"K^{*0}" in generated[CV]
