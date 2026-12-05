@@ -91,14 +91,6 @@
       name: "Supervised and unsupervised learning"
       short: "Supervised and unsupervised learning"
     -
-      id: "classification"
-      name: "classification"
-      short: "classification"
-    -
-      id: "regression"
-      name: "regression"
-      short: "regression"
-    -
       id: "clustering"
       name: "clustering"
       short: "clustering"
@@ -126,10 +118,6 @@
       id: "mathematical-optimisation"
       name: "mathematical optimisation"
       short: "mathematical optimisation"
-    -
-      id: "hyperparameter-optimisation"
-      name: "hyperparameter optimisation"
-      short: "hyperparameter optimisation"
     -
       id: "scikit-learn"
       name: "scikit-learn"
