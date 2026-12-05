@@ -12,11 +12,12 @@ enableRobotsTXT = true
 [params]
   title = "Simone Bifani"
   author = "Simone Bifani"
-  description = "Senior Data Scientist & Team Leader | Machine Learning & Generative AI | PhD in Physics"
+  description = "Senior Data Scientist & Team Leader\nMachine Learning & Generative AI\nPhD in Physics"
   profilePicture = "images/profile2.jpg"
   keywords = "Data Science, Generative AI, Machine Learning, AI Engineering, Technical Leadership"
   favicon = "favicons/favicon.ico"
-  customCss = []
+  customCss = ["css/responsive.css"]
+  contentratio = 0.7
   customJs = []
   mainSections = ["home"]
   images = ["images/profile2.jpg"]
