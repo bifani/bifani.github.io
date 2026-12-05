@@ -48,3 +48,9 @@ clean:
 	$(PYTHON) -m scripts.generate --clean
 	rm -rf cv/build hugo/public hugo/resources/_gen preview
 	rm -f $(SITE_PDF)
+
+.PHONY: check lint
+check: validate-profile test lint
+
+lint:
+	$(PYTHON) -m ruff check scripts tests

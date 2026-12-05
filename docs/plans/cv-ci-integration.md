@@ -113,3 +113,12 @@ docs/plans/cv-ci-integration.md
 ## Decisions pending implementation
 
 Confirm public email policy; default to omission. Inspect actual v7 source and choose a reproducible TeX environment after package discovery. Review visual navigation fit and public PDF before publishing. No change to repository visibility or GitHub plan.
+
+## QA and hardening (2026-12-05)
+
+- Initial CI run 47561046639 passed: 18 tests; public/private CVs three pages; preview and public PDF uploaded; deployment skipped.
+- Reviewed approved v7 skills and removed three extra standalone items; GitLab retained as explicitly confirmed. See docs/qa/skills-review.md.
+- Added PDF content/annotation, metadata/privacy, internal-resource and responsive browser regression checks. New CI results pending verification.
+- Removed references to nonexistent PNG favicons by overriding the pinned theme head partial; retain existing ICO.
+- Updated official Actions to Node 24 compatible majors; deployment action unchanged. Added Ruff config, local pre-commit hooks, Dependabot and EditorConfig.
+- Remaining: verify new CI, browser theme toggle/mobile navigation specifically, external certificate reachability, exact content parity, uv lock generation and visual review before merge. No deployment authorised.

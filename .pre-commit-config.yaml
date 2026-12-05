@@ -13,3 +13,8 @@ repos:
         language: system
         pass_filenames: false
         files: ^(profile/|scripts/|templates/|tests/)
+      - id: ruff
+        name: Ruff lint
+        entry: python -m ruff check
+        language: system
+        types: [python]

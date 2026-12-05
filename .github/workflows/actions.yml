@@ -22,12 +22,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Initialise Anatole
         run: git submodule update --init hugo/themes/anatole
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
@@ -93,14 +93,14 @@ jobs:
         run: python -m scripts.qa_browser
       - name: Upload website preview
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: website-preview
           path: preview/
           if-no-files-found: error
           retention-days: 14
       - name: Upload public CV
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: curriculum-vitae
           path: cv/build/public/Simone_Bifani_CV.pdf
@@ -108,7 +108,7 @@ jobs:
           retention-days: 14
       - name: Upload deployment site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: pages-site
           path: hugo/public/
@@ -122,8 +122,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
         with:
           name: pages-site
           path: site/

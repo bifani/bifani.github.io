@@ -70,3 +70,7 @@ to the source branch.
 
 The photography gallery is maintained separately at
 https://github.com/bifani/photogallery.
+
+## Quality checks
+
+Run `make check` for schema validation, tests and Ruff lint. Install pre-commit separately and run `pre-commit install` with the project virtual environment active. CI also checks published PDF content and annotations, internal resources and responsive browser rendering. External credential validation is manual; a reachable page alone is not proof of certificate ownership.
