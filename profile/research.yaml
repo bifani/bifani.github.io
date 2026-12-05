@@ -1,0 +1,98 @@
+publications_count: 700
+summary: "Before entering consulting, I spent over a decade in international experimental particle physics research, developing statistical analysis pipelines and scientific software for large experimental datasets."
+appointments:
+  -
+    id: "birmingham"
+    institution: "University of Birmingham"
+    location: "Birmingham, United Kingdom"
+    start: "2013-02"
+    end: "2021-12"
+    title: "Research Fellow; Honorary Research Fellow"
+    roles:
+      -
+        title: "Research Fellow"
+        start: "2013-02"
+        end: "2020-12"
+      -
+        title: "Honorary Research Fellow"
+        start: "2021-01"
+        end: "2021-12"
+    cv_bullets: ["Built statistical and machine learning pipelines and a reusable software framework for flagship analyses of large experimental datasets from the LHCb experiment at CERN.","Coordinated international research teams of 50–100 members; contributed to funding proposals, organised workshops, and taught and supervised undergraduate and postgraduate students."]
+    web_description: "Machine learning and statistical analysis for the LHCb experiment at CERN, scientific software, international research coordination and university teaching."
+    stack: ["cpp","python","gitlab"]
+    compact: false
+  -
+    id: "dublin"
+    institution: "University College Dublin"
+    location: "Dublin, Ireland"
+    start: "2010-01"
+    end: "2012-12"
+    title: "Postdoctoral Researcher"
+    roles: []
+    cv_bullets: ["Implemented statistical analysis pipelines for electroweak measurements; coordinated research teams of approximately 20 members and supervised students."]
+    web_description: "Electroweak measurements, analysis pipelines and research coordination."
+    stack: ["cpp","python","gitlab","subversion-svn"]
+    compact: false
+  -
+    id: "bern"
+    institution: "University of Bern"
+    location: "Bern, Switzerland"
+    start: "2008-01"
+    end: "2009-12"
+    title: "Marie Curie Early-Stage Researcher"
+    roles: []
+    cv_bullets: ["Designed analysis pipelines for low-energy QCD measurements; supervised and optimised large-scale data collection and reprocessing."]
+    web_description: "Low-energy QCD analysis and large-scale data processing."
+    stack: ["c","python","mysql","subversion-svn"]
+    compact: false
+  -
+    id: "turin"
+    institution: "University of Turin"
+    location: "Turin, Italy"
+    start: "2007-04"
+    end: "2007-12"
+    title: "Researcher"
+    roles: []
+    cv_bullets: ["Built a C simulation tool for a novel silicon-pixel detector."]
+    web_description: "Detector simulation."
+    stack: ["c"]
+    compact: true
+  -
+    id: "cern"
+    institution: "CERN"
+    location: "Geneva, Switzerland"
+    start: "2002-07"
+    end: "2002-08"
+    title: "Summer Student"
+    roles: []
+    cv_bullets: ["Implemented a Fortran analysis pipeline for particle decay measurements."]
+    web_description: "Particle decay analysis."
+    stack: ["fortran"]
+    compact: true
+qualification: "Qualified for Associate Professor (Abilitazione Scientifica Nazionale alle funzioni di Professore Universitario di Seconda Fascia)."
+fellowships:
+  -
+    name: "IPPP Senior Experimental Fellowship"
+    period: "2017–2019"
+  -
+    name: "Labex P2IO Émilie du Châtelet programme"
+    period: "2016–2017"
+  -
+    name: "STFC Long-Term Attachment to CERN"
+    period: "2014–2015"
+  -
+    name: "Marie Curie Early-Stage Research Fellowship"
+    period: "2008–2009"
+publications:
+  -
+    title: "Review of lepton universality tests in B decays"
+    journal: "Journal of Physics G"
+    year: 2018
+  -
+    title: "Beauty quarks test lepton universality"
+    journal: "CERN Courier"
+    year: 2018
+  -
+    title: "Test of lepton universality with B⁰ → K*⁰ℓ⁺ℓ⁻ decays"
+    journal: "Journal of High Energy Physics"
+    year: 2017

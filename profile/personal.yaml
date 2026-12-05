@@ -1,0 +1,26 @@
+name: "Simone Bifani"
+degree: "PhD"
+title: "Senior Data Scientist & Team Leader"
+tagline: ["Machine Learning","Generative AI","Technical Leadership"]
+sidebar_tagline: ["Senior Data Scientist & Team Leader","Machine Learning & Generative AI","PhD in Physics"]
+location: "Rome, Italy"
+years_experience: 15
+links:
+  linkedin: "https://www.linkedin.com/in/simone-bifani/"
+  website: "https://bifani.github.io/"
+  scholar: "https://scholar.google.com/citations?user=Mwp1slwAAAAJ"
+  github: "https://github.com/bifani"
+industry: "Telecommunications, financial services, public administration, healthcare, defence and cybersecurity, energy and utilities, employee benefits."
+cv_summary: "Senior Data Scientist and Team Leader with over [[years_experience]] years of experience in data analysis, software engineering and applied research. Combines a PhD in Physics with hands-on expertise in Machine Learning and Generative AI, covering the full lifecycle of enterprise AI solutions across Azure, AWS and GCP. Directly manages [[bip_team_size]] Data Scientists, with responsibilities spanning technical governance, talent management, project delivery and pre-sales. Brings over a decade of international scientific research and more than [[publications]] peer-reviewed publications."
+web_home: "I am a Senior Data Scientist and Team Leader with a PhD in Physics and over [[years_experience]] years of experience in data analysis, software development and applied research. My work focuses on Machine Learning, Generative AI and enterprise AI engineering, from predictive modelling to retrieval-augmented generation and multi-agent systems.\n\nI combine hands-on engineering and solution architecture with the direct management of [[bip_team_size]] Data Scientists, technical governance and client-facing delivery.\n\nExplore my [professional experience](/experience/), [selected projects](/projects/) and [technical skills](/expertise/), or learn more about my [research background](/research/)."
+web_about: "My background combines international scientific research with applied data science and enterprise AI engineering. I enjoy translating complex requirements into reliable technical solutions, from data processing and predictive modelling to agentic applications.\n\n## Areas of expertise\n\n- **Generative and agentic AI:** retrieval-augmented generation, multi-agent orchestration, tool calling and automated evaluation.\n- **Machine learning and analytics:** statistical modelling, predictive analytics, optimisation and large-scale data processing.\n- **AI engineering:** cloud architecture, enterprise integration, software quality and deployment.\n- **Leadership:** team management, mentoring, recruitment, technical standards, project delivery and pre-sales.\n\nI have worked across telecommunications, financial services, public administration, healthcare, defence and utilities. Before moving into consulting, I spent over a decade in international particle physics research."
+core:
+  -
+    label: "AI & Data Science"
+    text: "Generative and agentic AI, predictive and statistical modelling, NLP, mathematical optimisation, AI evaluation."
+  -
+    label: "Engineering"
+    text: "Solution architecture, cloud deployment, data pipelines, enterprise integration, software quality and automation."
+  -
+    label: "Leadership"
+    text: "Team leadership, mentoring, resource planning, stakeholder engagement and commercial proposals."

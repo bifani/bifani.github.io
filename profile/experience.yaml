@@ -1,0 +1,70 @@
+-
+  id: "bip"
+  company: "BIP xTech"
+  cv_company: "BIP xTech – Business Integration Partners"
+  location: "Rome, Italy"
+  start: "2023-06"
+  end: null
+  roles:
+    -
+      id: "bip-team-leader"
+      title: "Team Leader"
+      start: "2024-02"
+      end: null
+      direct_reports: 15
+      cv_bullets: ["Manage [[bip_team_size]] direct reports (Data Scientists), overseeing performance reviews, career progression, promotions, recruitment, technical interviews and resource allocation.","Define AI solution architectures and engineering standards; oversee project planning, effort estimation and technical delivery.","Act as the technical point of contact for clients; support pre-sales through technical and commercial proposals, national bids and proofs of concept. Design and deliver AI training programmes."]
+      web_bullets: ["Manage [[bip_team_size]] Data Scientists, including performance reviews, career progression, recruitment and resource allocation.","Define AI solution architectures, engineering standards and technical guidelines.","Oversee project planning, effort estimation and delivery; act as technical point of contact for clients.","Support pre-sales, technical and commercial proposals, proofs of concept and AI training."]
+    -
+      id: "bip-senior-ds"
+      title: "Senior Data Scientist"
+      start: "2023-06"
+      end: null
+      direct_reports: null
+      cv_bullets: ["Architect and implement enterprise multi-agent systems in financial services, with [[agents_range]] agents, tool calling and orchestrated workflows for document analysis and information extraction.","Oversee the implementation of [[assistants_count]] RAG-based assistants for public administration, integrating enterprise knowledge sources and automated document processing.","Built internal and customer-facing assistants in telecommunications using RAG and tool-enabled agents, with integration into websites, Microsoft Teams and intranet platforms.","Design scalable backends, coordinate frontend and backend teams, and align application interaction logic and technical requirements with stakeholders.","Establish evaluation datasets, automated testing workflows and custom metrics for AI applications in financial services and public administration.","Implemented LLM-based document extraction and complaint analysis integrated with RPA, as well as sustainability document generation using corporate and public information.","Engineered automated ETL and model training pipelines with hyperparameter optimisation for customer profiling and behavioural prediction.","Applied predictive modelling to customer churn, multi-objective optimisation to telecommunications negotiations and graph-based methods to entity resolution; automated sales monitoring and reporting workflows."]
+      web_bullets: ["Architect enterprise multi-agent systems for document analysis and information extraction in financial services.","Coordinate RAG-based virtual assistants for public administration and enterprise knowledge access.","Built tool-enabled assistants and document-processing applications in telecommunications.","Establish AI evaluation workflows, datasets and custom quality metrics.","Engineered automated ETL, predictive modelling and hyperparameter optimisation pipelines; applied mathematical optimisation and graph-based entity resolution."]
+  stack_order: ["langgraph","openai-sdk","anthropic","deepeval","scenario","xgboost","optuna","pandas","polars","neo4j","azure-openai","azure-ai-search","azure-machine-learning","azure-document-intelligence","azure-kubernetes-service-aks","azure-container-apps","azure-blob-storage","azure-cosmos-db","aws-s3","aws-lambda","aws-opensearch","aws-api-gateway","python","sql","docker","git","google-cloud-platform"]
+  additional_technologies: ["azure-openai","docker","git"]
+-
+  id: "intellera"
+  company: "Intellera Consulting"
+  cv_company: "Intellera Consulting"
+  location: "Rome, Italy"
+  start: "2022-09"
+  end: "2023-04"
+  roles:
+    -
+      id: "intellera-manager"
+      title: "Manager – Data & Analytics"
+      start: "2022-09"
+      end: "2023-04"
+      direct_reports: 5
+      cv_bullets: ["Managed and mentored [[intellera_team_size]] Associates; supported recruitment, project delivery and bids for national and international projects.","Directed municipal waste tax compliance analytics, integrating data sources and producing choropleth maps to inform debt collection strategies.","Implemented rule-based chronic disease classification and population stratification according to clinical severity and economic impact.","Analysed gender representation in senior leadership positions across public administration organisations."]
+      web_bullets: ["Managed and mentored [[intellera_team_size]] Associates and contributed to national and international bids.","Led municipal tax compliance analytics, integrating waste management data and producing choropleth maps.","Implemented rule-based chronic disease classification and population stratification.","Investigated gender representation in senior public administration positions."]
+  stack_order: ["python","sql","sqlite","power-bi","git"]
+  additional_technologies: []
+-
+  id: "methods"
+  company: "Methods Analytics"
+  cv_company: "Methods Analytics"
+  location: "Bristol, United Kingdom"
+  start: "2021-01"
+  end: "2022-08"
+  roles:
+    -
+      id: "methods-senior"
+      title: "Senior Data Scientist"
+      start: "2022-03"
+      end: "2022-08"
+      direct_reports: 2
+      cv_bullets: ["Designed and implemented an intelligent agent and reinforcement learning environment for network security in the defence sector.","Promoted version control workflows, code review, CI/CD, unit testing, linting and pre-commit hooks; managed and mentored [[methods_senior_team_size]] Data Scientists.","Won the company's inaugural hackathon with a prototype dashboard monitoring student vaccination rates across UK universities."]
+      web_bullets: ["Built an intelligent agent and reinforcement learning environment for network security.","Promoted Git workflows, code review, CI/CD, unit testing, linting and pre-commit hooks.","Mentored [[methods_senior_team_size]] Data Scientists; won an internal hackathon with a vaccination monitoring dashboard."]
+    -
+      id: "methods-ds"
+      title: "Data Scientist"
+      start: "2021-01"
+      end: "2022-02"
+      direct_reports: 15
+      cv_bullets: ["Built COVID-19 early-warning pipelines using statistical analysis and clustering; integrated a model assessing impacts on ethnically diverse and socio-economically deprived communities, and automated government reporting.","Led and expanded a team of [[methods_team_size]] Data Scientists, improving engineering workflows, tooling and stakeholder collaboration.","Created a reusable NLP pipeline for acronym recognition and entity extraction using named entity recognition (NER)."]
+      web_bullets: ["Led and expanded a team of [[methods_team_size]] Data Scientists supporting public health analytics.","Created automated COVID-19 early-warning pipelines using statistical modelling and clustering.","Integrated models assessing the impact of COVID-19 on ethnically diverse and socio-economically deprived communities.","Implemented named entity recognition for acronym extraction."]
+  stack_order: ["python","r","scikit-learn","spacy","microsoft-azure","aws","docker","git","github-actions"]
+  additional_technologies: []

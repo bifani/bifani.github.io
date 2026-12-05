@@ -1,0 +1,452 @@
+-
+  id: "generative-agentic-ai"
+  label: "Generative & Agentic AI"
+  items:
+    -
+      id: "llms"
+      name: "LLMs"
+      short: "LLMs"
+    -
+      id: "rag"
+      name: "RAG"
+      short: "RAG"
+    -
+      id: "multi-agent-systems"
+      name: "multi-agent systems"
+      short: "multi-agent systems"
+    -
+      id: "agent-orchestration"
+      name: "agent orchestration"
+      short: "agent orchestration"
+    -
+      id: "mcp"
+      name: "MCP"
+      short: "MCP"
+    -
+      id: "tool-calling"
+      name: "tool calling"
+      short: "tool calling"
+    -
+      id: "structured-outputs"
+      name: "structured outputs"
+      short: "structured outputs"
+    -
+      id: "embeddings"
+      name: "embeddings"
+      short: "embeddings"
+    -
+      id: "prompt-engineering"
+      name: "prompt engineering"
+      short: "prompt engineering"
+    -
+      id: "langchain"
+      name: "LangChain"
+      short: "LangChain"
+    -
+      id: "langgraph"
+      name: "LangGraph"
+      short: "LangGraph"
+    -
+      id: "openai-sdk"
+      name: "OpenAI SDK"
+      short: "OpenAI"
+    -
+      id: "anthropic"
+      name: "Anthropic"
+      short: "Anthropic"
+-
+  id: "ai-evaluation-observability"
+  label: "AI Evaluation & Observability"
+  items:
+    -
+      id: "deepeval"
+      name: "DeepEval"
+      short: "DeepEval"
+    -
+      id: "scenario"
+      name: "Scenario"
+      short: "Scenario"
+    -
+      id: "evaluation-datasets"
+      name: "evaluation datasets"
+      short: "evaluation datasets"
+    -
+      id: "custom-metrics"
+      name: "custom metrics"
+      short: "custom metrics"
+    -
+      id: "agent-testing"
+      name: "agent testing"
+      short: "agent testing"
+    -
+      id: "tracing-and-observability"
+      name: "tracing and observability"
+      short: "tracing and observability"
+-
+  id: "machine-learning-analytics"
+  label: "Machine Learning & Analytics"
+  items:
+    -
+      id: "supervised-and-unsupervised-learning"
+      name: "Supervised and unsupervised learning"
+      short: "Supervised and unsupervised learning"
+    -
+      id: "classification"
+      name: "classification"
+      short: "classification"
+    -
+      id: "regression"
+      name: "regression"
+      short: "regression"
+    -
+      id: "clustering"
+      name: "clustering"
+      short: "clustering"
+    -
+      id: "reinforcement-learning"
+      name: "reinforcement learning"
+      short: "reinforcement learning"
+    -
+      id: "rule-based-classification"
+      name: "rule-based classification"
+      short: "rule-based classification"
+    -
+      id: "nlp"
+      name: "NLP"
+      short: "NLP"
+    -
+      id: "ner"
+      name: "NER"
+      short: "NER"
+    -
+      id: "statistical-modelling"
+      name: "statistical modelling"
+      short: "statistical modelling"
+    -
+      id: "mathematical-optimisation"
+      name: "mathematical optimisation"
+      short: "mathematical optimisation"
+    -
+      id: "hyperparameter-optimisation"
+      name: "hyperparameter optimisation"
+      short: "hyperparameter optimisation"
+    -
+      id: "scikit-learn"
+      name: "scikit-learn"
+      short: "scikit-learn"
+    -
+      id: "xgboost"
+      name: "XGBoost"
+      short: "XGBoost"
+    -
+      id: "lightgbm"
+      name: "LightGBM"
+      short: "LightGBM"
+    -
+      id: "optuna"
+      name: "Optuna"
+      short: "Optuna"
+    -
+      id: "spacy"
+      name: "spaCy"
+      short: "spaCy"
+    -
+      id: "numpy"
+      name: "NumPy"
+      short: "NumPy"
+    -
+      id: "pandas"
+      name: "Pandas"
+      short: "Pandas"
+    -
+      id: "polars"
+      name: "Polars"
+      short: "Polars"
+-
+  id: "programming-python-engineering"
+  label: "Programming & Python Engineering"
+  items:
+    -
+      id: "python"
+      name: "Python"
+      short: "Python"
+    -
+      id: "sql"
+      name: "SQL"
+      short: "SQL"
+    -
+      id: "r"
+      name: "R"
+      short: "R"
+    -
+      id: "cpp"
+      name: "C++"
+      short: "C++"
+    -
+      id: "c"
+      name: "C"
+      short: "C"
+    -
+      id: "bash"
+      name: "Bash"
+      short: "Bash"
+    -
+      id: "fortran"
+      name: "Fortran"
+      short: "Fortran"
+    -
+      id: "fastapi"
+      name: "FastAPI"
+      short: "FastAPI"
+    -
+      id: "pydantic"
+      name: "Pydantic"
+      short: "Pydantic"
+    -
+      id: "pytest"
+      name: "pytest"
+      short: "pytest"
+    -
+      id: "uv"
+      name: "uv"
+      short: "uv"
+-
+  id: "cloud-platforms"
+  label: "Cloud Platforms"
+  items:
+    -
+      id: "microsoft-azure"
+      name: "Microsoft Azure"
+      short: "Azure"
+    -
+      id: "microsoft-foundry"
+      name: "Microsoft Foundry"
+      short: "Microsoft Foundry"
+    -
+      id: "azure-openai"
+      name: "Azure OpenAI"
+      short: "Azure OpenAI"
+    -
+      id: "azure-ai-search"
+      name: "Azure AI Search"
+      short: "AI Search"
+    -
+      id: "azure-machine-learning"
+      name: "Azure Machine Learning"
+      short: "Machine Learning"
+    -
+      id: "azure-document-intelligence"
+      name: "Azure Document Intelligence"
+      short: "Document Intelligence"
+    -
+      id: "azure-kubernetes-service-aks"
+      name: "Azure Kubernetes Service (AKS)"
+      short: "AKS"
+    -
+      id: "azure-container-apps"
+      name: "Azure Container Apps"
+      short: "Container Apps"
+    -
+      id: "azure-app-service"
+      name: "Azure App Service"
+      short: "App Service"
+    -
+      id: "azure-functions"
+      name: "Azure Functions"
+      short: "Functions"
+    -
+      id: "aws"
+      name: "AWS"
+      short: "AWS"
+    -
+      id: "aws-s3"
+      name: "AWS S3"
+      short: "S3"
+    -
+      id: "aws-lambda"
+      name: "AWS Lambda"
+      short: "Lambda"
+    -
+      id: "aws-opensearch"
+      name: "AWS OpenSearch"
+      short: "OpenSearch"
+    -
+      id: "aws-api-gateway"
+      name: "AWS API Gateway"
+      short: "API Gateway"
+    -
+      id: "google-cloud-platform"
+      name: "Google Cloud Platform"
+      short: "GCP"
+-
+  id: "data-engineering-storage"
+  label: "Data Engineering & Storage"
+  items:
+    -
+      id: "etl"
+      name: "ETL"
+      short: "ETL"
+    -
+      id: "data-pipelines"
+      name: "data pipelines"
+      short: "data pipelines"
+    -
+      id: "web-scraping"
+      name: "web scraping"
+      short: "web scraping"
+    -
+      id: "workflow-automation"
+      name: "workflow automation"
+      short: "workflow automation"
+    -
+      id: "azure-blob-storage"
+      name: "Azure Blob Storage"
+      short: "Blob Storage"
+    -
+      id: "azure-cosmos-db"
+      name: "Azure Cosmos DB"
+      short: "Cosmos DB"
+    -
+      id: "azure-sql"
+      name: "Azure SQL"
+      short: "Azure SQL"
+    -
+      id: "neo4j"
+      name: "Neo4j"
+      short: "Neo4j"
+    -
+      id: "mysql"
+      name: "MySQL"
+      short: "MySQL"
+    -
+      id: "sqlite"
+      name: "SQLite"
+      short: "SQLite"
+-
+  id: "software-engineering-devops"
+  label: "Software Engineering & DevOps"
+  items:
+    -
+      id: "git"
+      name: "Git"
+      short: "Git"
+    -
+      id: "subversion-svn"
+      name: "Subversion (SVN)"
+      short: "Subversion (SVN)"
+    -
+      id: "docker"
+      name: "Docker"
+      short: "Docker"
+    -
+      id: "mlflow"
+      name: "MLflow"
+      short: "MLflow"
+    -
+      id: "github-actions"
+      name: "GitHub Actions"
+      short: "GitHub Actions"
+    -
+      id: "gitlab"
+      name: "GitLab"
+      short: "GitLab"
+    -
+      id: "gitlab-ci-cd"
+      name: "GitLab CI/CD"
+      short: "GitLab CI/CD"
+    -
+      id: "azure-devops"
+      name: "Azure DevOps"
+      short: "Azure DevOps"
+    -
+      id: "code-review"
+      name: "code review"
+      short: "code review"
+    -
+      id: "unit-testing"
+      name: "unit testing"
+      short: "unit testing"
+    -
+      id: "linting"
+      name: "linting"
+      short: "linting"
+    -
+      id: "pre-commit-hooks"
+      name: "pre-commit hooks"
+      short: "pre-commit hooks"
+    -
+      id: "github-copilot"
+      name: "GitHub Copilot"
+      short: "GitHub Copilot"
+    -
+      id: "coding-agents"
+      name: "coding agents"
+      short: "coding agents"
+    -
+      id: "custom-agents"
+      name: "custom agents"
+      short: "custom agents"
+    -
+      id: "skills-and-instructions"
+      name: "skills and instructions"
+      short: "skills and instructions"
+-
+  id: "development-environments-tools"
+  label: "Development Environments & Tools"
+  items:
+    -
+      id: "vs-code"
+      name: "VS Code"
+      short: "VS Code"
+    -
+      id: "pycharm"
+      name: "PyCharm"
+      short: "PyCharm"
+    -
+      id: "jupyter"
+      name: "Jupyter"
+      short: "Jupyter"
+    -
+      id: "linux"
+      name: "Linux"
+      short: "Linux"
+    -
+      id: "windows"
+      name: "Windows"
+      short: "Windows"
+    -
+      id: "macos"
+      name: "macOS"
+      short: "macOS"
+    -
+      id: "wsl"
+      name: "WSL"
+      short: "WSL"
+    -
+      id: "power-bi"
+      name: "Power BI"
+      short: "Power BI"
+    -
+      id: "matplotlib"
+      name: "Matplotlib"
+      short: "Matplotlib"
+    -
+      id: "jira"
+      name: "Jira"
+      short: "Jira"
+    -
+      id: "confluence"
+      name: "Confluence"
+      short: "Confluence"
+    -
+      id: "slack"
+      name: "Slack"
+      short: "Slack"
+    -
+      id: "latex"
+      name: "LaTeX"
+      short: "LaTeX"
+    -
+      id: "markdown"
+      name: "Markdown"
+      short: "Markdown"
