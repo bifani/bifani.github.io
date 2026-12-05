@@ -118,3 +118,19 @@ def test_publication_links(profile, generated):
                if "doi" in publication else publication["url"])
         assert url in generated["hugo/content/research.md"]
         assert tex_url(url) in generated[CV]
+
+
+def test_cloud_provider_summary(generated):
+    experience = generated["hugo/content/experience.md"]
+    bip_stack = next(line for line in experience.splitlines()
+                     if line.startswith("**Technology stack:**"))
+    for provider in ("Azure", "AWS", "GCP"):
+        assert provider in bip_stack
+        assert bip_stack.count(provider) == 1
+    for service in ("Azure OpenAI", "Azure AI Search", "AWS S3", "AWS Lambda"):
+        assert service not in bip_stack
+    project = generated["hugo/content/projects/enterprise-agents.md"]
+    assert "Azure." in project
+    assert "Azure AI Search" not in project
+    assert "Client names are omitted for confidentiality." not in generated["hugo/content/projects/_index.md"]
+    assert "Azure AI Search" in generated["hugo/content/expertise.md"]

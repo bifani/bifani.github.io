@@ -79,30 +79,24 @@ def build_context(profile):
         key = "short" if short else "name"
         return ", ".join(skills[identifier][key] for identifier in identifiers)
 
-    def stack_groups(employer):
-        identifiers = employer_stack(profile, employer)
-        if employer["id"] != "bip":
-            return [{"label": "", "text": skill_names(identifiers)}]
-
-        ai = {"langgraph", "openai-sdk", "anthropic", "deepeval", "scenario"}
-        ml = {"xgboost", "optuna", "pandas", "polars", "neo4j"}
-        groups = {"AI": [], "ML & Data": [], "Azure": [], "AWS": [], "Engineering": []}
+    def stack_names(identifiers):
+        """Summarise cloud services by provider in experience and project stacks."""
+        labels = []
         for identifier in identifiers:
-            if identifier in {"microsoft-azure", "aws"}:
-                continue  # represented by the corresponding group heading
-            if identifier in ai:
-                label = "AI"
-            elif identifier in ml:
-                label = "ML & Data"
-            elif identifier.startswith("azure-"):
+            if identifier.startswith("azure-") or identifier in {"microsoft-azure", "microsoft-foundry"}:
                 label = "Azure"
-            elif identifier.startswith("aws-"):
+            elif identifier.startswith("aws-") or identifier == "aws":
                 label = "AWS"
+            elif identifier == "google-cloud-platform":
+                label = "GCP"
             else:
-                label = "Engineering"
-            groups[label].append(identifier)
-        return [{"label": label, "text": skill_names(ids, short=label != "Engineering")}
-                for label, ids in groups.items() if ids]
+                label = skills[identifier]["name"]
+            if label not in labels:
+                labels.append(label)
+        return ", ".join(labels)
+
+    def stack_groups(employer):
+        return [{"label": "", "text": stack_names(employer_stack(profile, employer))}]
 
     def cv_skill_text(group):
         if group["id"] != "cloud-platforms":
@@ -136,7 +130,8 @@ def build_context(profile):
 
     return {
         **profile, "employers": employers, "resolve": fact_text, "dates": dates,
-        "names": skill_names, "stack": lambda e: skill_names(employer_stack(profile, e)),
+        "names": skill_names, "stack_names": stack_names,
+        "stack": lambda e: stack_names(employer_stack(profile, e)),
         "stack_groups": stack_groups, "cv_skill_text": cv_skill_text,
         "academic_roles": academic_roles, "cert_groups": cert_groups(),
         "marker": MARKER,
