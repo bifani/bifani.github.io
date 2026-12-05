@@ -77,6 +77,20 @@ jobs:
       - name: Build local preview
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         run: make preview-build PYTHON=python
+      - name: Check public website and PDF regression
+        run: |
+          python -m scripts.qa_public hugo/public --base-url https://bifani.github.io/
+          if test -d preview; then
+            python -m scripts.qa_public preview --base-url http://localhost:8000/
+          fi
+      - name: Install browser test dependencies
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Responsive browser tests
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: python -m scripts.qa_browser
       - name: Upload website preview
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
