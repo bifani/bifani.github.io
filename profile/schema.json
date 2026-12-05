@@ -553,6 +553,10 @@
               "doi": {
                 "type": "string",
                 "pattern": "^10\\.[0-9]{4,9}/[^\\s]+$"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://[^\\s<>]+$"
               }
             },
             "required": [
@@ -560,7 +564,19 @@
               "journal",
               "year"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "required": [
+                  "doi"
+                ]
+              },
+              {
+                "required": [
+                  "url"
+                ]
+              }
+            ]
           }
         }
       },

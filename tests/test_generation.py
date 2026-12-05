@@ -112,7 +112,9 @@ def test_scientific_publication_markup(generated):
     assert r"K^{*0}" in generated[CV]
 
 
-def test_publication_doi_links(generated):
-    for doi in ("10.1016/j.physletb.2014.01.038", "10.1007/JHEP06(2012)058"):
-        assert "https://doi.org/" + doi in generated["hugo/content/research.md"]
-        assert "https://doi.org/" + doi in generated[CV]
+def test_publication_links(profile, generated):
+    for publication in profile["research"]["publications"]:
+        url = ("https://doi.org/" + publication["doi"]
+               if "doi" in publication else publication["url"])
+        assert url in generated["hugo/content/research.md"]
+        assert tex_url(url) in generated[CV]

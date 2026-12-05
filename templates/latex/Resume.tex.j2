@@ -121,7 +121,7 @@
 \par\textbf{Selected publications}
 \begin{itemize}[label=\textcolor{navy}{\textbullet}]
 ((* for publication in research.publications *))
-\item ((* if publication.doi is defined *))\href{https://doi.org/((( publication.doi|tex_url )))}{((( publication.title|tex )))}((* else *))((( publication.title|tex )))((* endif *)). \textit{((( publication.journal|tex )))} {(}((( publication.year ))){)}.
+\item ((* if publication.doi is defined *))\href{https://doi.org/((( publication.doi|tex_url )))}{((( publication.title|tex )))}((* else *))\href{((( publication.url|tex_url )))}{((( publication.title|tex )))}((* endif *)). \textit{((( publication.journal|tex )))} {(}((( publication.year ))){)}.
 ((* endfor *))
 \end{itemize}
 \normalsize
