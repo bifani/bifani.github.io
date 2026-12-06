@@ -18,50 +18,6 @@
     </item>
     
     <item>
-      <title>Public Health Analytics</title>
-      <link>https://bifani.github.io/projects/public-health/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://bifani.github.io/projects/public-health/</guid>
-      
-        <description>Healthcare</description>
-      
-    </item>
-    
-    <item>
-      <title>Tax Compliance &amp; Geospatial Analytics</title>
-      <link>https://bifani.github.io/projects/tax-compliance/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://bifani.github.io/projects/tax-compliance/</guid>
-      
-        <description>Public Administration</description>
-      
-    </item>
-    
-    <item>
-      <title>Chronic Disease Classification</title>
-      <link>https://bifani.github.io/projects/healthcare-classification/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://bifani.github.io/projects/healthcare-classification/</guid>
-      
-        <description>Healthcare</description>
-      
-    </item>
-    
-    <item>
-      <title>Intelligent Agent for Network Security</title>
-      <link>https://bifani.github.io/projects/network-security/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://bifani.github.io/projects/network-security/</guid>
-      
-        <description>Defence</description>
-      
-    </item>
-    
-    <item>
       <title>RAG-based Virtual Assistants</title>
       <link>https://bifani.github.io/projects/public-assistants/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -69,17 +25,6 @@
       <guid>https://bifani.github.io/projects/public-assistants/</guid>
       
         <description>Public Administration</description>
-      
-    </item>
-    
-    <item>
-      <title>Acronym Recognition &amp; Entity Extraction</title>
-      <link>https://bifani.github.io/projects/nlp-acronyms/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://bifani.github.io/projects/nlp-acronyms/</guid>
-      
-        <description>Internal R&amp;D</description>
       
     </item>
     
@@ -95,17 +40,6 @@
     </item>
     
     <item>
-      <title>Gender Equality Analytics</title>
-      <link>https://bifani.github.io/projects/gender-equality/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://bifani.github.io/projects/gender-equality/</guid>
-      
-        <description>Internal research</description>
-      
-    </item>
-    
-    <item>
       <title>AI Agent Evaluation</title>
       <link>https://bifani.github.io/projects/ai-evaluation/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -113,50 +47,6 @@
       <guid>https://bifani.github.io/projects/ai-evaluation/</guid>
       
         <description>Financial Services, Public Administration</description>
-      
-    </item>
-    
-    <item>
-      <title>Software Engineering Best Practices</title>
-      <link>https://bifani.github.io/projects/engineering-practices/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://bifani.github.io/projects/engineering-practices/</guid>
-      
-        <description>Internal engineering</description>
-      
-    </item>
-    
-    <item>
-      <title>Automated Predictive Modelling</title>
-      <link>https://bifani.github.io/projects/predictive-modelling/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://bifani.github.io/projects/predictive-modelling/</guid>
-      
-        <description>Financial Services</description>
-      
-    </item>
-    
-    <item>
-      <title>Student Vaccination Monitoring Dashboard</title>
-      <link>https://bifani.github.io/projects/vaccination-dashboard/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://bifani.github.io/projects/vaccination-dashboard/</guid>
-      
-        <description>Internal hackathon</description>
-      
-    </item>
-    
-    <item>
-      <title>Multi-objective Negotiation Model</title>
-      <link>https://bifani.github.io/projects/negotiation-optimisation/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://bifani.github.io/projects/negotiation-optimisation/</guid>
-      
-        <description>Telecommunications</description>
       
     </item>
     
@@ -177,6 +67,17 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       
       <guid>https://bifani.github.io/projects/sustainability-documents/</guid>
+      
+        <description>Financial Services</description>
+      
+    </item>
+    
+    <item>
+      <title>Automated Predictive Modelling</title>
+      <link>https://bifani.github.io/projects/predictive-modelling/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/predictive-modelling/</guid>
       
         <description>Financial Services</description>
       
@@ -205,6 +106,50 @@
     </item>
     
     <item>
+      <title>Intelligent Agent for Network Security</title>
+      <link>https://bifani.github.io/projects/network-security/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/network-security/</guid>
+      
+        <description>Defence</description>
+      
+    </item>
+    
+    <item>
+      <title>Acronym Recognition &amp; Entity Extraction</title>
+      <link>https://bifani.github.io/projects/nlp-acronyms/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/nlp-acronyms/</guid>
+      
+        <description>Internal R&amp;D</description>
+      
+    </item>
+    
+    <item>
+      <title>Public Health Analytics</title>
+      <link>https://bifani.github.io/projects/public-health/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/public-health/</guid>
+      
+        <description>Healthcare</description>
+      
+    </item>
+    
+    <item>
+      <title>Multi-objective Negotiation Model</title>
+      <link>https://bifani.github.io/projects/negotiation-optimisation/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/negotiation-optimisation/</guid>
+      
+        <description>Telecommunications</description>
+      
+    </item>
+    
+    <item>
       <title>Sales Performance Monitoring</title>
       <link>https://bifani.github.io/projects/sales-monitoring/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -212,6 +157,61 @@
       <guid>https://bifani.github.io/projects/sales-monitoring/</guid>
       
         <description>Telecommunications</description>
+      
+    </item>
+    
+    <item>
+      <title>Chronic Disease Classification</title>
+      <link>https://bifani.github.io/projects/healthcare-classification/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/healthcare-classification/</guid>
+      
+        <description>Healthcare</description>
+      
+    </item>
+    
+    <item>
+      <title>Tax Compliance &amp; Geospatial Analytics</title>
+      <link>https://bifani.github.io/projects/tax-compliance/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/tax-compliance/</guid>
+      
+        <description>Public Administration</description>
+      
+    </item>
+    
+    <item>
+      <title>Gender Equality Analytics</title>
+      <link>https://bifani.github.io/projects/gender-equality/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/gender-equality/</guid>
+      
+        <description>Internal research</description>
+      
+    </item>
+    
+    <item>
+      <title>Student Vaccination Monitoring Dashboard</title>
+      <link>https://bifani.github.io/projects/vaccination-dashboard/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/vaccination-dashboard/</guid>
+      
+        <description>Internal hackathon</description>
+      
+    </item>
+    
+    <item>
+      <title>Software Engineering Best Practices</title>
+      <link>https://bifani.github.io/projects/engineering-practices/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      
+      <guid>https://bifani.github.io/projects/engineering-practices/</guid>
+      
+        <description>Internal engineering</description>
       
     </item>
     
