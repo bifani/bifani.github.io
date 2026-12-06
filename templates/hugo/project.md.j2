@@ -1,4 +1,4 @@
-**Sector:** {{ project.industry }}
+{% if project.industry %}**Sector:**{% else %}**Project context:**{% endif %} {{ project_context(project) }}
 
 {{ resolve(project.web_description) }}
 

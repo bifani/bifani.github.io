@@ -93,6 +93,9 @@ def build_context(profile):
     def cv_skill_text(group):
         return ", ".join(item["name"] for item in group["items"])
 
+    def project_context(project):
+        return ", ".join(sorted(project["industry"], key=str.casefold)) or project["context"]
+
     def academic_roles(record):
         if not record["roles"]:
             return record["title"]
@@ -110,6 +113,7 @@ def build_context(profile):
         "names": skill_names, "stack_names": stack_names,
         "stack": lambda e: stack_names(employer_stack(profile, e)),
         "cv_skill_text": cv_skill_text,
+        "project_context": project_context,
         "academic_roles": academic_roles, "cert_groups": cert_groups(),
         "marker": MARKER,
     }
@@ -167,7 +171,7 @@ def render_all(profile, root=ROOT):
         if not project["featured"]:
             continue
         meta = {
-            "title": project["title"], "description": project["industry"],
+            "title": project["title"], "description": context["project_context"](project),
             "employer": context["employers"][project["employer_id"]]["company"],
             "weight": project["weight"],
         }

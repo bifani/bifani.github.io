@@ -62,8 +62,13 @@
           "additionalProperties": false
         },
         "industry": {
-          "type": "string",
-          "minLength": 1
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
         },
         "cv_summary": {
           "type": "string",
@@ -280,8 +285,12 @@
             "minLength": 1
           },
           "industry": {
-            "type": "string",
-            "minLength": 1
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
           },
           "weight": {
             "type": "integer",
@@ -328,6 +337,10 @@
           },
           "featured": {
             "type": "boolean"
+          },
+          "context": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "required": [
@@ -343,7 +356,31 @@
           "assistants_count",
           "featured"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "industry": {
+                "minItems": 1
+              }
+            },
+            "not": {
+              "required": [
+                "context"
+              ]
+            }
+          },
+          {
+            "properties": {
+              "industry": {
+                "maxItems": 0
+              }
+            },
+            "required": [
+              "context"
+            ]
+          }
+        ]
       }
     },
     "skills": {

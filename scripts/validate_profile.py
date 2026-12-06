@@ -80,6 +80,7 @@ def facts(profile):
         "agents_range": f"{agent_range[0]}–{agent_range[1]}",
         "assistants_count": assistants,
         "publications": profile["research"]["publications_count"],
+        "industry_experience": ", ".join(sorted(profile["personal"]["industry"], key=str.casefold)),
     }
     if any(value is None for value in result.values()):
         raise ValueError("Referenced factual fields must not be null")
@@ -156,6 +157,11 @@ def validate_profile(profile, root=ROOT):
                 role["end"] is None or role["end"] > employer["end"]
             ):
                 raise ValueError(f"Role ends after employer: {role['id']}")
+
+    sectors = set(profile["personal"]["industry"])
+    for project in projects.values():
+        if not set(project["industry"]) <= sectors:
+            raise ValueError(f"Unknown industry: {project['id']}")
 
     weights = set()
     for project in projects.values():

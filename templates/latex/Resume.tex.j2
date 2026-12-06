@@ -58,7 +58,7 @@
 ((* for item in personal.core *))
 \skill{((( item.label|tex )))}{((( item.text|tex )))}
 ((* endfor *))
-\skill{Industry Experience}{((( personal.industry|tex )))}
+\skill{Industry Experience}{((( resolve('[[industry_experience]]')|tex ))).}
 \normalsize
 \section*{Professional Experience}
 ((* for employer in experience *))

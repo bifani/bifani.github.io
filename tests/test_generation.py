@@ -180,3 +180,17 @@ def test_simplified_skill_catalog(generated):
     assert skills.index("LangGraph") < skills.index("LLMs")
     assert skills.index("scikit-learn") < skills.index("Supervised and unsupervised learning")
     assert skills.index("GitHub Copilot") < skills.index("code review")
+
+
+def test_industry_taxonomy(profile, generated):
+    expected = ", ".join(sorted(profile["personal"]["industry"], key=str.casefold))
+    assert expected in generated["hugo/content/about.md"]
+    assert tex(expected) in generated[CV]
+    for project in profile["projects"]:
+        assert set(project["industry"]) <= set(profile["personal"]["industry"])
+        if project["featured"]:
+            document = generated[f"hugo/content/projects/{project['id']}.md"]
+            if project["industry"]:
+                assert "**Sector:** " + ", ".join(sorted(project["industry"])) in document
+            else:
+                assert "**Project context:** " + project["context"] in document
