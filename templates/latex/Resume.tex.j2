@@ -117,7 +117,7 @@
 \small
 \textbf{Italian National Scientific Qualification:} ((( research.qualification|tex )))\par
 \textbf{Selected fellowships:} ((* for item in research.fellowships *))((( item.name|tex ))) {(}((( item.period|tex ))){)}((* if not loop.last *)); ((* endif *))((* endfor *)).\par
-\textbf{Publications:} Author and co-author of over ((( research.publications_count ))) peer-reviewed publications; international conference speaker and workshop organiser. Full record: \scholar.
+\textbf{Publications:} Author and co-author of over ((( research.publications_count ))) peer-reviewed publications. International conference speaker and workshop organiser. Full record: \scholar.
 \par\textbf{Selected publications}
 \begin{itemize}[label=\textcolor{navy}{\textbullet}]
 ((* for publication in research.publications *))

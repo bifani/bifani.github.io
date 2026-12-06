@@ -17,7 +17,7 @@ appointments:
         title: "Honorary Research Fellow"
         start: "2021-01"
         end: "2021-12"
-    cv_bullets: ["Built statistical and machine learning pipelines and a reusable software framework for flagship analyses of large experimental datasets from the LHCb experiment at CERN.","Coordinated international research teams of 50–100 members; contributed to funding proposals, organised workshops, and taught and supervised undergraduate and postgraduate students."]
+    cv_bullets: ["Built statistical and machine learning pipelines and a reusable software framework for flagship analyses of large experimental datasets from the LHCb experiment at CERN.","Coordinated international research teams of 50–100 members. Contributed to funding proposals, organised workshops, and taught and supervised undergraduate and postgraduate students."]
     web_description: "Machine learning and statistical analysis for the LHCb experiment at CERN, scientific software, international research coordination and university teaching."
     stack: ["cpp","python","git"]
     compact: false
@@ -29,7 +29,7 @@ appointments:
     end: "2012-12"
     title: "Postdoctoral Researcher"
     roles: []
-    cv_bullets: ["Implemented statistical analysis pipelines for electroweak measurements; coordinated research teams of approximately 20 members and supervised students."]
+    cv_bullets: ["Implemented statistical analysis pipelines for electroweak measurements. Coordinated research teams of approximately 20 members and supervised students."]
     web_description: "Electroweak measurements, analysis pipelines and research coordination."
     stack: ["cpp","python","git","subversion-svn"]
     compact: false
@@ -41,7 +41,7 @@ appointments:
     end: "2009-12"
     title: "Marie Curie Early-Stage Researcher"
     roles: []
-    cv_bullets: ["Designed analysis pipelines for low-energy QCD measurements; supervised and optimised large-scale data collection and reprocessing."]
+    cv_bullets: ["Designed analysis pipelines for low-energy QCD measurements. Supervised and optimised large-scale data collection and reprocessing."]
     web_description: "Low-energy QCD analysis and large-scale data processing."
     stack: ["c","python","mysql","subversion-svn"]
     compact: false
