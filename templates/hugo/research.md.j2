@@ -4,7 +4,7 @@
 
 {% for item in research.appointments %}
 - **{{ item.institution }}, {{ item.location }}:** {{ academic_roles(item) }}{% if not item.roles %} ({{ dates(item, years=True) }}){% endif %}. {{ item.web_description }}
-  - **Technology stack:** {{ names(item.stack) }}.
+  - **Technology stack:** {{ stack_names(item.stack) }}.
 {% endfor %}
 
 ## Publications and recognition

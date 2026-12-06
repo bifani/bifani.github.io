@@ -64,8 +64,7 @@ def employer_stack(profile, employer):
     for project in profile["projects"]:
         if project["employer_id"] == employer["id"]:
             used.update(project["technologies"])
-    order = employer["stack_order"] + list(skill_index(profile))
-    return list(dict.fromkeys(identifier for identifier in order if identifier in used))
+    return [identifier for identifier in skill_index(profile) if identifier in used]
 
 
 def build_context(profile):
@@ -80,23 +79,24 @@ def build_context(profile):
         return ", ".join(skills[identifier][key] for identifier in identifiers)
 
     def stack_names(identifiers):
-        """Summarise cloud services by provider in experience and project stacks."""
-        labels = []
+        """Render canonical groups, collapsing cloud services into providers."""
+        selected = set()
         for identifier in identifiers:
-            if identifier.startswith("azure-") or identifier in {"microsoft-azure", "microsoft-foundry"}:
-                label = "Azure"
-            elif identifier.startswith("aws-") or identifier == "aws":
-                label = "AWS"
-            elif identifier == "google-cloud-platform":
-                label = "GCP"
-            else:
-                label = skills[identifier]["name"]
-            if label not in labels:
-                labels.append(label)
-        return ", ".join(labels)
-
-    def stack_groups(employer):
-        return [{"label": "", "text": stack_names(employer_stack(profile, employer))}]
+            if identifier != "azure-devops" and (
+                identifier.startswith("azure-") or identifier == "microsoft-foundry"
+            ):
+                identifier = "microsoft-azure"
+            elif identifier.startswith("aws-"):
+                identifier = "aws"
+            selected.add(identifier)
+        groups = []
+        providers = {"microsoft-azure": "Azure", "google-cloud-platform": "GCP"}
+        for group in profile["skills"]:
+            labels = [providers.get(item["id"], item["name"])
+                      for item in group["items"] if item["id"] in selected]
+            if labels:
+                groups.append(", ".join(labels))
+        return "; ".join(groups)
 
     def cv_skill_text(group):
         if group["id"] != "cloud-platforms":
@@ -132,7 +132,7 @@ def build_context(profile):
         **profile, "employers": employers, "resolve": fact_text, "dates": dates,
         "names": skill_names, "stack_names": stack_names,
         "stack": lambda e: stack_names(employer_stack(profile, e)),
-        "stack_groups": stack_groups, "cv_skill_text": cv_skill_text,
+        "cv_skill_text": cv_skill_text,
         "academic_roles": academic_roles, "cert_groups": cert_groups(),
         "marker": MARKER,
     }

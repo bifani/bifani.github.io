@@ -75,7 +75,7 @@
 ((* endfor *))
 \end{itemize}
 ((* endfor *))
-\techstack{((* for group in stack_groups(employer) *))((* if group.label *))\textbf{((( group.label|tex ))):} ((* endif *))((( group.text|tex ))).((* if not loop.last *)) ((* endif *))((* endfor *))}
+\techstack{((( stack(employer)|tex ))).}
 ((* endfor *))
 \section*{Research Experience}
 ((* for item in research.appointments *))
@@ -93,7 +93,7 @@
 ((* else *))
 ((( resolve(item.cv_bullets[0])|tex )))
 ((* endif *))
-\techstack{((( names(item.stack)|tex ))).}
+\techstack{((( stack_names(item.stack)|tex ))).}
 ((* endif *))
 ((* endfor *))
 \newpage

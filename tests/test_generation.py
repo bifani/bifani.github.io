@@ -5,7 +5,7 @@ import pytest
 import yaml
 
 from scripts.generate import (
-    MARKER, clean_generated, employer_stack, render_all,
+    MARKER, build_context, clean_generated, employer_stack, render_all,
     tex, tex_url, write_outputs,
 )
 from scripts.validate_profile import load_profile
@@ -133,7 +133,8 @@ def test_cloud_provider_summary(generated):
     for service in ("Azure OpenAI", "Azure AI Search", "AWS S3", "AWS Lambda"):
         assert service not in bip_stack
     project = generated["hugo/content/projects/enterprise-agents.md"]
-    assert "Azure." in project
+    assert "Azure" in next(line for line in project.splitlines()
+                           if line.startswith("**Technology stack:**"))
     assert "Azure AI Search" not in project
     assert "Client names are omitted for confidentiality." not in generated["hugo/content/projects/_index.md"]
     assert "Azure AI Search" in generated["hugo/content/expertise.md"]
@@ -146,3 +147,25 @@ def test_home_and_about_editorial_scope(generated):
     assert "Explore my" not in home
     assert "tool calling" not in about
     assert "technical standards" not in about
+
+
+def test_canonical_stack_order(profile, generated):
+    stack = build_context(profile)["stack_names"]
+    ids = ["docker", "aws-s3", "python", "azure-ai-search", "langgraph",
+           "sql", "git", "microsoft-azure", "google-cloud-platform",
+           "aws", "pandas", "azure-devops", "deepeval"]
+    expected = ("Python, SQL; LangGraph; DeepEval; Pandas; Azure, AWS, GCP; "
+                "Git, Docker, Azure DevOps")
+    assert stack(ids) == stack(list(reversed(ids))) == stack(ids + ids) == expected
+    assert stack([]) == ""
+    for employer in profile["experience"]:
+        value = stack(employer_stack(profile, employer))
+        assert value in generated["hugo/content/experience.md"]
+        assert tex(value) in generated[CV]
+    for item in profile["research"]["appointments"]:
+        value = stack(item["stack"])
+        assert value in generated["hugo/content/research.md"]
+    for project in profile["projects"]:
+        if project["featured"] and project["technologies"]:
+            value = stack(project["technologies"])
+            assert value in generated[f"hugo/content/projects/{project['id']}.md"]

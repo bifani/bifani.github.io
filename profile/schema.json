@@ -218,14 +218,6 @@
               "additionalProperties": false
             }
           },
-          "stack_order": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
-            },
-            "uniqueItems": true
-          },
           "additional_technologies": {
             "type": "array",
             "items": {
@@ -253,7 +245,6 @@
           "start",
           "end",
           "roles",
-          "stack_order",
           "additional_technologies",
           "cv_company_suffix"
         ],

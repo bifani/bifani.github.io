@@ -1,4 +1,36 @@
 -
+  id: "programming-languages"
+  label: "Programming Languages"
+  items:
+    -
+      id: "python"
+      name: "Python"
+      short: "Python"
+    -
+      id: "sql"
+      name: "SQL"
+      short: "SQL"
+    -
+      id: "r"
+      name: "R"
+      short: "R"
+    -
+      id: "cpp"
+      name: "C++"
+      short: "C++"
+    -
+      id: "c"
+      name: "C"
+      short: "C"
+    -
+      id: "bash"
+      name: "Bash"
+      short: "Bash"
+    -
+      id: "fortran"
+      name: "Fortran"
+      short: "Fortran"
+-
   id: "generative-agentic-ai"
   label: "Generative & Agentic AI"
   items:
@@ -39,13 +71,13 @@
       name: "prompt engineering"
       short: "prompt engineering"
     -
-      id: "langchain"
-      name: "LangChain"
-      short: "LangChain"
-    -
       id: "langgraph"
       name: "LangGraph"
       short: "LangGraph"
+    -
+      id: "langchain"
+      name: "LangChain"
+      short: "LangChain"
     -
       id: "openai-sdk"
       name: "OpenAI SDK"
@@ -84,7 +116,7 @@
       short: "tracing and observability"
 -
   id: "machine-learning-analytics"
-  label: "Machine Learning & Analytics"
+  label: "Machine Learning & Optimisation"
   items:
     -
       id: "supervised-and-unsupervised-learning"
@@ -139,6 +171,14 @@
       name: "spaCy"
       short: "spaCy"
     -
+      id: "mlflow"
+      name: "MLflow"
+      short: "MLflow"
+-
+  id: "data-processing-analytics"
+  label: "Data Processing & Analytics"
+  items:
+    -
       id: "pandas"
       name: "Pandas"
       short: "Pandas"
@@ -146,38 +186,42 @@
       id: "polars"
       name: "Polars"
       short: "Polars"
+    -
+      id: "etl"
+      name: "ETL"
+      short: "ETL"
+    -
+      id: "data-pipelines"
+      name: "data pipelines"
+      short: "data pipelines"
+    -
+      id: "web-scraping"
+      name: "web scraping"
+      short: "web scraping"
+    -
+      id: "workflow-automation"
+      name: "workflow automation"
+      short: "workflow automation"
 -
-  id: "programming-python-engineering"
-  label: "Programming & Python Engineering"
+  id: "databases-storage"
+  label: "Databases & Storage"
   items:
     -
-      id: "python"
-      name: "Python"
-      short: "Python"
+      id: "neo4j"
+      name: "Neo4j"
+      short: "Neo4j"
     -
-      id: "sql"
-      name: "SQL"
-      short: "SQL"
+      id: "mysql"
+      name: "MySQL"
+      short: "MySQL"
     -
-      id: "r"
-      name: "R"
-      short: "R"
-    -
-      id: "cpp"
-      name: "C++"
-      short: "C++"
-    -
-      id: "c"
-      name: "C"
-      short: "C"
-    -
-      id: "bash"
-      name: "Bash"
-      short: "Bash"
-    -
-      id: "fortran"
-      name: "Fortran"
-      short: "Fortran"
+      id: "sqlite"
+      name: "SQLite"
+      short: "SQLite"
+-
+  id: "application-development"
+  label: "Application Development"
+  items:
     -
       id: "fastapi"
       name: "FastAPI"
@@ -186,14 +230,6 @@
       id: "pydantic"
       name: "Pydantic"
       short: "Pydantic"
-    -
-      id: "pytest"
-      name: "pytest"
-      short: "pytest"
-    -
-      id: "uv"
-      name: "uv"
-      short: "uv"
 -
   id: "cloud-platforms"
   label: "Cloud Platforms"
@@ -239,6 +275,18 @@
       name: "Azure Functions"
       short: "Functions"
     -
+      id: "azure-blob-storage"
+      name: "Azure Blob Storage"
+      short: "Blob Storage"
+    -
+      id: "azure-cosmos-db"
+      name: "Azure Cosmos DB"
+      short: "Cosmos DB"
+    -
+      id: "azure-sql"
+      name: "Azure SQL"
+      short: "Azure SQL"
+    -
       id: "aws"
       name: "AWS"
       short: "AWS"
@@ -263,50 +311,6 @@
       name: "Google Cloud Platform"
       short: "GCP"
 -
-  id: "data-engineering-storage"
-  label: "Data Engineering & Storage"
-  items:
-    -
-      id: "etl"
-      name: "ETL"
-      short: "ETL"
-    -
-      id: "data-pipelines"
-      name: "data pipelines"
-      short: "data pipelines"
-    -
-      id: "web-scraping"
-      name: "web scraping"
-      short: "web scraping"
-    -
-      id: "workflow-automation"
-      name: "workflow automation"
-      short: "workflow automation"
-    -
-      id: "azure-blob-storage"
-      name: "Azure Blob Storage"
-      short: "Blob Storage"
-    -
-      id: "azure-cosmos-db"
-      name: "Azure Cosmos DB"
-      short: "Cosmos DB"
-    -
-      id: "azure-sql"
-      name: "Azure SQL"
-      short: "Azure SQL"
-    -
-      id: "neo4j"
-      name: "Neo4j"
-      short: "Neo4j"
-    -
-      id: "mysql"
-      name: "MySQL"
-      short: "MySQL"
-    -
-      id: "sqlite"
-      name: "SQLite"
-      short: "SQLite"
--
   id: "software-engineering-devops"
   label: "Software Engineering & DevOps"
   items:
@@ -315,17 +319,9 @@
       name: "Git"
       short: "Git"
     -
-      id: "subversion-svn"
-      name: "Subversion (SVN)"
-      short: "Subversion (SVN)"
-    -
       id: "docker"
       name: "Docker"
       short: "Docker"
-    -
-      id: "mlflow"
-      name: "MLflow"
-      short: "MLflow"
     -
       id: "github-actions"
       name: "GitHub Actions"
@@ -339,9 +335,21 @@
       name: "GitLab CI/CD"
       short: "GitLab CI/CD"
     -
+      id: "subversion-svn"
+      name: "Subversion (SVN)"
+      short: "Subversion (SVN)"
+    -
       id: "azure-devops"
       name: "Azure DevOps"
       short: "Azure DevOps"
+    -
+      id: "pytest"
+      name: "pytest"
+      short: "pytest"
+    -
+      id: "uv"
+      name: "uv"
+      short: "uv"
     -
       id: "code-review"
       name: "code review"
@@ -370,6 +378,14 @@
       id: "skills-and-instructions"
       name: "skills and instructions"
       short: "skills and instructions"
+-
+  id: "visualisation-bi"
+  label: "Visualisation & Business Intelligence"
+  items:
+    -
+      id: "power-bi"
+      name: "Power BI"
+      short: "Power BI"
 -
   id: "development-environments-tools"
   label: "Development Environments & Tools"
@@ -402,10 +418,6 @@
       id: "wsl"
       name: "WSL"
       short: "WSL"
-    -
-      id: "power-bi"
-      name: "Power BI"
-      short: "Power BI"
     -
       id: "jira"
       name: "Jira"

@@ -147,7 +147,6 @@ def validate_profile(profile, root=ROOT):
 
     for employer in employers.values():
         check_dates(employer)
-        check_technologies(employer["stack_order"])
         check_technologies(employer["additional_technologies"])
         for role in employer["roles"]:
             check_dates(role)
