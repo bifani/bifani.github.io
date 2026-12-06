@@ -11,7 +11,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-  "pytest==8.3.5",
+  "pytest==9.0.3",
   "ruff==0.17.6",
   "playwright==1.65.3",
   "prek==0.5.11",
