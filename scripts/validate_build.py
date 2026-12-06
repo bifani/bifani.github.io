@@ -56,12 +56,12 @@ def validate_site(root, profile):
         downloads = [anchor for anchor in parser.anchors
                      if urlparse(anchor.get("href", "")).path == "/" + PDF_PATH]
         if len(downloads) != 1:
-            raise ValueError(f"Expected one CV icon in {slug or 'homepage'}")
+            raise ValueError(f"Expected one CV name link in {slug or 'homepage'}")
         anchor = downloads[0]
         if "download" not in anchor or "nofollow" not in anchor.get("rel", "").split():
-            raise ValueError("CV icon must carry download and nofollow")
+            raise ValueError("CV name link must carry download and nofollow")
         if anchor.get("aria-label") != "Download CV (PDF)":
-            raise ValueError("Missing accessible CV icon label")
+            raise ValueError("Missing accessible CV name link label")
         if any(urlparse(href).path == "/cv/" for href in parser.hrefs):
             raise ValueError("Obsolete CV navigation link")
     robots = html(root / "robots.txt")
