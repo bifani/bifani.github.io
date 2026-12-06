@@ -201,3 +201,16 @@ def test_analytics_config(profile, generated):
     assert config["params"]["analytics"]["shinystatId"] == profile["personal"]["analytics"]["shinystat_id"]
     assert config["params"]["analytics"]["enabled"] is True
     assert profile["personal"]["analytics"]["shinystat_id"] not in generated[CV]
+
+
+def test_shinystat_template():
+    from scripts.validate_profile import ROOT
+
+    partial = (ROOT / "hugo/layouts/partials/analytics.html").read_text()
+    assert "hugo.IsProduction" in partial
+    assert 'https://bifani.github.io/' in partial
+    assert "https://codice.shinystat.com/cgi-bin/getcod.cgi" in partial
+    assert "<noscript>" in partial
+    assert "https://www.shinystat.com/en/" in partial
+    assert not (ROOT / "hugo/static/js/analytics.js").exists()
+    assert "opt-out.html" in (ROOT / "hugo/content/privacy.md").read_text()

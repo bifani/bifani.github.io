@@ -91,3 +91,13 @@ compilation uses synthetic contacts and is never cached. Local Make targets
 retain their default fresh compilation behaviour; CI alone passes CV_PREBUILT=1
 for the already compiled/restored PDF. Review GitHub Actions step durations
 across cold and warm runs to measure the actual improvement.
+
+## ShinyStat
+
+The original ShinyStat counter is rendered once in the sidebar footer on the
+production site only. Before enabling analytics, ensure optional profiling
+features are disabled in the ShinyStat account and that the configuration meets
+applicable privacy requirements. The account ID and enable switch are maintained
+in profile/personal.yaml. The website links to the provider privacy notice and
+opt-out page. If profiling is enabled, disable this integration until a suitable
+consent mechanism is in place.
