@@ -68,6 +68,7 @@ jobs:
       - name: Validate canonical profile and generation
         run: |
           bash ci/run.sh make check
+          bash ci/run.sh uv run --locked prek run --all-files
           test -z "$(git ls-files cv/personal.local.tex cv/build hugo/static/documents/Simone_Bifani_CV.pdf)"
           git check-ignore cv/personal.local.tex cv/build/private/Simone_Bifani_CV_private.pdf
       - name: Generate canonical sources
