@@ -23,7 +23,6 @@ __pycache__/
 /hugo/public/
 /hugo/resources/_gen/
 /preview/
-/mkdocs/site/
 
 # Local secrets and private document variants
 .env
