@@ -8,4 +8,3 @@ The website uses ShinyStat for visitor statistics. The service is intended for a
 
 The website stores the colour theme preference locally. Hosting is subject to [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-For privacy questions, contact the website owner through [LinkedIn](https://www.linkedin.com/in/simone-bifani/).
