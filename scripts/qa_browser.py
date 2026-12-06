@@ -64,6 +64,10 @@ def interactions(page, base, width):
     assert_theme(page, "light")
     expect(control).to_have_attribute("aria-pressed", "false")
     no_overflow(page)
+    if width < 961:
+        page.keyboard.press("Escape")
+        expect(nav).to_be_hidden()
+        expect(burger).to_have_attribute("aria-expanded", "false")
     icon = page.get_by_role("link", name="Download CV (PDF)", exact=True)
     expect(icon).to_be_visible()
     expect(icon).to_have_attribute("download", "Simone_Bifani_CV.pdf")

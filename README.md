@@ -13,7 +13,7 @@ Anatole remains the Hugo theme.
 
 Edit YAML for factual changes and the templates for formatting or medium-specific
 presentation. Do not edit generated Markdown, TeX, TOML or PDFs directly.
-Projects use stable IDs and a five-domain taxonomy, not publication dates. The schema's ordered domain enum defines priority; project weights break ties within each employer/domain. Generated Hugo weights reflect that order. Domains are not displayed. The
+Projects use stable IDs and a five-domain taxonomy, not publication dates. The schema's ordered domain enum defines priority; project weights break ties within each employer/domain. Generated Hugo weights reflect that order. Domains are displayed as portfolio subheadings. The
 technology stack of each employer is derived from its projects and explicitly
 recorded additional technologies.
 
@@ -74,7 +74,7 @@ https://github.com/bifani/photogallery.
 
 ## Quality checks
 
-Run `make check` for lockfile verification, schema validation, tests and Ruff lint. Run `uv run --locked pre-commit install` to install local hooks. Install Chromium with `uv run --locked python -m playwright install chromium` before running browser QA. CI also checks published PDF content and annotations, internal resources and responsive browser rendering. External credential validation is manual; a reachable page alone is not proof of certificate ownership.
+Run `make check` for lockfile verification, schema validation, tests and Ruff lint. Install local Git hooks with `uv run --locked prek install --overwrite`; run `uv run --locked prek run --all-files` to check them manually. The existing `.pre-commit-config.yaml` is shared with prek. Install Chromium with `uv run --locked python -m playwright install chromium` before running browser QA. CI also checks published PDF content and annotations, internal resources and responsive browser rendering. External credential validation is manual; a reachable page alone is not proof of certificate ownership.
 
 ## CI build caches
 
