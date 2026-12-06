@@ -34,7 +34,8 @@ def test_shared_facts_update_both_targets(profile):
     modified["research"]["publications_count"] = 750
     output = render_all(modified)
     assert "18 Data Scientists" in output[CV]
-    assert "18 Data Scientists" in output["hugo/content/_index.md"]
+    assert "18 Data Scientists" in output["hugo/content/experience.md"]
+    assert "18 Data Scientists" not in output["hugo/content/_index.md"]
     assert "750 peer-reviewed publications" in output[CV]
     assert "750 peer-reviewed scientific publications" in output["hugo/content/research.md"]
 
@@ -136,3 +137,12 @@ def test_cloud_provider_summary(generated):
     assert "Azure AI Search" not in project
     assert "Client names are omitted for confidentiality." not in generated["hugo/content/projects/_index.md"]
     assert "Azure AI Search" in generated["hugo/content/expertise.md"]
+
+
+def test_home_and_about_editorial_scope(generated):
+    home = generated["hugo/content/_index.md"]
+    about = generated["hugo/content/about.md"]
+    assert "15 Data Scientists" not in home
+    assert "Explore my" not in home
+    assert "tool calling" not in about
+    assert "technical standards" not in about
