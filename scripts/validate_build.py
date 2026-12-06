@@ -73,6 +73,21 @@ def validate_site(root, profile):
     sitemap = html(root / "sitemap.xml")
     if "/cv/" in sitemap or PDF_PATH in sitemap:
         raise ValueError("CV page or PDF exposed in sitemap")
+    # External content links must open separately, without access to the opener.
+    # The photography gallery is a separate site on the same host.
+    for slug in ("qualifications", "research", "privacy", "about", "experience", "projects", ""):
+        parser = Links()
+        parser.feed(html(root / slug / "index.html"))
+        for anchor in parser.anchors:
+            href = anchor.get("href", "")
+            url = urlparse(href)
+            if url.scheme in ("http", "https") and (
+                url.netloc != "bifani.github.io" or url.path.startswith("/photogallery/")
+            ) and url.netloc not in ("localhost:8000", "127.0.0.1:8000"):
+                if anchor.get("target") != "_blank":
+                    raise ValueError(f"External link does not open a new tab: {href}")
+                if not {"noopener", "noreferrer"} & set(anchor.get("rel", "").split()):
+                    raise ValueError(f"External link lacks opener protection: {href}")
     credential_links = set(links(html(root / "qualifications/index.html")))
     for cert in profile["certifications"]:
         if cert["url"] not in credential_links:
