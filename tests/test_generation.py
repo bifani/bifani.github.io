@@ -214,3 +214,11 @@ def test_shinystat_template():
     assert "https://www.shinystat.com/en/" in partial
     assert not (ROOT / "hugo/static/js/analytics.js").exists()
     assert "opt-out.html" in (ROOT / "hugo/content/privacy.md").read_text()
+
+
+def test_scientific_qualification_is_cv_only(profile, generated):
+    assert tex(profile["research"]["qualification"]) in generated[CV]
+    for path, content in generated.items():
+        if path.startswith("hugo/"):
+            assert "Italian National Scientific Qualification" not in content
+            assert profile["research"]["qualification"] not in content
