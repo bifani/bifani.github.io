@@ -5,7 +5,7 @@
   title: "Enterprise Multi-agent Systems"
   industry: ["Financial Services"]
   weight: 10
-  web_description: "Architecture and implementation of enterprise multi-agent applications supporting document analysis and information extraction. Responsibilities include backend design, agent orchestration, coordination of frontend and backend teams, and alignment with stakeholders.\n\n**Approach:** Tool-enabled agents, document processing, search and orchestrated workflows."
+  web_description: "Architecture and implementation of enterprise multi-agent applications supporting document analysis and information extraction. Responsibilities include backend design, agent orchestration, coordination of frontend and backend teams, and alignment with stakeholders."
   technologies: ["python","langgraph","microsoft-azure"]
   agents_range: [5,10]
   assistants_count: null
