@@ -45,15 +45,11 @@
     -
       id: "openai-sdk"
       name: "OpenAI SDK"
-      short: "OpenAI"
+      short: "OpenAI SDK"
     -
       id: "anthropic"
-      name: "Anthropic"
-      short: "Anthropic"
-    -
-      id: "llms"
-      name: "LLMs"
-      short: "LLMs"
+      name: "Anthropic SDK"
+      short: "Anthropic SDK"
     -
       id: "rag"
       name: "RAG"
@@ -112,8 +108,8 @@
       short: "agent testing"
     -
       id: "tracing-and-observability"
-      name: "tracing and observability"
-      short: "tracing and observability"
+      name: "AI observability"
+      short: "AI observability"
 -
   id: "machine-learning-analytics"
   label: "Machine Learning & Optimisation"
@@ -139,17 +135,9 @@
       name: "spaCy"
       short: "spaCy"
     -
-      id: "mlflow"
-      name: "MLflow"
-      short: "MLflow"
-    -
       id: "supervised-and-unsupervised-learning"
-      name: "Supervised and unsupervised learning"
-      short: "Supervised and unsupervised learning"
-    -
-      id: "clustering"
-      name: "clustering"
-      short: "clustering"
+      name: "supervised and unsupervised learning"
+      short: "supervised and unsupervised learning"
     -
       id: "reinforcement-learning"
       name: "reinforcement learning"
@@ -160,12 +148,8 @@
       short: "rule-based classification"
     -
       id: "nlp"
-      name: "NLP"
-      short: "NLP"
-    -
-      id: "ner"
-      name: "NER"
-      short: "NER"
+      name: "NLP (including NER)"
+      short: "NLP (including NER)"
     -
       id: "statistical-modelling"
       name: "statistical modelling"
@@ -176,24 +160,24 @@
       short: "mathematical optimisation"
 -
   id: "data-processing-analytics"
-  label: "Data Processing & Analytics"
+  label: "Data Engineering & Analytics"
   items:
     -
       id: "pandas"
-      name: "Pandas"
-      short: "Pandas"
+      name: "pandas"
+      short: "pandas"
     -
       id: "polars"
       name: "Polars"
       short: "Polars"
     -
-      id: "etl"
-      name: "ETL"
-      short: "ETL"
+      id: "power-bi"
+      name: "Power BI"
+      short: "Power BI"
     -
-      id: "data-pipelines"
-      name: "data pipelines"
-      short: "data pipelines"
+      id: "etl"
+      name: "ETL & data pipelines"
+      short: "ETL & data pipelines"
     -
       id: "web-scraping"
       name: "web scraping"
@@ -204,7 +188,7 @@
       short: "workflow automation"
 -
   id: "databases-storage"
-  label: "Databases & Storage"
+  label: "Databases"
   items:
     -
       id: "neo4j"
@@ -218,18 +202,6 @@
       id: "sqlite"
       name: "SQLite"
       short: "SQLite"
--
-  id: "application-development"
-  label: "Application Development"
-  items:
-    -
-      id: "fastapi"
-      name: "FastAPI"
-      short: "FastAPI"
-    -
-      id: "pydantic"
-      name: "Pydantic"
-      short: "Pydantic"
 -
   id: "cloud-platforms"
   label: "Cloud Platforms"
@@ -251,6 +223,14 @@
   label: "Software Engineering & DevOps"
   items:
     -
+      id: "fastapi"
+      name: "FastAPI"
+      short: "FastAPI"
+    -
+      id: "pydantic"
+      name: "Pydantic"
+      short: "Pydantic"
+    -
       id: "git"
       name: "Git"
       short: "Git"
@@ -262,6 +242,10 @@
       id: "subversion-svn"
       name: "Subversion (SVN)"
       short: "Subversion (SVN)"
+    -
+      id: "mlflow"
+      name: "MLflow"
+      short: "MLflow"
     -
       id: "pytest"
       name: "pytest"
@@ -292,24 +276,12 @@
       short: "linting"
     -
       id: "coding-agents"
-      name: "coding agents"
-      short: "coding agents"
+      name: "AI-assisted development"
+      short: "AI-assisted development"
     -
       id: "custom-agents"
-      name: "custom agents"
-      short: "custom agents"
-    -
-      id: "skills-and-instructions"
-      name: "skills and instructions"
-      short: "skills and instructions"
--
-  id: "visualisation-bi"
-  label: "Visualisation & Business Intelligence"
-  items:
-    -
-      id: "power-bi"
-      name: "Power BI"
-      short: "Power BI"
+      name: "agent customisation"
+      short: "agent customisation"
 -
   id: "development-environments-tools"
   label: "Development Environments & Tools"
@@ -319,10 +291,6 @@
       name: "VS Code"
       short: "VS Code"
     -
-      id: "pycharm"
-      name: "PyCharm"
-      short: "PyCharm"
-    -
       id: "jupyter"
       name: "Jupyter"
       short: "Jupyter"
@@ -331,30 +299,10 @@
       name: "Linux"
       short: "Linux"
     -
-      id: "windows"
-      name: "Windows"
-      short: "Windows"
-    -
-      id: "macos"
-      name: "macOS"
-      short: "macOS"
-    -
       id: "wsl"
       name: "WSL"
       short: "WSL"
     -
-      id: "jira"
-      name: "Jira"
-      short: "Jira"
-    -
-      id: "confluence"
-      name: "Confluence"
-      short: "Confluence"
-    -
       id: "latex"
       name: "LaTeX"
       short: "LaTeX"
-    -
-      id: "markdown"
-      name: "Markdown"
-      short: "Markdown"

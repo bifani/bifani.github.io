@@ -155,7 +155,7 @@ def test_canonical_stack_order(profile, generated):
     ids = ["docker", "aws", "python", "microsoft-azure", "langgraph",
            "sql", "git", "microsoft-azure", "google-cloud-platform",
            "aws", "pandas", "deepeval"]
-    expected = ("Python, SQL; LangGraph; DeepEval; Pandas; Azure, AWS, GCP; "
+    expected = ("Python, SQL; LangGraph; DeepEval; pandas; Azure, AWS, GCP; "
                 "Git, Docker")
     assert stack(ids) == stack(list(reversed(ids))) == stack(ids + ids) == expected
     assert stack([]) == ""
@@ -177,8 +177,8 @@ def test_simplified_skill_catalog(generated):
     for removed in ("GitLab", "GitHub Actions", "Azure DevOps", "Azure AI Search", "AWS S3"):
         assert removed not in skills
     assert "GitHub Copilot" in skills
-    assert skills.index("LangGraph") < skills.index("LLMs")
-    assert skills.index("scikit-learn") < skills.index("Supervised and unsupervised learning")
+    assert skills.index("LangGraph") < skills.index("RAG")
+    assert skills.index("scikit-learn") < skills.index("supervised and unsupervised learning")
     assert skills.index("GitHub Copilot") < skills.index("code review")
 
 
@@ -251,3 +251,19 @@ def test_project_domain_navigation(profile, generated):
             doc = generated[f"hugo/content/projects/{project['id']}.md"]
             metadata = yaml.safe_load(doc.split("---", 2)[1])
             assert metadata["domain"] == project["domain"]
+
+
+def test_streamlined_skill_taxonomy(profile, generated):
+    groups = profile["skills"]
+    assert len(groups) == 9
+    names = {item["id"]: item["name"] for group in groups for item in group["items"]}
+    assert len(names) == 68
+    assert names["anthropic"] == "Anthropic SDK"
+    assert names["pandas"] == "pandas"
+    assert names["nlp"] == "NLP (including NER)"
+    assert names["etl"] == "ETL & data pipelines"
+    assert not set(["llms","clustering","ner","data-pipelines","skills-and-instructions","pycharm","windows","macos","jira","confluence","markdown"]) & names.keys()
+    for group in groups:
+        value = ", ".join(item["name"] for item in group["items"])
+        assert value in generated["hugo/content/expertise.md"]
+        assert tex(value) in generated[CV]
