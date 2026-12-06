@@ -68,12 +68,14 @@ def interactions(page, base, width):
         page.keyboard.press("Escape")
         expect(nav).to_be_hidden()
         expect(burger).to_have_attribute("aria-expanded", "false")
-    icon = page.get_by_role("link", name="Download CV (PDF)", exact=True)
-    expect(icon).to_be_visible()
-    expect(icon).to_have_attribute("download", "Simone_Bifani_CV.pdf")
-    expect(icon).to_have_attribute("rel", "nofollow")
+    cv_link = page.get_by_role("link", name="Download CV (PDF)", exact=True)
+    expect(cv_link).to_be_visible()
+    expect(cv_link).to_have_text("Simone Bifani")
+    expect(page.locator(".sidebar__list .fa-file-pdf")).to_have_count(0)
+    expect(cv_link).to_have_attribute("download", "Simone_Bifani_CV.pdf")
+    expect(cv_link).to_have_attribute("rel", "nofollow")
     with page.expect_download() as download:
-        icon.click()
+        cv_link.click()
     assert download.value.suggested_filename == "Simone_Bifani_CV.pdf"
     assert download.value.failure() is None
     assert Path(download.value.path()).read_bytes().startswith(b"%PDF-")
