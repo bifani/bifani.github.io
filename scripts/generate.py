@@ -80,15 +80,7 @@ def build_context(profile):
 
     def stack_names(identifiers):
         """Render canonical groups, collapsing cloud services into providers."""
-        selected = set()
-        for identifier in identifiers:
-            if identifier != "azure-devops" and (
-                identifier.startswith("azure-") or identifier == "microsoft-foundry"
-            ):
-                identifier = "microsoft-azure"
-            elif identifier.startswith("aws-"):
-                identifier = "aws"
-            selected.add(identifier)
+        selected = set(identifiers)
         groups = []
         providers = {"microsoft-azure": "Azure", "google-cloud-platform": "GCP"}
         for group in profile["skills"]:
@@ -99,22 +91,7 @@ def build_context(profile):
         return "; ".join(groups)
 
     def cv_skill_text(group):
-        if group["id"] != "cloud-platforms":
-            return ", ".join(item["name"] for item in group["items"])
-        ids = [item["id"] for item in group["items"]]
-        azure = [identifier for identifier in ids
-                 if identifier.startswith("azure-") or identifier == "microsoft-foundry"]
-        aws = [identifier for identifier in ids if identifier.startswith("aws-")]
-        parts = []
-        if "microsoft-azure" in ids:
-            parts.append("Microsoft Azure (" + skill_names(azure, short=True) + ")")
-        if "aws" in ids:
-            parts.append("AWS (" + skill_names(aws, short=True) + ")")
-        other = [identifier for identifier in ids
-                 if identifier not in set(azure + aws + ["microsoft-azure", "aws"])]
-        if other:
-            parts.append(skill_names(other))
-        return "; ".join(parts)
+        return ", ".join(item["name"] for item in group["items"])
 
     def academic_roles(record):
         if not record["roles"]:

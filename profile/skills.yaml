@@ -35,6 +35,22 @@
   label: "Generative & Agentic AI"
   items:
     -
+      id: "langgraph"
+      name: "LangGraph"
+      short: "LangGraph"
+    -
+      id: "langchain"
+      name: "LangChain"
+      short: "LangChain"
+    -
+      id: "openai-sdk"
+      name: "OpenAI SDK"
+      short: "OpenAI"
+    -
+      id: "anthropic"
+      name: "Anthropic"
+      short: "Anthropic"
+    -
       id: "llms"
       name: "LLMs"
       short: "LLMs"
@@ -70,22 +86,6 @@
       id: "prompt-engineering"
       name: "prompt engineering"
       short: "prompt engineering"
-    -
-      id: "langgraph"
-      name: "LangGraph"
-      short: "LangGraph"
-    -
-      id: "langchain"
-      name: "LangChain"
-      short: "LangChain"
-    -
-      id: "openai-sdk"
-      name: "OpenAI SDK"
-      short: "OpenAI"
-    -
-      id: "anthropic"
-      name: "Anthropic"
-      short: "Anthropic"
 -
   id: "ai-evaluation-observability"
   label: "AI Evaluation & Observability"
@@ -119,6 +119,30 @@
   label: "Machine Learning & Optimisation"
   items:
     -
+      id: "scikit-learn"
+      name: "scikit-learn"
+      short: "scikit-learn"
+    -
+      id: "xgboost"
+      name: "XGBoost"
+      short: "XGBoost"
+    -
+      id: "lightgbm"
+      name: "LightGBM"
+      short: "LightGBM"
+    -
+      id: "optuna"
+      name: "Optuna"
+      short: "Optuna"
+    -
+      id: "spacy"
+      name: "spaCy"
+      short: "spaCy"
+    -
+      id: "mlflow"
+      name: "MLflow"
+      short: "MLflow"
+    -
       id: "supervised-and-unsupervised-learning"
       name: "Supervised and unsupervised learning"
       short: "Supervised and unsupervised learning"
@@ -150,30 +174,6 @@
       id: "mathematical-optimisation"
       name: "mathematical optimisation"
       short: "mathematical optimisation"
-    -
-      id: "scikit-learn"
-      name: "scikit-learn"
-      short: "scikit-learn"
-    -
-      id: "xgboost"
-      name: "XGBoost"
-      short: "XGBoost"
-    -
-      id: "lightgbm"
-      name: "LightGBM"
-      short: "LightGBM"
-    -
-      id: "optuna"
-      name: "Optuna"
-      short: "Optuna"
-    -
-      id: "spacy"
-      name: "spaCy"
-      short: "spaCy"
-    -
-      id: "mlflow"
-      name: "MLflow"
-      short: "MLflow"
 -
   id: "data-processing-analytics"
   label: "Data Processing & Analytics"
@@ -236,79 +236,15 @@
   items:
     -
       id: "microsoft-azure"
-      name: "Microsoft Azure"
+      name: "Azure"
       short: "Azure"
-    -
-      id: "microsoft-foundry"
-      name: "Microsoft Foundry"
-      short: "Foundry"
-    -
-      id: "azure-openai"
-      name: "Azure OpenAI"
-      short: "Azure OpenAI"
-    -
-      id: "azure-ai-search"
-      name: "Azure AI Search"
-      short: "AI Search"
-    -
-      id: "azure-machine-learning"
-      name: "Azure Machine Learning"
-      short: "Machine Learning"
-    -
-      id: "azure-document-intelligence"
-      name: "Azure Document Intelligence"
-      short: "Document Intelligence"
-    -
-      id: "azure-kubernetes-service-aks"
-      name: "Azure Kubernetes Service (AKS)"
-      short: "AKS"
-    -
-      id: "azure-container-apps"
-      name: "Azure Container Apps"
-      short: "Container Apps"
-    -
-      id: "azure-app-service"
-      name: "Azure App Service"
-      short: "App Service"
-    -
-      id: "azure-functions"
-      name: "Azure Functions"
-      short: "Functions"
-    -
-      id: "azure-blob-storage"
-      name: "Azure Blob Storage"
-      short: "Blob Storage"
-    -
-      id: "azure-cosmos-db"
-      name: "Azure Cosmos DB"
-      short: "Cosmos DB"
-    -
-      id: "azure-sql"
-      name: "Azure SQL"
-      short: "Azure SQL"
     -
       id: "aws"
       name: "AWS"
       short: "AWS"
     -
-      id: "aws-s3"
-      name: "AWS S3"
-      short: "S3"
-    -
-      id: "aws-lambda"
-      name: "AWS Lambda"
-      short: "Lambda"
-    -
-      id: "aws-opensearch"
-      name: "AWS OpenSearch"
-      short: "OpenSearch"
-    -
-      id: "aws-api-gateway"
-      name: "AWS API Gateway"
-      short: "API Gateway"
-    -
       id: "google-cloud-platform"
-      name: "Google Cloud Platform"
+      name: "GCP"
       short: "GCP"
 -
   id: "software-engineering-devops"
@@ -323,25 +259,9 @@
       name: "Docker"
       short: "Docker"
     -
-      id: "github-actions"
-      name: "GitHub Actions"
-      short: "GitHub Actions"
-    -
-      id: "gitlab"
-      name: "GitLab"
-      short: "GitLab"
-    -
-      id: "gitlab-ci-cd"
-      name: "GitLab CI/CD"
-      short: "GitLab CI/CD"
-    -
       id: "subversion-svn"
       name: "Subversion (SVN)"
       short: "Subversion (SVN)"
-    -
-      id: "azure-devops"
-      name: "Azure DevOps"
-      short: "Azure DevOps"
     -
       id: "pytest"
       name: "pytest"
@@ -350,6 +270,14 @@
       id: "uv"
       name: "uv"
       short: "uv"
+    -
+      id: "github-copilot"
+      name: "GitHub Copilot"
+      short: "GitHub Copilot"
+    -
+      id: "ci-cd"
+      name: "CI/CD"
+      short: "CI/CD"
     -
       id: "code-review"
       name: "code review"
@@ -362,10 +290,6 @@
       id: "linting"
       name: "linting"
       short: "linting"
-    -
-      id: "github-copilot"
-      name: "GitHub Copilot"
-      short: "GitHub Copilot"
     -
       id: "coding-agents"
       name: "coding agents"

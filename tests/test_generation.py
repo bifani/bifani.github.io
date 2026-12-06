@@ -137,7 +137,8 @@ def test_cloud_provider_summary(generated):
                            if line.startswith("**Technology stack:**"))
     assert "Azure AI Search" not in project
     assert "Client names are omitted for confidentiality." not in generated["hugo/content/projects/_index.md"]
-    assert "Azure AI Search" in generated["hugo/content/expertise.md"]
+    assert "Azure, AWS, GCP" in generated["hugo/content/expertise.md"]
+    assert "Azure AI Search" not in generated["hugo/content/expertise.md"]
 
 
 def test_home_and_about_editorial_scope(generated):
@@ -151,11 +152,11 @@ def test_home_and_about_editorial_scope(generated):
 
 def test_canonical_stack_order(profile, generated):
     stack = build_context(profile)["stack_names"]
-    ids = ["docker", "aws-s3", "python", "azure-ai-search", "langgraph",
+    ids = ["docker", "aws", "python", "microsoft-azure", "langgraph",
            "sql", "git", "microsoft-azure", "google-cloud-platform",
-           "aws", "pandas", "azure-devops", "deepeval"]
+           "aws", "pandas", "deepeval"]
     expected = ("Python, SQL; LangGraph; DeepEval; Pandas; Azure, AWS, GCP; "
-                "Git, Docker, Azure DevOps")
+                "Git, Docker")
     assert stack(ids) == stack(list(reversed(ids))) == stack(ids + ids) == expected
     assert stack([]) == ""
     for employer in profile["experience"]:
@@ -169,3 +170,13 @@ def test_canonical_stack_order(profile, generated):
         if project["featured"] and project["technologies"]:
             value = stack(project["technologies"])
             assert value in generated[f"hugo/content/projects/{project['id']}.md"]
+
+
+def test_simplified_skill_catalog(generated):
+    skills = generated["hugo/content/expertise.md"]
+    for removed in ("GitLab", "GitHub Actions", "Azure DevOps", "Azure AI Search", "AWS S3"):
+        assert removed not in skills
+    assert "GitHub Copilot" in skills
+    assert skills.index("LangGraph") < skills.index("LLMs")
+    assert skills.index("scikit-learn") < skills.index("Supervised and unsupervised learning")
+    assert skills.index("GitHub Copilot") < skills.index("code review")

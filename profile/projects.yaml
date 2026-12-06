@@ -6,7 +6,7 @@
   industry: "Financial services"
   weight: 10
   web_description: "Architecture and implementation of enterprise multi-agent applications supporting document analysis and information extraction. Responsibilities include backend design, agent orchestration, coordination of frontend and backend teams, and alignment with stakeholders.\n\n**Approach:** Tool-enabled agents, document processing, search and orchestrated workflows."
-  technologies: ["python","langgraph","azure-ai-search","azure-document-intelligence","azure-blob-storage","azure-cosmos-db","azure-kubernetes-service-aks"]
+  technologies: ["python","langgraph","microsoft-azure"]
   agents_range: [5,10]
   assistants_count: null
   featured: true
@@ -18,7 +18,7 @@
   industry: "Public administration"
   weight: 20
   web_description: "Technical leadership for [[assistants_count]] virtual assistants supporting access to public services and information. The work includes knowledge ingestion, retrieval-augmented generation and coordination of multidisciplinary delivery teams."
-  technologies: ["python","langgraph","azure-ai-search","azure-document-intelligence","azure-blob-storage","azure-cosmos-db","azure-container-apps"]
+  technologies: ["python","langgraph","microsoft-azure"]
   agents_range: null
   assistants_count: 3
   featured: true
@@ -30,7 +30,7 @@
   industry: "Telecommunications"
   weight: 30
   web_description: "Implementation of customer-facing and employee virtual assistants, combining retrieval-augmented generation with tool-enabled agents and enterprise integrations such as websites, Microsoft Teams and intranet platforms."
-  technologies: ["python","aws-s3","aws-lambda","aws-opensearch","aws-api-gateway","openai-sdk","anthropic"]
+  technologies: ["python","aws","openai-sdk","anthropic"]
   agents_range: null
   assistants_count: null
   featured: true
@@ -54,7 +54,7 @@
   industry: "Financial services"
   weight: 50
   web_description: "Design and implementation of automated data processing, model training and hyperparameter optimisation pipelines supporting customer profiling and behavioural prediction."
-  technologies: ["python","xgboost","optuna","pandas","polars","azure-machine-learning"]
+  technologies: ["python","xgboost","optuna","pandas","polars","microsoft-azure"]
   agents_range: null
   assistants_count: null
   featured: true
@@ -210,7 +210,7 @@
   industry: "Internal engineering"
   weight: 40
   web_description: "Promoted Git workflows, code review, CI/CD, unit testing and linting."
-  technologies: ["python","git","github-actions"]
+  technologies: ["python","git"]
   agents_range: null
   assistants_count: null
   featured: true
