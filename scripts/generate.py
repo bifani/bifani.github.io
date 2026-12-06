@@ -167,13 +167,17 @@ def render_all(profile, root=ROOT):
     for slug, title, template in page_specs:
         body = web.get_template(template).render(**context)
         outputs[f"hugo/content/{slug}.md"] = markdown_page({"title": title}, body)
-    for project in profile["projects"]:
+    domain_order = json.loads((root / "profile/schema.json").read_text(
+        encoding="utf-8"))["properties"]["projects"]["items"]["properties"]["domain"]["enum"]
+    ordered_projects = sorted(profile["projects"], key=lambda p: (
+        domain_order.index(p["domain"]), p["weight"], p["id"]))
+    for rank, project in enumerate(ordered_projects, start=1):
         if not project["featured"]:
             continue
         meta = {
             "title": project["title"], "description": context["project_context"](project),
             "employer": context["employers"][project["employer_id"]]["company"],
-            "weight": project["weight"],
+            "weight": rank,
         }
         body = web.get_template("project.md.j2").render(**context, project=project)
         outputs[f"hugo/content/projects/{project['id']}.md"] = markdown_page(meta, body)

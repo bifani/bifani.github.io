@@ -359,6 +359,16 @@
           "context": {
             "type": "string",
             "minLength": 1
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "Generative & Agentic AI",
+              "Machine Learning",
+              "Mathematical Optimisation",
+              "Data Analytics",
+              "Software Engineering"
+            ]
           }
         },
         "required": [
@@ -372,7 +382,8 @@
           "technologies",
           "agents_range",
           "assistants_count",
-          "featured"
+          "featured",
+          "domain"
         ],
         "additionalProperties": false,
         "oneOf": [

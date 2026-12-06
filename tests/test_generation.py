@@ -69,7 +69,7 @@ def test_config_and_project_metadata(profile, generated):
             document = generated[f"hugo/content/projects/{project['id']}.md"]
             metadata = yaml.safe_load(document.split("---", 2)[1])
             assert "date" not in metadata
-            assert metadata["weight"] == project["weight"]
+            assert isinstance(metadata["weight"], int)
 
 
 def test_private_values_are_not_generated(tmp_path, generated):
@@ -222,3 +222,19 @@ def test_scientific_qualification_is_cv_only(profile, generated):
         if path.startswith("hugo/"):
             assert "Italian National Scientific Qualification" not in content
             assert profile["research"]["qualification"] not in content
+
+
+def test_project_domain_order(profile, generated):
+    expected = ["Generative & Agentic AI","Machine Learning","Mathematical Optimisation","Data Analytics","Software Engineering"]
+    for employer in profile["experience"]:
+        projects = [p for p in profile["projects"]
+                    if p["employer_id"] == employer["id"] and p["featured"]]
+        def rank(project):
+            doc = generated[f"hugo/content/projects/{project['id']}.md"]
+            return yaml.safe_load(doc.split("---", 2)[1])["weight"]
+        ordered = sorted(projects, key=rank)
+        assert ordered == sorted(projects, key=lambda p: (
+            expected.index(p["domain"]), p["weight"], p["id"]))
+    modified = deepcopy(profile)
+    modified["projects"].reverse()
+    assert render_all(modified) == generated

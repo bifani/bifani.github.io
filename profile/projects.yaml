@@ -4,6 +4,7 @@
   role_id: "bip-senior-ds"
   title: "Enterprise Multi-agent Systems"
   industry: ["Financial Services"]
+  domain: "Generative & Agentic AI"
   weight: 10
   web_description: "Architecture and implementation of enterprise multi-agent applications supporting document analysis and information extraction. Responsibilities include backend design, agent orchestration, coordination of frontend and backend teams, and alignment with stakeholders."
   technologies: ["python","langgraph","microsoft-azure"]
@@ -16,6 +17,7 @@
   role_id: "bip-senior-ds"
   title: "RAG-based Virtual Assistants"
   industry: ["Public Administration"]
+  domain: "Generative & Agentic AI"
   weight: 20
   web_description: "Technical leadership for [[assistants_count]] virtual assistants supporting access to public services and information. The work includes knowledge ingestion, retrieval-augmented generation and coordination of multidisciplinary delivery teams."
   technologies: ["python","langgraph","microsoft-azure"]
@@ -28,6 +30,7 @@
   role_id: "bip-senior-ds"
   title: "Enterprise and Customer Assistants"
   industry: ["Telecommunications"]
+  domain: "Generative & Agentic AI"
   weight: 30
   web_description: "Implementation of customer-facing and employee virtual assistants, combining retrieval-augmented generation with tool-enabled agents and enterprise integrations such as websites, Microsoft Teams and intranet platforms."
   technologies: ["python","aws","openai-sdk","anthropic"]
@@ -40,6 +43,7 @@
   role_id: "bip-senior-ds"
   title: "AI Agent Evaluation"
   industry: ["Financial Services","Public Administration"]
+  domain: "Generative & Agentic AI"
   weight: 40
   web_description: "Evaluation of LLM-powered applications through question-answer datasets, qualitative and quantitative metrics, automated agent testing and assessment of knowledge base quality."
   technologies: ["python","deepeval","scenario"]
@@ -52,7 +56,8 @@
   role_id: "bip-senior-ds"
   title: "Automated Predictive Modelling"
   industry: ["Financial Services"]
-  weight: 50
+  domain: "Machine Learning"
+  weight: 10
   web_description: "Design and implementation of automated data processing, model training and hyperparameter optimisation pipelines supporting customer profiling and behavioural prediction."
   technologies: ["python","xgboost","optuna","pandas","polars","microsoft-azure"]
   agents_range: null
@@ -64,7 +69,8 @@
   role_id: "bip-senior-ds"
   title: "Multi-objective Negotiation Model"
   industry: ["Telecommunications"]
-  weight: 60
+  domain: "Mathematical Optimisation"
+  weight: 10
   web_description: "Designed an economic model using multi-objective optimisation to support balanced negotiations between stakeholders; coordinated a team of two Data Scientists."
   technologies: ["python","microsoft-azure"]
   agents_range: null
@@ -76,7 +82,8 @@
   role_id: "bip-senior-ds"
   title: "Intelligent Document Processing"
   industry: ["Financial Services","Telecommunications"]
-  weight: 70
+  domain: "Generative & Agentic AI"
+  weight: 50
   web_description: "Implemented document information extraction and complaint analysis, combining deterministic processing and LLMs, with integration into robotic process automation workflows where applicable."
   technologies: ["python","openai-sdk","anthropic","microsoft-azure","aws"]
   agents_range: null
@@ -88,7 +95,8 @@
   role_id: "bip-senior-ds"
   title: "Sustainability Document Generation"
   industry: ["Financial Services"]
-  weight: 80
+  domain: "Generative & Agentic AI"
+  weight: 60
   web_description: "Developed a generative AI solution to draft sustainability documents from corporate and public information, using web scraping and prompt engineering."
   technologies: ["python","openai-sdk"]
   agents_range: null
@@ -100,7 +108,8 @@
   role_id: "bip-senior-ds"
   title: "Customer Churn Prediction"
   industry: ["Telecommunications"]
-  weight: 90
+  domain: "Machine Learning"
+  weight: 20
   web_description: "Developed machine learning models to identify customers at risk of leaving and support retention strategies."
   technologies: ["python","aws"]
   agents_range: null
@@ -113,7 +122,8 @@
   title: "Graph-based Entity Resolution"
   industry: []
   context: "Internal R&D / MarTech"
-  weight: 100
+  domain: "Machine Learning"
+  weight: 30
   web_description: "Built identity stitching pipelines and a graph model to consolidate records into unified user profiles."
   technologies: ["python","google-cloud-platform","neo4j"]
   agents_range: null
@@ -125,7 +135,8 @@
   role_id: "bip-senior-ds"
   title: "Sales Performance Monitoring"
   industry: ["Telecommunications"]
-  weight: 110
+  domain: "Data Analytics"
+  weight: 10
   web_description: "Industrialised a seller monitoring dashboard and automated data processing to increase update frequency and reduce manual operations."
   technologies: ["python","sql","aws"]
   agents_range: null
@@ -137,7 +148,8 @@
   role_id: "intellera-manager"
   title: "Tax Compliance & Geospatial Analytics"
   industry: ["Public Administration"]
-  weight: 10
+  domain: "Data Analytics"
+  weight: 30
   web_description: "Led an analytics pipeline integrating municipal waste management data to assess payment compliance and support debt collection strategies. Produced choropleth maps to identify geographical patterns."
   technologies: ["python","sql","sqlite","git"]
   agents_range: null
@@ -149,6 +161,7 @@
   role_id: "intellera-manager"
   title: "Chronic Disease Classification"
   industry: ["Healthcare"]
+  domain: "Data Analytics"
   weight: 20
   web_description: "Implemented rule-based classification of chronic conditions and stratified patient populations according to clinical severity and economic impact."
   technologies: ["python","power-bi","git"]
@@ -162,7 +175,8 @@
   title: "Gender Equality Analytics"
   industry: []
   context: "Internal research"
-  weight: 30
+  domain: "Data Analytics"
+  weight: 40
   web_description: "Analysed gender disparities in senior leadership positions across public administration organisations."
   technologies: ["python","power-bi"]
   agents_range: null
@@ -174,7 +188,8 @@
   role_id: "methods-ds"
   title: "Public Health Analytics"
   industry: ["Healthcare"]
-  weight: 10
+  domain: "Machine Learning"
+  weight: 60
   web_description: "Development of automated pipelines for COVID-19 early-warning indicators, including clustering and statistical modelling. Coordinated a team supporting government decision-making through analytical reporting."
   technologies: ["python","r","scikit-learn","aws","git"]
   agents_range: null
@@ -186,7 +201,8 @@
   role_id: "methods-senior"
   title: "Intelligent Agent for Network Security"
   industry: ["Defence"]
-  weight: 20
+  domain: "Machine Learning"
+  weight: 40
   web_description: "Developed an intelligent agent and designed its operating and reinforcement learning environments for network security applications."
   technologies: ["python","microsoft-azure","docker","git"]
   agents_range: null
@@ -199,7 +215,8 @@
   title: "Acronym Recognition & Entity Extraction"
   industry: []
   context: "Internal R&D"
-  weight: 30
+  domain: "Machine Learning"
+  weight: 50
   web_description: "Implemented a reusable named entity recognition pipeline for identifying and classifying text entities in large documents."
   technologies: ["python","spacy","git"]
   agents_range: null
@@ -212,7 +229,8 @@
   title: "Software Engineering Best Practices"
   industry: []
   context: "Internal engineering"
-  weight: 40
+  domain: "Software Engineering"
+  weight: 10
   web_description: "Promoted Git workflows, code review, CI/CD, unit testing and linting."
   technologies: ["python","git"]
   agents_range: null
@@ -225,6 +243,7 @@
   title: "Student Vaccination Monitoring Dashboard"
   industry: []
   context: "Internal hackathon"
+  domain: "Data Analytics"
   weight: 50
   web_description: "Built a prototype dashboard monitoring student vaccination rates across UK universities, winning the company's inaugural hackathon."
   technologies: []

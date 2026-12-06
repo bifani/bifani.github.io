@@ -172,9 +172,9 @@ def validate_profile(profile, root=ROOT):
             role["id"] for role in employers[employer_id]["roles"]
         }:
             raise ValueError(f"Invalid role reference: {project['id']}")
-        weight = (employer_id, project["weight"])
+        weight = (employer_id, project["domain"], project["weight"])
         if weight in weights:
-            raise ValueError(f"Duplicate project weight within employer: {weight}")
+            raise ValueError(f"Duplicate project weight within employer and domain: {weight}")
         weights.add(weight)
         check_technologies(project["technologies"])
         if project["agents_range"] and project["agents_range"][0] > project["agents_range"][1]:

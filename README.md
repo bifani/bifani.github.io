@@ -13,7 +13,7 @@ Anatole remains the Hugo theme.
 
 Edit YAML for factual changes and the templates for formatting or medium-specific
 presentation. Do not edit generated Markdown, TeX, TOML or PDFs directly.
-Projects use stable IDs and explicit weights, not publication dates. The
+Projects use stable IDs and a five-domain taxonomy, not publication dates. The schema's ordered domain enum defines priority; project weights break ties within each employer/domain. Generated Hugo weights reflect that order. Domains are not displayed. The
 technology stack of each employer is derived from its projects and explicitly
 recorded additional technologies.
 
