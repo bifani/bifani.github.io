@@ -19,8 +19,8 @@ recorded additional technologies.
 
 ## Local development (Linux / WSL)
 
-Use uv 0.11, Python 3.11 or 3.12 (3.12 selected by `.python-version`) and Hugo Extended 0.125.5. The CI runs on Ubuntu 24.04;
-TeX Live packages are installed from the distribution repositories.
+Use uv 0.11, Python 3.11 or 3.12 (3.12 selected by `.python-version`) and Hugo Extended 0.125.5. The CI uses an Ubuntu 24.04 Docker toolchain (see `ci/Dockerfile`).
+TeX Live packages are installed from the distribution repositories when the image is built.
 
 ```sh
 git submodule update --init hugo/themes/anatole
@@ -75,3 +75,19 @@ https://github.com/bifani/photogallery.
 ## Quality checks
 
 Run `make check` for lockfile verification, schema validation, tests and Ruff lint. Run `uv run --locked pre-commit install` to install local hooks. Install Chromium with `uv run --locked python -m playwright install chromium` before running browser QA. CI also checks published PDF content and annotations, internal resources and responsive browser rendering. External credential validation is manual; a reachable page alone is not proof of certificate ownership.
+
+## CI build caches
+
+The toolchain image is tagged by the hash of `ci/Dockerfile` and reused from
+GHCR on subsequent runs. Trusted master runs build and publish missing images;
+PRs pull the image if accessible, otherwise build locally without publishing.
+The first build is intentionally cold. GHCR package permissions/visibility may
+need configuration if the package is not accessible to the workflow.
+The uv cache and Chromium cache are keyed by toolchain identity and lockfile.
+The public PDF cache uses the generated LaTeX source, Makefile, lockfile and
+actual toolchain image identity. Only master saves the PDF after privacy and
+regression checks. Cached PDFs are validated again before deployment; private
+compilation uses synthetic contacts and is never cached. Local Make targets
+retain their default fresh compilation behaviour; CI alone passes CV_PREBUILT=1
+for the already compiled/restored PDF. Review GitHub Actions step durations
+across cold and warm runs to measure the actual improvement.

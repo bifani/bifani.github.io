@@ -30,7 +30,8 @@ cv-private: generate
 	cd cv && $(LATEXMK) $(LATEX_FLAGS) -outdir=build/private -jobname=Simone_Bifani_CV_private build/generated/PrivateResume.tex
 	test -s $(PRIVATE_PDF)
 
-stage-public-cv: cv-public
+stage-public-cv: $(if $(filter 1,$(CV_PREBUILT)),generate,cv-public)
+	test -s $(PUBLIC_PDF)
 	mkdir -p hugo/static/documents
 	cp $(PUBLIC_PDF) $(SITE_PDF)
 
