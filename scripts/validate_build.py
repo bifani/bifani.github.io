@@ -15,9 +15,11 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.hrefs = []
+        self.anchors = []
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
+            self.anchors.append(dict(attrs))
             href = dict(attrs).get("href")
             if href:
                 self.hrefs.append(href)
@@ -37,7 +39,7 @@ def links(text):
 
 def validate_site(root, profile):
     for slug in ("", "about", "experience", "projects", "expertise",
-                 "research", "qualifications", "cv"):
+                 "research", "qualifications"):
         html(root / slug / "index.html")
     pdf = root / PDF_PATH
     if not pdf.is_file() or pdf.stat().st_size < 1000:
@@ -45,10 +47,32 @@ def validate_site(root, profile):
     with pdf.open("rb") as file:
         if file.read(5) != b"%PDF-":
             raise ValueError("Published CV is not a PDF")
-    for slug in ("", "cv"):
-        paths = {urlparse(href).path for href in links(html(root / slug / "index.html"))}
-        if "/" + PDF_PATH not in paths:
-            raise ValueError(f"Missing download link in {slug or 'homepage'}")
+    if (root / "cv/index.html").exists():
+        raise ValueError("Dedicated CV page must not be published")
+    for slug in ("", "about", "experience", "projects", "expertise",
+                 "research", "qualifications"):
+        parser = Links()
+        parser.feed(html(root / slug / "index.html"))
+        downloads = [anchor for anchor in parser.anchors
+                     if urlparse(anchor.get("href", "")).path == "/" + PDF_PATH]
+        if len(downloads) != 1:
+            raise ValueError(f"Expected one CV icon in {slug or 'homepage'}")
+        anchor = downloads[0]
+        if "download" not in anchor or "nofollow" not in anchor.get("rel", "").split():
+            raise ValueError("CV icon must carry download and nofollow")
+        if anchor.get("aria-label") != "Download CV (PDF)":
+            raise ValueError("Missing accessible CV icon label")
+        if any(urlparse(href).path == "/cv/" for href in parser.hrefs):
+            raise ValueError("Obsolete CV navigation link")
+    robots = html(root / "robots.txt")
+    if "Disallow: /documents/" not in robots:
+        raise ValueError("Missing CV crawler exclusion")
+    for bot in ("GPTBot", "ClaudeBot", "Google-Extended", "CCBot", "Bytespider"):
+        if f"User-agent: {bot}" not in robots:
+            raise ValueError(f"Missing crawler policy: {bot}")
+    sitemap = html(root / "sitemap.xml")
+    if "/cv/" in sitemap or PDF_PATH in sitemap:
+        raise ValueError("CV page or PDF exposed in sitemap")
     credential_links = set(links(html(root / "qualifications/index.html")))
     for cert in profile["certifications"]:
         if cert["url"] not in credential_links:

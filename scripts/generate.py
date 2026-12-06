@@ -181,7 +181,6 @@ def render_all(profile, root=ROOT):
         ("expertise", "Technical Skills", "expertise.md.j2"),
         ("research", "Research", "research.md.j2"),
         ("qualifications", "Education & Certifications", "qualifications.md.j2"),
-        ("cv", "Curriculum Vitae", "cv.md.j2"),
         ("projects/_index", "My Projects", "projects-index.md.j2"),
     ]
     for slug, title, template in page_specs:

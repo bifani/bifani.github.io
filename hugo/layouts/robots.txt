@@ -1,0 +1,15 @@
+# General crawling policy
+User-agent: *
+Allow: /
+Disallow: /documents/
+
+# AI training crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: Bytespider
+Disallow: /
+
+# Sitemap
+Sitemap: {{ "sitemap.xml" | absURL }}

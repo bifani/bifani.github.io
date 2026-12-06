@@ -59,7 +59,9 @@ def test_config_and_project_metadata(profile, generated):
     assert config["theme"] == "anatole"
     assert config["params"]["customCss"] == ["css/responsive.css"]
     assert config["params"]["profileEmployers"] == [x["company"] for x in profile["experience"]]
-    assert any(item["url"] == "/cv/" for item in config["menu"]["main"])
+    assert not any(item["url"] == "/cv/" for item in config["menu"]["main"])
+    assert "hugo/content/cv.md" not in generated
+    assert "Download CV (PDF)" not in generated["hugo/content/_index.md"]
     assert any(item["url"].endswith("/photogallery/") for item in config["menu"]["main"])
     for project in profile["projects"]:
         if project["featured"]:

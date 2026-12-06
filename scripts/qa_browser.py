@@ -41,15 +41,15 @@ def interactions(page, base, width):
         expect(burger).to_have_attribute("aria-expanded", "false")
         burger.click()
         expect(nav).to_be_visible()
-        nav.get_by_role("link", name="CV", exact=True).click()
-        page.wait_for_url("**/cv/")
+        nav.get_by_role("link", name="Experience", exact=True).click()
+        page.wait_for_url("**/experience/")
         expect(nav).to_be_hidden()
         burger.click()
     else:
         expect(nav).to_be_visible()
         expect(burger).to_be_hidden()
-        nav.get_by_role("link", name="CV", exact=True).click()
-        page.wait_for_url("**/cv/")
+        nav.get_by_role("link", name="Experience", exact=True).click()
+        page.wait_for_url("**/experience/")
     control = page.get_by_role("button", name="Toggle colour theme")
     expect(control).to_be_visible()
     control.click()
@@ -64,8 +64,15 @@ def interactions(page, base, width):
     assert_theme(page, "light")
     expect(control).to_have_attribute("aria-pressed", "false")
     no_overflow(page)
-    response = page.request.get(base + "/documents/Simone_Bifani_CV.pdf")
-    assert response.ok and response.body().startswith(b"%PDF-")
+    icon = page.get_by_role("link", name="Download CV (PDF)", exact=True)
+    expect(icon).to_be_visible()
+    expect(icon).to_have_attribute("download", "Simone_Bifani_CV.pdf")
+    expect(icon).to_have_attribute("rel", "nofollow")
+    with page.expect_download() as download:
+        icon.click()
+    assert download.value.suggested_filename == "Simone_Bifani_CV.pdf"
+    assert download.value.failure() is None
+    assert Path(download.value.path()).read_bytes().startswith(b"%PDF-")
 
 
 def main():
@@ -83,7 +90,7 @@ def main():
                 page = browser.new_page(viewport={"width": width, "height": 667 if width == 375 else 900})
                 for theme in ("light", "dark"):
                     page.emulate_media(color_scheme=theme)
-                    for slug in ("", "experience/", "projects/", "expertise/", "qualifications/", "cv/"):
+                    for slug in ("", "experience/", "projects/", "expertise/", "qualifications/", "research/"):
                         response = page.goto(f"{base}/{slug}", wait_until="networkidle")
                         assert response and response.ok, slug
                         assert_theme(page, theme)
