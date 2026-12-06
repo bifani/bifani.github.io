@@ -65,7 +65,10 @@ files, signatures or confidential customer data. Private compilation requires an
 explicit target and an ignored local file; public compilation never reads it.
 
 CI validates pull requests, builds the public PDF and website, and uploads
-`website-preview` and `curriculum-vitae` artifacts. Only master can deploy to
+`website-preview` and `curriculum-vitae` artifacts. To review a proposed CV, open
+ the PR's successful GitHub Actions run and download the separate
+ `curriculum-vitae` artifact (ZIP containing only the public PDF). Artifacts
+ are retained for 14 days. Only master can deploy to
 `gh-pages`. The public PDF is generated during the build rather than committed
 to the source branch.
 
@@ -75,6 +78,12 @@ https://github.com/bifani/photogallery.
 ## Quality checks
 
 Run `make check` for lockfile verification, schema validation, tests and Ruff lint. Install local Git hooks with `uv run --locked prek install --overwrite`; run `uv run --locked prek run --all-files` to check them manually. The existing `.pre-commit-config.yaml` is shared with prek. Install Chromium with `uv run --locked python -m playwright install chromium` before running browser QA. CI also checks published PDF content and annotations, internal resources and responsive browser rendering. External credential validation is manual; a reachable page alone is not proof of certificate ownership.
+
+## Change workflow
+
+Create a dedicated branch and pull request for each focused intervention. Review
+changes and require successful CI against the current master baseline before
+merging. Verify deployment after each merge and delete merged branches.
 
 ## CI build caches
 
