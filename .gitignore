@@ -24,3 +24,13 @@ __pycache__/
 /hugo/resources/_gen/
 /preview/
 /mkdocs/site/
+
+# Local secrets and private document variants
+.env
+.env.*
+!.env.example
+!.env.template
+*.key
+*.p12
+*.pfx
+*private*.pdf

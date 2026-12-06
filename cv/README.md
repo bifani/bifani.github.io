@@ -34,3 +34,14 @@ contains TeX-special characters, escape them appropriately.
 
 Run `make test` after changing data or templates. See the root README for
 dependencies. CI checks public/private compilation with synthetic contacts only.
+
+## Public release privacy gate
+
+CI checks the public PDF text, document metadata and XMP, URL annotations,
+embedded files, JavaScript and interactive forms. Only the canonical public PDF
+may appear in the deployment artifact. A full-history Git audit checks reachable
+objects for private filenames and selected credential signatures without logging
+secret values. Run `python -m scripts.qa_privacy --history` in a full clone.
+This is a heuristic audit, not proof of absence of personal data. It does not
+cover deleted remote refs, external caches, forks or previously downloaded copies.
+Investigate findings privately; do not rewrite history automatically.

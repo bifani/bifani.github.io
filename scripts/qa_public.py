@@ -8,6 +8,7 @@ import subprocess
 import unicodedata
 
 from scripts.validate_profile import load_profile
+from scripts.qa_privacy import check_sensitive, check_tree
 
 PDF = "documents/Simone_Bifani_CV.pdf"
 EMAIL = re.compile(r"\b[\w.+%-]+@[\w.-]+\.[A-Za-z]{2,}\b")
@@ -62,9 +63,21 @@ def pdf_check(path, profile):
     metadata = subprocess.check_output(["pdfinfo", str(path)], text=True)
     if not re.search(r"^Pages:\s+3$", metadata, re.M):
         raise ValueError("Unexpected CV page count")
-    combined = text + metadata
-    if EMAIL.search(combined) or PHONE.search(combined) or "PRIVATEPHONEFIXTURE" in combined:
-        raise ValueError("Public PDF contains private contact information")
+    xmp = subprocess.check_output(["pdfinfo", "-meta", str(path)], text=True)
+    check_sensitive(text + "\n" + metadata + "\n" + xmp)
+    attachments = subprocess.check_output(["pdfdetach", "-list", str(path)], text=True)
+    if not re.match(r"^0 embedded files\b", attachments):
+        raise ValueError("Public PDF contains embedded attachments")
+    javascript = subprocess.check_output(["pdfinfo", "-js", str(path)], text=True)
+    if javascript.strip():
+        raise ValueError("Unexpected PDF JavaScript")
+    fields = dict(line.split(":", 1) for line in metadata.splitlines() if ":" in line)
+    if fields.get("Author", "").strip() != profile["personal"]["name"]:
+        raise ValueError("Unexpected PDF author metadata")
+    if fields.get("Title", "").strip() != profile["personal"]["name"] + " - CV":
+        raise ValueError("Unexpected PDF title metadata")
+    if fields.get("Form", "").strip() != "none":
+        raise ValueError("Unexpected interactive PDF form")
     normalized = normalize(text.replace("-\n", ""))
     expected = ["Professional Summary", "Professional Experience", "Research Experience",
                 "Technical Skills", "Education", "Certifications", "Languages"]
@@ -74,6 +87,7 @@ def pdf_check(path, profile):
         if normalize(value).replace("&", "and") not in normalized.replace("&", "and"):
             raise ValueError(f"Missing CV content: {value}")
     urls = subprocess.check_output(["pdfinfo", "-url", str(path)], text=True)
+    check_sensitive(urls)
     for cert in profile["certifications"]:
         if cert["url"] not in urls:
             raise ValueError(f"Missing PDF credential link: {cert['name']}")
@@ -101,6 +115,7 @@ def main():
     check_links(args.directory, args.base_url)
     pdf_check(args.directory / PDF, load_profile())
     check_privacy(args.directory)
+    check_tree(args.directory)
 
 
 if __name__ == "__main__":

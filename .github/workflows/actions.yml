@@ -25,6 +25,9 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Audit reachable Git history
+        run: python3 -m scripts.qa_privacy --history
       - name: Initialise Anatole
         run: git submodule update --init hugo/themes/anatole
       - uses: actions/setup-python@v6
@@ -135,6 +138,9 @@ jobs:
         with:
           name: pages-site
           path: site/
+      - name: Verify deployment artifact contains only the public PDF
+        run: |
+          python3 -c 'from pathlib import Path; from scripts.qa_privacy import check_tree; check_tree(Path("site"))'
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
