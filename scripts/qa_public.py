@@ -58,6 +58,38 @@ def normalize(value):
     return " ".join(unicodedata.normalize("NFKC", value).split()).casefold()
 
 
+def check_pdf_urls(report, profile):
+    """Compare PDF URI annotations with the explicitly public profile links."""
+    expected = {profile["personal"]["links"][key]
+                for key in ("linkedin", "website", "scholar")}
+    expected.update(cert["url"] for cert in profile["certifications"])
+    expected.update("https://doi.org/" + item["doi"] if "doi" in item else item["url"]
+                    for item in profile["research"]["publications"])
+
+    # Poppler reports: Page  Type  URL. Decode percent-encoded DOI parentheses.
+    def canonical(url):
+        return unquote(url)
+
+    allowed = {canonical(url) for url in expected}
+    actual = set()
+    for line in report.splitlines():
+        if not line.strip() or re.fullmatch(r"\s*Page\s+Type\s+URL\s*", line):
+            continue
+        match = re.fullmatch(r"\s*\d+\s+\S+\s+(\S+)\s*", line)
+        if not match:
+            raise ValueError("Unexpected PDF URL report format")
+        url = match.group(1)
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise ValueError("Unexpected PDF link scheme or credentials")
+        value = canonical(url)
+        if value not in allowed:
+            raise ValueError("Unapproved PDF URL annotation")
+        actual.add(value)
+    if actual != allowed:
+        raise ValueError("Missing expected public PDF URL annotation")
+
+
 def pdf_check(path, profile):
     text = subprocess.check_output(["pdftotext", str(path), "-"], text=True)
     metadata = subprocess.check_output(["pdfinfo", str(path)], text=True)
@@ -87,10 +119,7 @@ def pdf_check(path, profile):
         if normalize(value).replace("&", "and") not in normalized.replace("&", "and"):
             raise ValueError(f"Missing CV content: {value}")
     urls = subprocess.check_output(["pdfinfo", "-url", str(path)], text=True)
-    check_sensitive(urls)
-    for cert in profile["certifications"]:
-        if cert["url"] not in urls:
-            raise ValueError(f"Missing PDF credential link: {cert['name']}")
+    check_pdf_urls(urls, profile)
     print("Public PDF: 3 pages, required sections and credential annotations verified")
 
 
