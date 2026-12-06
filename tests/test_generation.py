@@ -238,3 +238,16 @@ def test_project_domain_order(profile, generated):
     modified = deepcopy(profile)
     modified["projects"].reverse()
     assert render_all(modified) == generated
+
+
+def test_project_domain_navigation(profile, generated):
+    config = tomllib.loads(generated["hugo/config.toml"])
+    assert config["params"]["projectDomains"] == [
+        "Generative & Agentic AI", "Machine Learning", "Mathematical Optimisation",
+        "Data Analytics", "Software Engineering",
+    ]
+    for project in profile["projects"]:
+        if project["featured"]:
+            doc = generated[f"hugo/content/projects/{project['id']}.md"]
+            metadata = yaml.safe_load(doc.split("---", 2)[1])
+            assert metadata["domain"] == project["domain"]

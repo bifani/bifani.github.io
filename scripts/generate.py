@@ -169,6 +169,7 @@ def render_all(profile, root=ROOT):
         outputs[f"hugo/content/{slug}.md"] = markdown_page({"title": title}, body)
     domain_order = json.loads((root / "profile/schema.json").read_text(
         encoding="utf-8"))["properties"]["projects"]["items"]["properties"]["domain"]["enum"]
+    context["project_domains"] = domain_order
     ordered_projects = sorted(profile["projects"], key=lambda p: (
         domain_order.index(p["domain"]), p["weight"], p["id"]))
     for rank, project in enumerate(ordered_projects, start=1):
@@ -178,6 +179,7 @@ def render_all(profile, root=ROOT):
             "title": project["title"], "description": context["project_context"](project),
             "employer": context["employers"][project["employer_id"]]["company"],
             "weight": rank,
+            "domain": project["domain"],
         }
         body = web.get_template("project.md.j2").render(**context, project=project)
         outputs[f"hugo/content/projects/{project['id']}.md"] = markdown_page(meta, body)

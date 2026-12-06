@@ -9,14 +9,20 @@
         {{ $entries := where $pages "Params.employer" $employer }}
         {{ if $entries }}
           <h2>{{ $employer }}</h2>
-          <ul class="project-list">
-            {{ range $entries.ByWeight }}
-              <li>
-                <a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a>
-                {{ with .Description }}<br><small>{{ . }}</small>{{ end }}
-              </li>
+          {{ range $.Site.Params.projectDomains }}
+            {{ $domain := . }}
+            {{ $projects := where $entries "Params.domain" $domain }}
+            {{ if $projects }}
+              <section class="project-domain">
+                <h3>{{ $domain }}</h3>
+                <ul class="project-list">
+                  {{ range $projects.ByWeight }}
+                    <li><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a></li>
+                  {{ end }}
+                </ul>
+              </section>
             {{ end }}
-          </ul>
+          {{ end }}
         {{ end }}
       {{ end }}
     </div>

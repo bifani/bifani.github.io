@@ -65,3 +65,21 @@ img {
     overflow-y: auto;
   }
 }
+
+/* Compact portfolio navigation, with a clear employer/domain hierarchy. */
+.post__content .project-domain h3 {
+  font-size: 1.15rem;
+  margin: 1.1rem 0 0.35rem;
+  line-height: 1.4;
+}
+
+.post__content .project-domain .project-list {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.post__content .project-domain .project-list li {
+  margin: 0.25rem 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
