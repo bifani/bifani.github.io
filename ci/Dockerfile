@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 ARG DEBIAN_FRONTEND=noninteractive
 ARG HUGO_VERSION=0.125.5
-ARG PLAYWRIGHT_VERSION=1.51.0
+ARG PLAYWRIGHT_VERSION=1.65.3
 COPY --from=ghcr.io/astral-sh/uv:0.11.0 /uv /uvx /usr/local/bin/
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl git make python3 latexmk texlive-latex-base \
