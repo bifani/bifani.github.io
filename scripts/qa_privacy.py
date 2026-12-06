@@ -1,5 +1,5 @@
 """Fail-closed checks for private data in public outputs and reachable Git history."""
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 import argparse
 import re
 import subprocess
