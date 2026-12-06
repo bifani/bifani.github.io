@@ -21,6 +21,10 @@ enableRobotsTXT = true
   images = ["images/profile2.jpg"]
   profileEmployers = {{ experience | map(attribute='company') | list | toml_string }}
 
+  [params.analytics]
+    enabled = {{ personal.analytics.enabled | lower }}
+    shinystatId = {{ personal.analytics.shinystat_id | toml_string }}
+
   [params.math]
     enable = false
     use = "katex"

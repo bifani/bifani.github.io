@@ -194,3 +194,10 @@ def test_industry_taxonomy(profile, generated):
                 assert "**Sector:** " + ", ".join(sorted(project["industry"])) in document
             else:
                 assert "**Project context:** " + project["context"] in document
+
+
+def test_analytics_config(profile, generated):
+    config = tomllib.loads(generated["hugo/config.toml"])
+    assert config["params"]["analytics"]["shinystatId"] == profile["personal"]["analytics"]["shinystat_id"]
+    assert config["params"]["analytics"]["enabled"] is True
+    assert profile["personal"]["analytics"]["shinystat_id"] not in generated[CV]

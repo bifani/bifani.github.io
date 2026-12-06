@@ -5,6 +5,9 @@ tagline: ["Machine Learning","Generative AI","Technical Leadership"]
 sidebar_specialisation: "Machine Learning & Generative AI"
 location: "Rome, Italy"
 years_experience: 15
+analytics:
+  shinystat_id: "SS-56777605-08c3e"
+  enabled: true
 links:
   linkedin: "https://www.linkedin.com/in/simone-bifani/"
   website: "https://bifani.github.io/"

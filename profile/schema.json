@@ -106,6 +106,23 @@
         "sidebar_specialisation": {
           "type": "string",
           "minLength": 1
+        },
+        "analytics": {
+          "type": "object",
+          "properties": {
+            "shinystat_id": {
+              "type": "string",
+              "pattern": "^SS-[0-9]+-[a-zA-Z0-9]+$"
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "shinystat_id",
+            "enabled"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -121,7 +138,8 @@
         "web_home",
         "web_about",
         "core",
-        "sidebar_specialisation"
+        "sidebar_specialisation",
+        "analytics"
       ],
       "additionalProperties": false
     },
