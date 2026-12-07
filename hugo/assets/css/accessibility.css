@@ -1,0 +1,8 @@
+/* Preserve the blue accent while meeting normal-text contrast on white. */
+html.theme--light .post a:not(.btn) {
+  color: #426b9b;
+}
+.post p a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
