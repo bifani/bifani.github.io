@@ -38,3 +38,9 @@ PR: shared build, schema/lint/tests/privacy, public/private CV, content, SEO, ac
 ## Completion criteria
 
 All planned interventions implemented or explicitly documented as deferred with rationale; all relevant CI green; actual deployed site verified; no residual project branches or open plan PRs; final measured baseline comparison and limitations documented. Stop and seek user input for substantive design changes, security/privacy policy changes, required settings/approval, or an inaccessible tool. Do not modify unrelated PRs. Before each iteration re-read master and open PRs, use expected head SHA and non-force ref updates; do not create duplicate work when a plan PR is active. If CI is pending, report or defer until next iteration rather than merge prematurely.
+
+## Verified progress (2026-12-07)
+
+Portfolio PR #47: PR run 47882731056 passed visual manifest comparison and accessibility baseline. Master run 47883422617 passed build, SEO, Chromium, PDF regression and deployment; visual comparison skipped on master. Cross-browser, extended visual coverage, PDF accessibility, security, performance and live smoke verification remain unverified.
+
+Keep composite backlog items unchecked until every acceptance criterion is verified. Successful deployment workflow is not evidence of live endpoint verification.
