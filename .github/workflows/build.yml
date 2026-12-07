@@ -90,6 +90,16 @@ jobs:
         run: bash ci/run.sh make preview-build CV_PREBUILT=1
       - name: Check public website and PDF regression
         run: bash ci/run.sh make validate-public
+      - name: Render and inspect public PDF
+        run: bash ci/run.sh uv run --locked python -m scripts.qa_pdf_render
+      - name: Upload public PDF QA report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdf-qa-report
+          path: pdf-qa-report/
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Validate SEO and social metadata
         run: bash ci/run.sh uv run --locked python -m scripts.qa_seo hugo/public --base-url https://bifani.github.io/ --strict --strict-social --strict-crawler --jsonld
       - name: Upload website preview
