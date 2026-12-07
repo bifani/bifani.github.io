@@ -267,3 +267,11 @@ def test_streamlined_skill_taxonomy(profile, generated):
         value = ", ".join(item["name"] for item in group["items"])
         assert value in generated["hugo/content/expertise.md"]
         assert tex(value) in generated[CV]
+
+
+def test_professional_social_links_only(profile, generated):
+    config = tomllib.loads(generated["hugo/config.toml"])
+    assert [item["title"] for item in config["params"]["socialIcons"]] == ["LinkedIn", "GitHub"]
+    assert [item["url"] for item in config["params"]["socialIcons"]] == [
+        profile["personal"]["links"]["linkedin"], profile["personal"]["links"]["github"],
+    ]
