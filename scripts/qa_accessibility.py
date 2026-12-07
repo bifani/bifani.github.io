@@ -45,7 +45,16 @@ def main():
         Path("accessibility-report.json").write_text(
             json.dumps(results, indent=2), encoding="utf-8"
         )
-    print(f"Accessibility baseline: {len(results)} scenarios; findings advisory")
+    assert len(results) == 24, "Incomplete accessibility scenario coverage"
+    failures = [
+        (result["page"], result["width"], result["theme"], violation["id"])
+        for result in results
+        for violation in result["violations"]
+    ]
+    for failure in failures:
+        print("Accessibility violation:", *failure)
+    assert not failures, f"{len(failures)} accessibility rule violations"
+    print(f"Accessibility gate: {len(results)} scenarios passed")
 
 
 if __name__ == "__main__":
