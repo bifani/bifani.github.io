@@ -73,3 +73,18 @@ def test_strict_crawler_exit(tmp_path, monkeypatch):
     with pytest.raises(SystemExit) as error:
         main()
     assert error.value.code == 1
+
+
+def test_jsonld_profile(tmp_path):
+    from scripts.qa_seo import inspect_jsonld
+
+    page = tmp_path / "index.html"
+    page.write_text('<script type="application/ld+json">{bad}</script>', encoding="utf-8")
+    assert len(inspect_jsonld(tmp_path, "https://example.com/")) == 2
+    page.write_text(
+        '<script type="application/ld+json">'
+        '{"@context":"https://schema.org","@type":"ProfilePage","url":"https://example.com/",'
+        '"mainEntity":{"@type":"Person","name":"Example","url":"https://example.com/",'
+        '"@id":"https://example.com/#person"}}</script>', encoding="utf-8"
+    )
+    assert inspect_jsonld(tmp_path, "https://example.com/") == []
