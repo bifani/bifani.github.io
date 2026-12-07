@@ -1,0 +1,146 @@
+name: Reusable website build
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Audit reachable Git history
+        run: python3 -m scripts.qa_privacy --history
+      - name: Initialise Anatole
+        run: git submodule update --init hugo/themes/anatole
+      - name: Prepare toolchain image
+        id: toolchain
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}/ci-toolchain
+          TOOLCHAIN_HASH: ${{ hashFiles('ci/Dockerfile') }}
+          REGISTRY_TOKEN: ${{ github.token }}
+          TRUSTED_PUSH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
+        run: |
+          set -euo pipefail
+          image="${IMAGE,,}:$TOOLCHAIN_HASH"
+          if [[ "$TRUSTED_PUSH" == true ]]; then
+            printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          fi
+          if docker pull "$image"; then
+            docker tag "$image" profile-ci:local
+            echo "Toolchain image cache hit"
+          else
+            docker build --tag profile-ci:local ci/
+            if [[ "$TRUSTED_PUSH" == true ]]; then
+              docker tag profile-ci:local "$image"
+              docker push "$image"
+            fi
+          fi
+          docker logout ghcr.io || true
+          echo "image_id=$(docker image inspect profile-ci:local --format '{{.Id}}' | cut -d: -f2)" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/profile-uv" "$RUNNER_TEMP/profile-playwright"
+      - name: Restore uv cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/profile-uv
+          key: uv-${{ runner.os }}-${{ steps.toolchain.outputs.image_id }}-${{ hashFiles('uv.lock') }}
+          restore-keys: uv-${{ runner.os }}-${{ steps.toolchain.outputs.image_id }}-
+      - name: Synchronise locked Python environment
+        run: bash ci/run.sh uv sync --locked --python /usr/bin/python3
+      - name: Validate canonical profile and generation
+        run: |
+          bash ci/run.sh make check
+          bash ci/run.sh uv run --locked prek run --all-files
+          test -z "$(git ls-files cv/personal.local.tex cv/build hugo/static/documents/Simone_Bifani_CV.pdf)"
+          git check-ignore cv/personal.local.tex cv/build/private/Simone_Bifani_CV_private.pdf
+      - name: Generate canonical sources
+        run: bash ci/run.sh make generate
+      - name: Restore validated public PDF
+        id: pdf-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: cv/build/public/Simone_Bifani_CV.pdf
+          key: public-cv-v1-${{ steps.toolchain.outputs.image_id }}-${{ hashFiles('cv/build/generated/Resume.tex', 'Makefile', 'uv.lock') }}
+      - name: Test public and private compilation using synthetic contacts
+        env:
+          PDF_CACHE_HIT: ${{ steps.pdf-cache.outputs.cache-hit }}
+        run: |
+          set -euo pipefail
+          test ! -e cv/personal.local.tex
+          trap 'rm -f cv/personal.local.tex; rm -rf cv/build/private; rm -f /tmp/cv-public.txt /tmp/cv-private.txt' EXIT
+          printf '%s\n' '\renewcommand{\privatephone}{PRIVATEPHONEFIXTURE}' '\renewcommand{\privateemail}{private-fixture@example.invalid}' > cv/personal.local.tex
+          if [[ "$PDF_CACHE_HIT" != true ]]; then
+            bash ci/run.sh make cv-public
+          fi
+          bash ci/run.sh pdftotext cv/build/public/Simone_Bifani_CV.pdf - > /tmp/cv-public.txt
+          if grep -Fq -e PRIVATEPHONEFIXTURE -e private-fixture@example.invalid /tmp/cv-public.txt; then
+            echo "Private fixture leaked into the public CV" >&2
+            exit 1
+          fi
+          bash ci/run.sh make cv-private
+          bash ci/run.sh pdftotext cv/build/private/Simone_Bifani_CV_private.pdf - > /tmp/cv-private.txt
+          grep -Fq PRIVATEPHONEFIXTURE /tmp/cv-private.txt
+          grep -Fq private-fixture@example.invalid /tmp/cv-private.txt
+      - name: Build website and public CV
+        run: bash ci/run.sh make website CV_PREBUILT=1
+      - name: Build local preview
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: bash ci/run.sh make preview-build CV_PREBUILT=1
+      - name: Check public website and PDF regression
+        run: |
+          bash ci/run.sh uv run --locked python -m scripts.qa_public hugo/public --base-url https://bifani.github.io/
+          if test -d preview; then
+            bash ci/run.sh uv run --locked python -m scripts.qa_public preview --base-url http://localhost:8000/
+          fi
+      - name: Restore Chromium cache
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/profile-playwright
+          key: chromium-${{ runner.os }}-${{ steps.toolchain.outputs.image_id }}-${{ hashFiles('uv.lock') }}
+      - name: Install Chromium
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: bash ci/run.sh uv run --locked python -m playwright install chromium
+      - name: Responsive browser tests
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        run: bash ci/run.sh uv run --locked python -m scripts.qa_browser
+      - name: Save validated public PDF
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && steps.pdf-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: cv/build/public/Simone_Bifani_CV.pdf
+          key: ${{ steps.pdf-cache.outputs.cache-primary-key }}
+      - name: Check external credential reachability
+        run: bash ci/run.sh uv run --locked python -m scripts.qa_credentials
+        continue-on-error: true
+      - name: Upload website preview
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: website-preview
+          path: preview/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload public CV
+        uses: actions/upload-artifact@v7
+        with:
+          name: curriculum-vitae
+          path: cv/build/public/Simone_Bifani_CV.pdf
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload deployment site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v7
+        with:
+          name: pages-site
+          path: hugo/public/
+          if-no-files-found: error
+          retention-days: 1
