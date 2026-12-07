@@ -11,9 +11,16 @@ class Page(HTMLParser):
         self.titles = []
         self.canonicals = []
         self.in_title = False
+        self.refresh = []
+        self.descriptions = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "meta":
+            if attrs.get("http-equiv", "").lower() == "refresh":
+                self.refresh.append(attrs.get("content", ""))
+            if attrs.get("name", "").lower() == "description":
+                self.descriptions.append(attrs.get("content", ""))
         if tag == "title":
             self.titles.append("")
             self.in_title = True
@@ -41,6 +48,12 @@ def inspect(root, base):
             continue
         page = Page()
         page.feed(path.read_text(encoding="utf-8"))
+        if relative == "page/1/index.html" and page.canonicals == [base]:
+            if any(value.split(";", 1)[-1].strip().lower() == "url=" + base.lower()
+                   for value in page.refresh):
+                continue  # Hugo first-page redirect to the homepage
+        if len(page.descriptions) != 1 or not page.descriptions[0].strip():
+            issues.append(f"{relative}: missing or duplicate description")
         if len(page.titles) != 1 or not page.titles[0].strip():
             issues.append(f"{relative}: missing or duplicate title")
         else:
