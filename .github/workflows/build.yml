@@ -141,8 +141,8 @@ jobs:
       - name: Compare visual manifest with validated reference
         if: github.event_name == 'pull_request'
         run: |
-          if test -f docs/visual-baseline.json; then
-            bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare docs/visual-baseline.json visual-reports/manifest.json
+          if git show "${{ github.event.pull_request.base.sha }}:docs/visual-baseline.json" > visual-reports/reference.json 2>/dev/null; then
+            bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare visual-reports/reference.json visual-reports/manifest.json
           else
             echo "No reviewed reference manifest committed yet" >> "$GITHUB_STEP_SUMMARY"
           fi
