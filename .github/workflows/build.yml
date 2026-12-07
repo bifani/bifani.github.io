@@ -138,6 +138,14 @@ jobs:
           path: visual-reports/
           if-no-files-found: error
           retention-days: 14
+      - name: Compare visual manifest with validated reference
+        if: github.event_name == 'pull_request'
+        run: |
+          if test -f docs/visual-baseline.json; then
+            bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare docs/visual-baseline.json visual-reports/manifest.json
+          else
+            echo "No reviewed reference manifest committed yet" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Save validated public PDF
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && steps.pdf-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
