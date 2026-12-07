@@ -100,6 +100,21 @@ jobs:
           if test -d preview; then
             bash ci/run.sh uv run --locked python -m scripts.qa_public preview --base-url http://localhost:8000/
           fi
+      - name: Upload website preview
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v7
+        with:
+          name: website-preview
+          path: preview/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload public CV
+        uses: actions/upload-artifact@v7
+        with:
+          name: curriculum-vitae
+          path: cv/build/public/Simone_Bifani_CV.pdf
+          if-no-files-found: error
+          retention-days: 14
       - name: Restore Chromium cache
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         uses: actions/cache@v4
@@ -121,21 +136,6 @@ jobs:
       - name: Check external credential reachability
         run: bash ci/run.sh uv run --locked python -m scripts.qa_credentials
         continue-on-error: true
-      - name: Upload website preview
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
-        uses: actions/upload-artifact@v7
-        with:
-          name: website-preview
-          path: preview/
-          if-no-files-found: error
-          retention-days: 14
-      - name: Upload public CV
-        uses: actions/upload-artifact@v7
-        with:
-          name: curriculum-vitae
-          path: cv/build/public/Simone_Bifani_CV.pdf
-          if-no-files-found: error
-          retention-days: 14
       - name: Upload deployment site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v7
