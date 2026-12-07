@@ -1,4 +1,6 @@
 """Capture reviewable screenshots of the public website."""
+import hashlib
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,6 +15,7 @@ def main():
     directory = Path("preview").resolve()
     output = Path("visual-reports")
     output.mkdir(exist_ok=True)
+    manifest = {}
     server = ThreadingHTTPServer(
         ("127.0.0.1", 8000), partial(SimpleHTTPRequestHandler, directory=directory)
     )
@@ -46,8 +49,13 @@ def main():
                             full_page=True,
                         )
                         assert first == second, f"Unstable screenshot: {name}-{width}-{theme}"
+                        manifest[f"{name}-{width}-{theme}.png"] = hashlib.sha256(first).hexdigest()
                     page.close()
             browser.close()
+        assert len(manifest) == 24
+        (output / "manifest.json").write_text(
+            json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
     finally:
         server.shutdown()
         server.server_close()
