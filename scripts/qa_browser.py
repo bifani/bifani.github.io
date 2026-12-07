@@ -1,4 +1,5 @@
 """Responsive and interaction tests for the compiled preview."""
+import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -82,6 +83,9 @@ def interactions(page, base, width):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--browser", choices=("chromium", "firefox", "webkit"), default="chromium")
+    args = parser.parse_args()
     directory = Path("preview").resolve()
     server = ThreadingHTTPServer(
         ("127.0.0.1", 8000), partial(SimpleHTTPRequestHandler, directory=directory)
@@ -91,7 +95,7 @@ def main():
     base = "http://127.0.0.1:8000"
     try:
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            browser = getattr(playwright, args.browser).launch()
             for width in (375, 768, 1024, 1440, 1920):
                 page = browser.new_page(viewport={"width": width, "height": 667 if width == 375 else 900})
                 for theme in ("light", "dark"):
@@ -108,7 +112,7 @@ def main():
                 interactions(page, base, width)
                 page.close()
             browser.close()
-        print("Responsive checks passed: 5 widths, 2 actual themes, 6 pages")
+        print(f"{args.browser}: Responsive checks passed: 5 widths, 2 actual themes, 6 pages")
         print("Interaction checks passed: menu, keyboard, theme persistence and CV link at 5 widths")
     finally:
         server.shutdown()
