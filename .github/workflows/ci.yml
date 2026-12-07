@@ -16,5 +16,5 @@ jobs:
   build:
     permissions:
       contents: read
-      packages: read
+      packages: write
     uses: ./.github/workflows/build.yml
