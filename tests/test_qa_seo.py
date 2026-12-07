@@ -57,3 +57,19 @@ def test_crawler_baseline(tmp_path):
         "User-agent: *\nSitemap: https://example.com/sitemap.xml\n", encoding="utf-8"
     )
     assert inspect_crawler(tmp_path, "https://example.com/") == []
+
+
+def test_strict_crawler_exit(tmp_path, monkeypatch):
+    import pytest
+    from scripts.qa_seo import main
+
+    (tmp_path / "index.html").write_text(
+        '<title>Home</title><meta name="description" content="Home">'
+        '<link rel="canonical" href="https://example.com/">', encoding="utf-8"
+    )
+    monkeypatch.setattr("sys.argv", [
+        "qa_seo", str(tmp_path), "--base-url", "https://example.com/", "--strict-crawler"
+    ])
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code == 1
