@@ -1,0 +1,4 @@
+{{- $home := .Site.Home.Permalink -}}
+{{- $person := dict "@type" "Person" "@id" (printf "%s#person" $home) "name" .Site.Params.author "url" $home -}}
+{{- $profile := dict "@context" "https://schema.org" "@type" "ProfilePage" "url" $home "mainEntity" $person -}}
+<script type="application/ld+json">{{ $profile | jsonify | safeJS }}</script>
