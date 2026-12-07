@@ -62,3 +62,15 @@ check: lock-check validate-profile test lint
 
 lint:
 	$(PYTHON) -m ruff check scripts tests
+
+.PHONY: test-browser validate-public test-credentials
+
+test-browser:
+	$(PYTHON) -m scripts.qa_browser
+
+validate-public:
+	$(PYTHON) -m scripts.qa_public hugo/public --base-url https://bifani.github.io/
+	@if test -d preview; then $(PYTHON) -m scripts.qa_public preview --base-url http://localhost:8000/; fi
+
+test-credentials:
+	$(PYTHON) -m scripts.qa_credentials
