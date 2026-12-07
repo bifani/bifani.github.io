@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-      packages: write
+      packages: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,25 +26,15 @@ jobs:
         env:
           IMAGE: ghcr.io/${{ github.repository }}/ci-toolchain
           TOOLCHAIN_HASH: ${{ hashFiles('ci/Dockerfile') }}
-          REGISTRY_TOKEN: ${{ github.token }}
-          TRUSTED_PUSH: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/master' }}
         run: |
           set -euo pipefail
           image="${IMAGE,,}:$TOOLCHAIN_HASH"
-          if [[ "$TRUSTED_PUSH" == true ]]; then
-            printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          fi
           if docker pull "$image"; then
             docker tag "$image" profile-ci:local
             echo "Toolchain image cache hit"
           else
             docker build --tag profile-ci:local ci/
-            if [[ "$TRUSTED_PUSH" == true ]]; then
-              docker tag profile-ci:local "$image"
-              docker push "$image"
-            fi
           fi
-          docker logout ghcr.io || true
           echo "image_id=$(docker image inspect profile-ci:local --format '{{.Id}}' | cut -d: -f2)" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/profile-uv" "$RUNNER_TEMP/profile-playwright"
       - name: Restore uv cache
