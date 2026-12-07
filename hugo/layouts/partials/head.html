@@ -216,4 +216,7 @@
 
   <!-- Schema.org-->
   {{ partial "schema.html" . }}
+  {{ if .IsHome }}
+    {{ partial "profile-schema.html" . }}
+  {{ end }}
 </head>
