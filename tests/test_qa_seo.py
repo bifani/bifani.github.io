@@ -1,4 +1,4 @@
-from scripts.qa_seo import inspect
+from scripts.qa_seo import inspect, inspect_crawler
 
 
 def test_valid_page(tmp_path):
@@ -45,3 +45,15 @@ def test_social_metadata_findings(tmp_path):
     assert inspect(tmp_path, "https://example.com/", social) == (1, [])
     assert len(social) == 5
     assert any("og:title" in issue for issue in social)
+
+
+def test_crawler_baseline(tmp_path):
+    assert len(inspect_crawler(tmp_path, "https://example.com/")) == 2
+    (tmp_path / "sitemap.xml").write_text(
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        '<url><loc>https://example.com/</loc></url></urlset>', encoding="utf-8"
+    )
+    (tmp_path / "robots.txt").write_text(
+        "User-agent: *\nSitemap: https://example.com/sitemap.xml\n", encoding="utf-8"
+    )
+    assert inspect_crawler(tmp_path, "https://example.com/") == []
