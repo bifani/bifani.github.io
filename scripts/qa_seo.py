@@ -120,6 +120,7 @@ def main():
     parser.add_argument("--social", action="store_true")
     parser.add_argument("--strict-social", action="store_true")
     parser.add_argument("--crawler", action="store_true")
+    parser.add_argument("--strict-crawler", action="store_true")
     args = parser.parse_args()
     social = [] if args.social or args.strict_social else None
     count, issues = inspect(args.directory, args.base_url, social)
@@ -130,12 +131,13 @@ def main():
         print(f"Social metadata baseline: {len(social)} findings")
         for issue in social:
             print(issue)
-    if args.crawler:
+    crawler = []
+    if args.crawler or args.strict_crawler:
         crawler = inspect_crawler(args.directory, args.base_url)
         print(f"Crawler metadata baseline: {len(crawler)} findings")
         for issue in crawler:
             print(issue)
-    if (args.strict and issues) or (args.strict_social and social):
+    if (args.strict and issues) or (args.strict_social and social) or (args.strict_crawler and crawler):
         raise SystemExit(1)
 
 
