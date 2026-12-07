@@ -130,6 +130,9 @@
   {{- end -}}
 
 
+  {{ $accessibility := resources.Get "css/accessibility.css" | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $accessibility.RelPermalink }}" integrity="{{ $accessibility.Data.Integrity }}" crossorigin="anonymous" />
+
   <!-- Favicons -->
   <link rel="shortcut icon" href="{{ .Site.Params.favicon | relURL }}favicon.ico" type="image/x-icon" />
 
