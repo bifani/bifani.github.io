@@ -44,3 +44,5 @@ All planned interventions implemented or explicitly documented as deferred with 
 Portfolio PR #47: PR run 47882731056 passed visual manifest comparison and accessibility baseline. Master run 47883422617 passed build, SEO, Chromium, PDF regression and deployment; visual comparison skipped on master. Cross-browser, extended visual coverage, PDF accessibility, security, performance and live smoke verification remain unverified.
 
 Keep composite backlog items unchecked until every acceptance criterion is verified. Successful deployment workflow is not evidence of live endpoint verification.
+
+Branch migration (2026-12-07): the default branch is now `main`. Operational references to `master` in this plan refer to `main` going forward; historical evidence retains its original branch name. Cross-browser PR #49 (run 47892163401) passed PR CI and was merged; scheduled/manual coverage and post-merge deployment verification remain outstanding.
