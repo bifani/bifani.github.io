@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 import argparse
+import json
 import xml.etree.ElementTree as ET
 
 
@@ -15,9 +16,14 @@ class Page(HTMLParser):
         self.refresh = []
         self.descriptions = []
         self.social = {}
+        self.jsonld = []
+        self.in_jsonld = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.jsonld.append("")
+            self.in_jsonld = True
         if tag == "meta":
             key = attrs.get("property") or attrs.get("name") or ""
             if key.startswith(("og:", "twitter:")):
@@ -33,10 +39,14 @@ class Page(HTMLParser):
             self.canonicals.append(attrs.get("href", ""))
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_jsonld = False
         if tag == "title":
             self.in_title = False
 
     def handle_data(self, data):
+        if self.in_jsonld:
+            self.jsonld[-1] += data
         if self.in_title:
             self.titles[-1] += data
 
@@ -112,6 +122,35 @@ def inspect_crawler(root, base):
     return issues
 
 
+def inspect_jsonld(root, base):
+    issues = []
+    profiles = []
+    for path in sorted(root.rglob("*.html")):
+        page = Page()
+        page.feed(path.read_text(encoding="utf-8"))
+        for raw in page.jsonld:
+            try:
+                value = json.loads(raw)
+            except json.JSONDecodeError:
+                issues.append(f"{path.relative_to(root)}: invalid JSON-LD")
+                continue
+            if path == root / "index.html" and isinstance(value, dict):
+                if value.get("@type") == "ProfilePage":
+                    profiles.append(value)
+    if len(profiles) != 1:
+        issues.append("Homepage must contain exactly one ProfilePage")
+    else:
+        profile = profiles[0]
+        person = profile.get("mainEntity")
+        if profile.get("@context") != "https://schema.org" or profile.get("url") != base:
+            issues.append("Homepage ProfilePage context or URL mismatch")
+        if not isinstance(person, dict) or person.get("@type") != "Person":
+            issues.append("ProfilePage mainEntity must be Person")
+        elif not str(person.get("name") or "").strip() or person.get("url") != base or person.get("@id") != base + "#person":
+            issues.append("Person name, URL or identifier invalid")
+    return issues
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -121,6 +160,7 @@ def main():
     parser.add_argument("--strict-social", action="store_true")
     parser.add_argument("--crawler", action="store_true")
     parser.add_argument("--strict-crawler", action="store_true")
+    parser.add_argument("--jsonld", action="store_true")
     args = parser.parse_args()
     social = [] if args.social or args.strict_social else None
     count, issues = inspect(args.directory, args.base_url, social)
@@ -136,6 +176,11 @@ def main():
         crawler = inspect_crawler(args.directory, args.base_url)
         print(f"Crawler metadata baseline: {len(crawler)} findings")
         for issue in crawler:
+            print(issue)
+    if args.jsonld:
+        structured = inspect_jsonld(args.directory, args.base_url)
+        print(f"JSON-LD baseline: {len(structured)} findings")
+        for issue in structured:
             print(issue)
     if (args.strict and issues) or (args.strict_social and social) or (args.strict_crawler and crawler):
         raise SystemExit(1)
