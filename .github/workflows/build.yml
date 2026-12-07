@@ -164,7 +164,7 @@ jobs:
             echo "No reference manifest found in PR base" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Save validated public PDF
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.pdf-cache.outputs.cache-hit != 'true'
+        if: github.event_name != 'pull_request' && github.event_name != 'schedule' && !inputs.extended_browsers && github.ref == 'refs/heads/main' && steps.pdf-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: cv/build/public/Simone_Bifani_CV.pdf
@@ -173,7 +173,7 @@ jobs:
         run: bash ci/run.sh make test-credentials
         continue-on-error: true
       - name: Upload deployment site
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.event_name != 'schedule' && !inputs.extended_browsers && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7
         with:
           name: pages-site
