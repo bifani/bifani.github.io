@@ -31,3 +31,17 @@ def test_first_page_redirect(tmp_path):
         encoding="utf-8",
     )
     assert inspect(tmp_path, "https://example.com/") == (1, [])
+
+
+def test_social_metadata_findings(tmp_path):
+    (tmp_path / "index.html").write_text(
+        '<meta name="description" content="Home"><title>Home</title>'
+        '<link rel="canonical" href="https://example.com/">'
+        '<meta property="og:title" content="Home">'
+        '<meta property="og:title" content="Duplicate">',
+        encoding="utf-8",
+    )
+    social = []
+    assert inspect(tmp_path, "https://example.com/", social) == (1, [])
+    assert len(social) == 5
+    assert any("og:title" in issue for issue in social)
