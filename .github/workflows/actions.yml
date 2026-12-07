@@ -16,7 +16,7 @@ jobs:
   build:
     permissions:
       contents: read
-      packages: write
+      packages: read
     uses: ./.github/workflows/build.yml
 
   deploy:
@@ -42,3 +42,29 @@ jobs:
           branch: gh-pages
           folder: site/
           clean: true
+
+  publish-toolchain:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Publish missing toolchain image
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}/ci-toolchain
+          TOOLCHAIN_HASH: ${{ hashFiles('ci/Dockerfile') }}
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          image="${IMAGE,,}:$TOOLCHAIN_HASH"
+          printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          if ! docker manifest inspect "$image" >/dev/null 2>&1; then
+            docker build --tag "$image" ci/
+            docker push "$image"
+          fi
