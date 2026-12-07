@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 import argparse
+import xml.etree.ElementTree as ET
 
 
 class Page(HTMLParser):
@@ -78,6 +79,39 @@ def inspect(root, base, social=None):
     return len(pages), issues
 
 
+def inspect_crawler(root, base):
+    issues = []
+    sitemap = root / "sitemap.xml"
+    robots = root / "robots.txt"
+    if not sitemap.is_file():
+        issues.append("Missing sitemap.xml")
+    else:
+        try:
+            tree = ET.parse(sitemap)
+            ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+            urls = [node.text or "" for node in tree.findall("s:url/s:loc", ns)]
+            if not urls:
+                issues.append("Sitemap has no URL entries")
+            if len(urls) != len(set(urls)):
+                issues.append("Sitemap has duplicate URLs")
+            for url in urls:
+                parsed = urlsplit(url)
+                origin = urlsplit(base)
+                if (parsed.scheme, parsed.netloc) != (origin.scheme, origin.netloc):
+                    issues.append(f"Sitemap external or invalid URL: {url}")
+        except ET.ParseError as error:
+            issues.append(f"Invalid sitemap XML: {error}")
+    if not robots.is_file():
+        issues.append("Missing robots.txt")
+    else:
+        lines = robots.read_text(encoding="utf-8").splitlines()
+        if not any(line.strip().lower().startswith("user-agent:") for line in lines):
+            issues.append("robots.txt has no user-agent directive")
+        if not any(line.strip() == "Sitemap: " + urljoin(base, "sitemap.xml") for line in lines):
+            issues.append("robots.txt has no matching sitemap directive")
+    return issues
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
@@ -85,6 +119,7 @@ def main():
     parser.add_argument("--strict", action="store_true")
     parser.add_argument("--social", action="store_true")
     parser.add_argument("--strict-social", action="store_true")
+    parser.add_argument("--crawler", action="store_true")
     args = parser.parse_args()
     social = [] if args.social or args.strict_social else None
     count, issues = inspect(args.directory, args.base_url, social)
@@ -94,6 +129,11 @@ def main():
     if social is not None:
         print(f"Social metadata baseline: {len(social)} findings")
         for issue in social:
+            print(issue)
+    if args.crawler:
+        crawler = inspect_crawler(args.directory, args.base_url)
+        print(f"Crawler metadata baseline: {len(crawler)} findings")
+        for issue in crawler:
             print(issue)
     if (args.strict and issues) or (args.strict_social and social):
         raise SystemExit(1)
