@@ -13,10 +13,14 @@ class Page(HTMLParser):
         self.in_title = False
         self.refresh = []
         self.descriptions = []
+        self.social = {}
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "meta":
+            key = attrs.get("property") or attrs.get("name") or ""
+            if key.startswith(("og:", "twitter:")):
+                self.social.setdefault(key, []).append(attrs.get("content", ""))
             if attrs.get("http-equiv", "").lower() == "refresh":
                 self.refresh.append(attrs.get("content", ""))
             if attrs.get("name", "").lower() == "description":
@@ -36,7 +40,7 @@ class Page(HTMLParser):
             self.titles[-1] += data
 
 
-def inspect(root, base):
+def inspect(root, base, social=None):
     issues = []
     titles = {}
     pages = sorted(root.rglob("*.html"))
@@ -52,6 +56,11 @@ def inspect(root, base):
             if any(value.split(";", 1)[-1].strip().lower() == "url=" + base.lower()
                    for value in page.refresh):
                 continue  # Hugo first-page redirect to the homepage
+        if social is not None:
+            for key in ("og:title", "og:description", "og:url", "og:image", "twitter:card"):
+                values = page.social.get(key, [])
+                if len(values) != 1 or not values[0].strip():
+                    social.append(f"{relative}: missing or duplicate {key}")
         if len(page.descriptions) != 1 or not page.descriptions[0].strip():
             issues.append(f"{relative}: missing or duplicate description")
         if len(page.titles) != 1 or not page.titles[0].strip():
@@ -74,11 +83,17 @@ def main():
     parser.add_argument("directory", type=Path)
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--strict", action="store_true")
+    parser.add_argument("--social", action="store_true")
     args = parser.parse_args()
-    count, issues = inspect(args.directory, args.base_url)
+    social = [] if args.social else None
+    count, issues = inspect(args.directory, args.base_url, social)
     print(f"SEO baseline: {count} HTML files, {len(issues)} findings")
     for issue in issues:
         print(issue)
+    if social is not None:
+        print(f"Social metadata baseline: {len(social)} findings")
+        for issue in social:
+            print(issue)
     if args.strict and issues:
         raise SystemExit(1)
 
