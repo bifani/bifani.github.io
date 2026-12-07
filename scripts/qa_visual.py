@@ -34,12 +34,18 @@ def main():
                         assert_theme(page, theme)
                         page.evaluate("document.fonts.ready")
                         name = slug.strip("/") or "home"
-                        page.screenshot(
+                        first = page.screenshot(
                             path=str(output / f"{name}-{width}-{theme}.png"),
                             animations="disabled",
                             caret="hide",
                             full_page=True,
                         )
+                        second = page.screenshot(
+                            animations="disabled",
+                            caret="hide",
+                            full_page=True,
+                        )
+                        assert first == second, f"Unstable screenshot: {name}-{width}-{theme}"
                     page.close()
             browser.close()
     finally:
