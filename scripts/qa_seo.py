@@ -84,8 +84,9 @@ def main():
     parser.add_argument("--base-url", required=True)
     parser.add_argument("--strict", action="store_true")
     parser.add_argument("--social", action="store_true")
+    parser.add_argument("--strict-social", action="store_true")
     args = parser.parse_args()
-    social = [] if args.social else None
+    social = [] if args.social or args.strict_social else None
     count, issues = inspect(args.directory, args.base_url, social)
     print(f"SEO baseline: {count} HTML files, {len(issues)} findings")
     for issue in issues:
@@ -94,7 +95,7 @@ def main():
         print(f"Social metadata baseline: {len(social)} findings")
         for issue in social:
             print(issue)
-    if args.strict and issues:
+    if (args.strict and issues) or (args.strict_social and social):
         raise SystemExit(1)
 
 
