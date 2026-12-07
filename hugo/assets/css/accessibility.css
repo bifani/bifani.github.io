@@ -6,3 +6,8 @@ html.theme--light .post a:not(.btn) {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+
+/* Keep the dark-theme accent above WCAG AA normal-text contrast. */
+html.theme--dark .post a:not(.btn) {
+  color: #7399c7;
+}
