@@ -10,7 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && curl --fail --location --silent --show-error \
     "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" \
     | tar -xz -C /usr/local/bin hugo \
-    && uvx --from "playwright==${PLAYWRIGHT_VERSION}" playwright install-deps chromium \
+    && uvx --from "playwright==${PLAYWRIGHT_VERSION}" playwright install-deps chromium firefox webkit \
     && rm -rf /var/lib/apt/lists/* /root/.cache/uv
 ENV UV_PYTHON_DOWNLOADS=never UV_PYTHON=/usr/bin/python3
 WORKDIR /workspace

@@ -2,6 +2,10 @@ name: Reusable website build
 
 on:
   workflow_call:
+    inputs:
+      extended_browsers:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -115,6 +119,13 @@ jobs:
       - name: Responsive browser tests
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         run: bash ci/run.sh make test-browser
+      - name: Extended browser tests
+        if: inputs.extended_browsers || github.event_name == 'pull_request'
+        run: |
+          bash ci/run.sh uv run --locked python -m playwright install firefox webkit
+          for browser in firefox webkit; do
+            bash ci/run.sh uv run --locked python -m scripts.qa_browser --browser "$browser"
+          done
       - name: Accessibility baseline
         run: |
           npm install --prefix "$RUNNER_TEMP/axe" --no-audit --no-fund axe-core@4.10.3
