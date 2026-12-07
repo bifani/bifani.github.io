@@ -86,8 +86,8 @@ jobs:
         run: bash ci/run.sh make preview-build CV_PREBUILT=1
       - name: Check public website and PDF regression
         run: bash ci/run.sh make validate-public
-      - name: Report SEO baseline
-        run: bash ci/run.sh uv run --locked python -m scripts.qa_seo hugo/public --base-url https://bifani.github.io/
+      - name: Validate SEO and report social metadata
+        run: bash ci/run.sh uv run --locked python -m scripts.qa_seo hugo/public --base-url https://bifani.github.io/ --strict --social
       - name: Upload website preview
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v7
