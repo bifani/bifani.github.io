@@ -129,6 +129,15 @@ jobs:
           path: accessibility-report.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Capture visual baseline
+        run: bash ci/run.sh uv run --locked python -m scripts.qa_visual
+      - name: Upload visual baseline
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baseline
+          path: visual-reports/
+          if-no-files-found: error
+          retention-days: 14
       - name: Save validated public PDF
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && steps.pdf-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
