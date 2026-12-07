@@ -1,0 +1,74 @@
+"""Validate generated HTML page titles and canonical URL consistency."""
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+import argparse
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.titles = []
+        self.canonicals = []
+        self.in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "title":
+            self.titles.append("")
+            self.in_title = True
+        if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
+            self.canonicals.append(attrs.get("href", ""))
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data):
+        if self.in_title:
+            self.titles[-1] += data
+
+
+def inspect(root, base):
+    issues = []
+    titles = {}
+    pages = sorted(root.rglob("*.html"))
+    if not pages:
+        raise ValueError("No generated HTML pages")
+    for path in pages:
+        relative = path.relative_to(root).as_posix()
+        if relative == "404.html":
+            continue
+        page = Page()
+        page.feed(path.read_text(encoding="utf-8"))
+        if len(page.titles) != 1 or not page.titles[0].strip():
+            issues.append(f"{relative}: missing or duplicate title")
+        else:
+            title = " ".join(page.titles[0].split()).casefold()
+            if title in titles:
+                issues.append(f"{relative}: duplicate title with {titles[title]}")
+            titles[title] = relative
+        expected = urljoin(base, relative.removesuffix("index.html"))
+        if len(page.canonicals) != 1:
+            issues.append(f"{relative}: expected one canonical")
+        elif urlsplit(page.canonicals[0]) != urlsplit(expected):
+            issues.append(f"{relative}: canonical differs from {expected}")
+    return len(pages), issues
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--base-url", required=True)
+    parser.add_argument("--strict", action="store_true")
+    args = parser.parse_args()
+    count, issues = inspect(args.directory, args.base_url)
+    print(f"SEO baseline: {count} HTML files, {len(issues)} findings")
+    for issue in issues:
+        print(issue)
+    if args.strict and issues:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
