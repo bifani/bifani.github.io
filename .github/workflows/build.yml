@@ -142,9 +142,15 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           if git show "${{ github.event.pull_request.base.sha }}:docs/visual-baseline.json" > visual-reports/reference.json 2>/dev/null; then
-            bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare visual-reports/reference.json visual-reports/manifest.json
+            bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare visual-reports/reference.json visual-reports/manifest.json | tee visual-comparison.json
+            {
+              echo "### Visual comparison"
+              echo '```json'
+              cat visual-comparison.json
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "No reviewed reference manifest committed yet" >> "$GITHUB_STEP_SUMMARY"
+            echo "No reference manifest found in PR base" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Save validated public PDF
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && steps.pdf-cache.outputs.cache-hit != 'true'
