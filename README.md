@@ -68,7 +68,7 @@ CI validates pull requests, builds the public PDF and website, and uploads
 `website-preview` and `curriculum-vitae` artifacts. To review a proposed CV, open
  the PR's successful GitHub Actions run and download the separate
  `curriculum-vitae` artifact (ZIP containing only the public PDF). Artifacts
- are retained for 14 days. Only master can deploy to
+ are retained for 14 days. Only main can deploy to
 `gh-pages`. The public PDF is generated during the build rather than committed
 to the source branch.
 
@@ -82,19 +82,19 @@ Run `make check` for lockfile verification, schema validation, tests and Ruff li
 ## Change workflow
 
 Create a dedicated branch and pull request for each focused intervention. Review
-changes and require successful CI against the current master baseline before
+changes and require successful CI against the current main baseline before
 merging. Verify deployment after each merge and delete merged branches.
 
 ## CI build caches
 
 The toolchain image is tagged by the hash of `ci/Dockerfile` and reused from
-GHCR on subsequent runs. Trusted master runs build and publish missing images;
+GHCR on subsequent runs. Trusted main runs build and publish missing images;
 PRs pull the image if accessible, otherwise build locally without publishing.
 The first build is intentionally cold. GHCR package permissions/visibility may
 need configuration if the package is not accessible to the workflow.
 The uv cache and Chromium cache are keyed by toolchain identity and lockfile.
 The public PDF cache uses the generated LaTeX source, Makefile, lockfile and
-actual toolchain image identity. Only master saves the PDF after privacy and
+actual toolchain image identity. Only main saves the PDF after privacy and
 regression checks. Cached PDFs are validated again before deployment; private
 compilation uses synthetic contacts and is never cached. Local Make targets
 retain their default fresh compilation behaviour; CI alone passes CV_PREBUILT=1
