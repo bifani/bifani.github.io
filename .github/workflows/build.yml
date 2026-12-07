@@ -85,11 +85,7 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         run: bash ci/run.sh make preview-build CV_PREBUILT=1
       - name: Check public website and PDF regression
-        run: |
-          bash ci/run.sh uv run --locked python -m scripts.qa_public hugo/public --base-url https://bifani.github.io/
-          if test -d preview; then
-            bash ci/run.sh uv run --locked python -m scripts.qa_public preview --base-url http://localhost:8000/
-          fi
+        run: bash ci/run.sh make validate-public
       - name: Upload website preview
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v7
@@ -116,7 +112,7 @@ jobs:
         run: bash ci/run.sh uv run --locked python -m playwright install chromium
       - name: Responsive browser tests
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
-        run: bash ci/run.sh uv run --locked python -m scripts.qa_browser
+        run: bash ci/run.sh make test-browser
       - name: Save validated public PDF
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && steps.pdf-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -124,7 +120,7 @@ jobs:
           path: cv/build/public/Simone_Bifani_CV.pdf
           key: ${{ steps.pdf-cache.outputs.cache-primary-key }}
       - name: Check external credential reachability
-        run: bash ci/run.sh uv run --locked python -m scripts.qa_credentials
+        run: bash ci/run.sh make test-credentials
         continue-on-error: true
       - name: Upload deployment site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
