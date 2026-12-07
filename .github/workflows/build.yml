@@ -92,7 +92,7 @@ jobs:
       - name: Build website and public CV
         run: bash ci/run.sh make website CV_PREBUILT=1
       - name: Build local preview
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         run: bash ci/run.sh make preview-build CV_PREBUILT=1
       - name: Check public website and PDF regression
         run: |
@@ -101,16 +101,16 @@ jobs:
             bash ci/run.sh uv run --locked python -m scripts.qa_public preview --base-url http://localhost:8000/
           fi
       - name: Restore Chromium cache
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/profile-playwright
           key: chromium-${{ runner.os }}-${{ steps.toolchain.outputs.image_id }}-${{ hashFiles('uv.lock') }}
       - name: Install Chromium
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         run: bash ci/run.sh uv run --locked python -m playwright install chromium
       - name: Responsive browser tests
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         run: bash ci/run.sh uv run --locked python -m scripts.qa_browser
       - name: Save validated public PDF
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && steps.pdf-cache.outputs.cache-hit != 'true'
@@ -122,7 +122,7 @@ jobs:
         run: bash ci/run.sh uv run --locked python -m scripts.qa_credentials
         continue-on-error: true
       - name: Upload website preview
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v7
         with:
           name: website-preview
