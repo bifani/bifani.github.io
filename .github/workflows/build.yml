@@ -115,6 +115,20 @@ jobs:
       - name: Responsive browser tests
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/master'
         run: bash ci/run.sh make test-browser
+      - name: Accessibility baseline
+        run: |
+          npm install --prefix "$RUNNER_TEMP/axe" --no-audit --no-fund axe-core@4.10.3
+          cp "$RUNNER_TEMP/axe/node_modules/axe-core/axe.min.js" preview/axe-audit.js
+          bash ci/run.sh uv run --locked python -m scripts.qa_accessibility
+          rm -f preview/axe-audit.js
+      - name: Upload accessibility report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: accessibility-report
+          path: accessibility-report.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Save validated public PDF
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && steps.pdf-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
