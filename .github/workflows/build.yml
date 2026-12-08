@@ -28,11 +28,11 @@ jobs:
       - name: Prepare toolchain image
         id: toolchain
         env:
-          IMAGE: ghcr.io/${{ github.repository }}/ci-toolchain
+          TOOLCHAIN_REPOSITORY: ghcr.io/${{ github.repository }}/ci-toolchain
           TOOLCHAIN_HASH: ${{ hashFiles('ci/Dockerfile') }}
         run: |
           set -euo pipefail
-          image="${IMAGE,,}:$TOOLCHAIN_HASH"
+          image="${TOOLCHAIN_REPOSITORY,,}:$TOOLCHAIN_HASH"
           if docker pull "$image"; then
             docker tag "$image" profile-ci:local
             echo "Toolchain image cache hit"
