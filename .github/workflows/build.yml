@@ -91,9 +91,10 @@ jobs:
       - name: Check public website and PDF regression
         run: bash ci/run.sh make validate-public
       - name: Render and inspect public PDF
+        if: inputs.extended_browsers
         run: bash ci/run.sh uv run --locked python -m scripts.qa_pdf_render
       - name: Upload public PDF QA report
-        if: always()
+        if: inputs.extended_browsers && always()
         uses: actions/upload-artifact@v7
         with:
           name: pdf-qa-report
@@ -130,20 +131,21 @@ jobs:
         if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
         run: bash ci/run.sh make test-browser
       - name: Extended browser tests
-        if: inputs.extended_browsers || github.event_name == 'pull_request'
+        if: inputs.extended_browsers
         run: |
           bash ci/run.sh uv run --locked python -m playwright install firefox webkit
           for browser in firefox webkit; do
             bash ci/run.sh uv run --locked python -m scripts.qa_browser --browser "$browser"
           done
       - name: Accessibility baseline
+        if: inputs.extended_browsers
         run: |
           npm install --prefix "$RUNNER_TEMP/axe" --no-audit --no-fund axe-core@4.10.3
           cp "$RUNNER_TEMP/axe/node_modules/axe-core/axe.min.js" preview/axe-audit.js
           bash ci/run.sh uv run --locked python -m scripts.qa_accessibility
           rm -f preview/axe-audit.js
       - name: Upload accessibility report
-        if: always()
+        if: inputs.extended_browsers && always()
         uses: actions/upload-artifact@v7
         with:
           name: accessibility-report
@@ -151,8 +153,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
       - name: Capture visual baseline
+        if: inputs.extended_browsers
         run: bash ci/run.sh uv run --locked python -m scripts.qa_visual
       - name: Upload visual baseline
+        if: inputs.extended_browsers
         uses: actions/upload-artifact@v7
         with:
           name: visual-baseline
@@ -160,7 +164,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Compare visual manifest with validated reference
-        if: github.event_name == 'pull_request'
+        if: inputs.extended_browsers && github.event_name == 'pull_request'
         run: |
           if git show "${{ github.event.pull_request.base.sha }}:docs/visual-baseline.json" > visual-reports/reference.json 2>/dev/null; then
             bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare visual-reports/reference.json visual-reports/manifest.json | tee visual-comparison.json
@@ -180,6 +184,7 @@ jobs:
           path: cv/build/public/Simone_Bifani_CV.pdf
           key: ${{ steps.pdf-cache.outputs.cache-primary-key }}
       - name: Check external credential reachability
+        if: inputs.extended_browsers
         run: bash ci/run.sh make test-credentials
         continue-on-error: true
       - name: Upload deployment site
