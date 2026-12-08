@@ -1,0 +1,41 @@
+name: Workflow security audit
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '43 4 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-security:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - name: Audit workflows
+        run: |
+          mkdir -p security-report
+          set +e
+          uvx --from zizmor==1.16.3 zizmor --offline --format json --no-progress .github/workflows > security-report/workflows.json
+          status=$?
+          set -e
+          printf '%s\n' "$status" > security-report/workflows-exit-code.txt
+          case "$status" in
+            0) echo "Workflow audit completed without findings." >> "$GITHUB_STEP_SUMMARY" ;;
+            10|11|12|13|14) echo "Workflow audit reported findings (exit $status); advisory baseline." >> "$GITHUB_STEP_SUMMARY" ;;
+            *) echo "Workflow scanner failed (exit $status)." >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
+          esac
+      - name: Upload workflow audit report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: workflow-security-report
+          path: security-report/
+          if-no-files-found: error
+          retention-days: 14
