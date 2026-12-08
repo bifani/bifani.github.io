@@ -1,0 +1,67 @@
+name: Container security audit
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '13 5 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  container-security:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare CI toolchain image
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}/ci-toolchain
+          TOOLCHAIN_HASH: ${{ hashFiles('ci/Dockerfile') }}
+        run: |
+          set -euo pipefail
+          image="${IMAGE,,}:$TOOLCHAIN_HASH"
+          if docker pull "$image"; then
+            docker tag "$image" profile-ci:local
+          else
+            docker build --tag profile-ci:local ci/
+          fi
+      - name: Scan toolchain image
+        run: |
+          mkdir -p security-report
+          docker image inspect profile-ci:local --format '{{.Id}}' > security-report/image-id.txt
+          docker save profile-ci:local -o "$RUNNER_TEMP/toolchain.tar"
+          docker run --rm -v "$RUNNER_TEMP/toolchain.tar:/scan/image.tar:ro" \
+            aquasec/trivy:0.69.3 image --input /scan/image.tar \
+            --scanners vuln --format json --exit-code 0 > security-report/container.json
+      - name: Summarise findings
+        run: |
+          python3 - <<'PY'
+          import collections
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads(Path("security-report/container.json").read_text())
+          counts = collections.Counter(
+              v["Severity"]
+              for result in report.get("Results", [])
+              for v in result.get("Vulnerabilities") or []
+          )
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("### Container vulnerabilities (advisory)\n\n")
+              for severity in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "UNKNOWN"):
+                  summary.write(f"- {severity}: {counts[severity]}\n")
+          PY
+      - name: Upload container audit report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: container-security-report
+          path: security-report/
+          if-no-files-found: error
+          retention-days: 14
