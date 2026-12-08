@@ -48,3 +48,5 @@ Keep composite backlog items unchecked until every acceptance criterion is verif
 Branch migration (2026-12-07): the default branch is now `main`. Operational references to `master` in this plan refer to `main` going forward; historical evidence retains its original branch name. Cross-browser PR #49 (run 47892163401) passed PR CI and was merged; scheduled/manual coverage and post-merge deployment verification remain outstanding.
 
 2026-12-08: dependency audit PR #53 merged; run 47942322152 reported zero known vulnerabilities. Post-merge Pages workflow 48001935254 succeeded. Workflow security baseline introduced in a dedicated PR; findings and scanner execution still require validation. Container scanning, pinning and severity policy remain open.
+
+2026-12-08: workflow security PR #54 merged at 47f1b914; zizmor run 48006166800 succeeded and post-merge publish 48007082247 succeeded. Findings still require triage. Container audit baseline proposed using the CI toolchain image selection logic; scanner version and report require CI validation. No severity gate yet.
