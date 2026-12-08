@@ -1,0 +1,31 @@
+name: Workflow lint
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  actionlint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Validate GitHub Actions workflows
+        run: |
+          set -euo pipefail
+          mkdir -p workflow-lint-report
+          docker run --rm -v "$PWD:/repo:ro" -w /repo \
+            rhysd/actionlint:1.7.7 -color 2>&1 | tee workflow-lint-report/actionlint.txt
+      - name: Upload workflow lint report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: workflow-lint-report
+          path: workflow-lint-report/
+          if-no-files-found: error
+          retention-days: 14

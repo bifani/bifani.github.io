@@ -50,3 +50,5 @@ Branch migration (2026-12-07): the default branch is now `main`. Operational ref
 2026-12-08: dependency audit PR #53 merged; run 47942322152 reported zero known vulnerabilities. Post-merge Pages workflow 48001935254 succeeded. Workflow security baseline introduced in a dedicated PR; findings and scanner execution still require validation. Container scanning, pinning and severity policy remain open.
 
 2026-12-08: workflow security PR #54 merged at 47f1b914; zizmor run 48006166800 succeeded and post-merge publish 48007082247 succeeded. Findings still require triage. Container audit baseline proposed using the CI toolchain image selection logic; scanner version and report require CI validation. No severity gate yet.
+
+2026-12-08: container audit PR #55 merged at da4d4dad; Trivy run 48010802187 completed all scan/report steps and post-merge publish 48011832452 succeeded. Finding triage and digest pinning remain open. Actionlint static workflow validation proposed as a blocking check; baseline requires CI validation.

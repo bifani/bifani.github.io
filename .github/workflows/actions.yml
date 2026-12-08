@@ -56,12 +56,12 @@ jobs:
           persist-credentials: false
       - name: Publish missing toolchain image
         env:
-          IMAGE: ghcr.io/${{ github.repository }}/ci-toolchain
+          TOOLCHAIN_REPOSITORY: ghcr.io/${{ github.repository }}/ci-toolchain
           TOOLCHAIN_HASH: ${{ hashFiles('ci/Dockerfile') }}
           REGISTRY_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          image="${IMAGE,,}:$TOOLCHAIN_HASH"
+          image="${TOOLCHAIN_REPOSITORY,,}:$TOOLCHAIN_HASH"
           printf '%s' "$REGISTRY_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io' EXIT
           if ! docker manifest inspect "$image" >/dev/null 2>&1; then
