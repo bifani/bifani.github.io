@@ -1,0 +1,119 @@
+name: Security audit
+
+on:
+  schedule:
+    - cron: '43 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - name: Export locked dependencies
+        run: uv export --locked --format requirements-txt --no-hashes --no-emit-project -o requirements-audit.txt
+      - name: Audit locked dependencies
+        run: |
+          mkdir -p security-report
+          uvx --from pip-audit==2.9.0 pip-audit --no-deps --disable-pip -r requirements-audit.txt -f json -o security-report/dependencies.json
+        continue-on-error: true
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: security-report
+          path: security-report/
+          if-no-files-found: warn
+          retention-days: 14
+
+  workflow-security:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - name: Audit workflows
+        run: |
+          mkdir -p security-report
+          set +e
+          uvx --from zizmor==1.16.3 zizmor --offline --format json --no-progress .github/workflows > security-report/workflows.json
+          status=$?
+          set -e
+          printf '%s\n' "$status" > security-report/workflows-exit-code.txt
+          case "$status" in
+            0) echo "Workflow audit completed without findings." >> "$GITHUB_STEP_SUMMARY" ;;
+            10|11|12|13|14) echo "Workflow audit reported findings (exit $status); advisory baseline." >> "$GITHUB_STEP_SUMMARY" ;;
+            *) echo "Workflow scanner failed (exit $status)." >> "$GITHUB_STEP_SUMMARY"; exit 1 ;;
+          esac
+      - name: Upload workflow audit report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: workflow-security-report
+          path: security-report/
+          if-no-files-found: error
+          retention-days: 14
+
+  container-security:
+    permissions:
+      contents: read
+      packages: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare CI toolchain image
+        env:
+          TOOLCHAIN_REPOSITORY: ghcr.io/${{ github.repository }}/ci-toolchain
+          TOOLCHAIN_HASH: ${{ hashFiles('ci/Dockerfile') }}
+        run: |
+          set -euo pipefail
+          image="${TOOLCHAIN_REPOSITORY,,}:$TOOLCHAIN_HASH"
+          if docker pull "$image"; then
+            docker tag "$image" profile-ci:local
+          else
+            docker build --tag profile-ci:local ci/
+          fi
+      - name: Scan toolchain image
+        run: |
+          mkdir -p security-report
+          docker image inspect profile-ci:local --format '{{.Id}}' > security-report/image-id.txt
+          docker save profile-ci:local -o "$RUNNER_TEMP/toolchain.tar"
+          docker run --rm -v "$RUNNER_TEMP/toolchain.tar:/scan/image.tar:ro" \
+            aquasec/trivy:0.69.3 image --input /scan/image.tar \
+            --scanners vuln --format json --exit-code 0 > security-report/container.json
+      - name: Summarise findings
+        run: |
+          python3 - <<'PY'
+          import collections
+          import json
+          import os
+          from pathlib import Path
+
+          report = json.loads(Path("security-report/container.json").read_text())
+          counts = collections.Counter(
+              v["Severity"]
+              for result in report.get("Results", [])
+              for v in result.get("Vulnerabilities") or []
+          )
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("### Container vulnerabilities (advisory)\n\n")
+              for severity in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "UNKNOWN"):
+                  summary.write(f"- {severity}: {counts[severity]}\n")
+          PY
+      - name: Upload container audit report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: container-security-report
+          path: security-report/
+          if-no-files-found: error
+          retention-days: 14
