@@ -3,6 +3,10 @@ name: Publish GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
+      - '.github/copilot-instructions.md'
   workflow_dispatch:
 
 permissions:
