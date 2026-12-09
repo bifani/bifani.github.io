@@ -175,7 +175,8 @@ jobs:
             fi
           fi
           if test -f "$baseline"; then
-            bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare "$baseline" visual-reports/manifest.json | tee visual-comparison.json
+            bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare "$baseline" visual-reports/manifest.json > visual-comparison.json
+            cat visual-comparison.json
             {
               echo "### Visual comparison"
               echo '```json'
