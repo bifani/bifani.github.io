@@ -79,6 +79,13 @@ https://github.com/bifani/photogallery.
 
 Run `make check` for lockfile verification, schema validation, tests and Ruff lint. Install local Git hooks with `uv run --locked prek install --overwrite`; run `uv run --locked prek run --all-files` to check them manually. The existing `.pre-commit-config.yaml` is shared with prek. Install Chromium with `uv run --locked python -m playwright install chromium` before running browser QA. CI also checks published PDF content and annotations, internal resources and responsive browser rendering. External credential validation is manual; a reachable page alone is not proof of certificate ownership.
 
+## Extended audits
+
+Run the **Extended browser QA** workflow manually from GitHub Actions or with
+`gh workflow run extended-browser.yml --ref main`. It produces PDF, accessibility,
+visual and cross-browser reports without deploying the site. The monthly
+**Security audit** workflow also supports manual runs.
+
 ## Change workflow
 
 Create a dedicated branch and pull request for each focused intervention. Review
