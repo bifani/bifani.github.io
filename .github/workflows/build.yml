@@ -164,10 +164,18 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Compare visual manifest with validated reference
-        if: inputs.extended_browsers && github.event_name == 'pull_request'
+        if: inputs.extended_browsers
         run: |
-          if git show "${{ github.event.pull_request.base.sha }}:docs/visual-baseline.json" > visual-reports/reference.json 2>/dev/null; then
-            bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare visual-reports/reference.json visual-reports/manifest.json | tee visual-comparison.json
+          baseline=docs/visual-baseline.json
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            baseline=visual-reports/reference.json
+            if ! git show "${{ github.event.pull_request.base.sha }}:docs/visual-baseline.json" > "$baseline" 2>/dev/null; then
+              echo "No reference manifest found in PR base" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+          if test -f "$baseline"; then
+            bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare "$baseline" visual-reports/manifest.json | tee visual-comparison.json
             {
               echo "### Visual comparison"
               echo '```json'
@@ -175,7 +183,7 @@ jobs:
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "No reference manifest found in PR base" >> "$GITHUB_STEP_SUMMARY"
+            echo "No reviewed reference manifest found" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Save validated public PDF
         if: github.event_name != 'pull_request' && github.event_name != 'schedule' && !inputs.extended_browsers && github.ref == 'refs/heads/main' && steps.pdf-cache.outputs.cache-hit != 'true'
