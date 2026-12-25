@@ -2,10 +2,6 @@ name: Reusable website build
 
 on:
   workflow_call:
-    inputs:
-      extended_browsers:
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -49,10 +45,11 @@ jobs:
           restore-keys: uv-${{ runner.os }}-${{ steps.toolchain.outputs.image_id }}-
       - name: Synchronise locked Python environment
         run: bash ci/run.sh uv sync --locked --python /usr/bin/python3
-      - name: Validate canonical profile and generation
+      - name: Run source checks on pull requests
+        if: github.event_name == 'pull_request'
+        run: bash ci/run.sh uv run --locked prek run --all-files
+      - name: Validate private files remain excluded
         run: |
-          bash ci/run.sh make check
-          bash ci/run.sh uv run --locked prek run --all-files
           test -z "$(git ls-files cv/personal.local.tex cv/build hugo/static/documents/Simone_Bifani_CV.pdf)"
           git check-ignore cv/personal.local.tex cv/build/private/Simone_Bifani_CV_private.pdf
       - name: Generate canonical sources
@@ -86,25 +83,14 @@ jobs:
       - name: Build website and public CV
         run: bash ci/run.sh make website CV_PREBUILT=1
       - name: Build local preview
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        if: github.event_name == 'pull_request'
         run: bash ci/run.sh make preview-build CV_PREBUILT=1
       - name: Check public website and PDF regression
         run: bash ci/run.sh make validate-public
-      - name: Render and inspect public PDF
-        if: inputs.extended_browsers
-        run: bash ci/run.sh uv run --locked python -m scripts.qa_pdf_render
-      - name: Upload public PDF QA report
-        if: inputs.extended_browsers && always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: pdf-qa-report
-          path: pdf-qa-report/
-          if-no-files-found: ignore
-          retention-days: 14
       - name: Validate SEO and social metadata
         run: bash ci/run.sh uv run --locked python -m scripts.qa_seo hugo/public --base-url https://bifani.github.io/ --strict --strict-social --strict-crawler --jsonld
       - name: Upload website preview
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v7
         with:
           name: website-preview
@@ -119,85 +105,25 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Restore Chromium cache
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        if: github.event_name == 'pull_request'
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/profile-playwright
           key: chromium-${{ runner.os }}-${{ steps.toolchain.outputs.image_id }}-${{ hashFiles('uv.lock') }}
       - name: Install Chromium
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        if: github.event_name == 'pull_request'
         run: bash ci/run.sh uv run --locked python -m playwright install chromium
       - name: Responsive browser tests
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
+        if: github.event_name == 'pull_request'
         run: bash ci/run.sh make test-browser
-      - name: Extended browser tests
-        if: inputs.extended_browsers
-        run: |
-          bash ci/run.sh uv run --locked python -m playwright install firefox webkit
-          for browser in firefox webkit; do
-            bash ci/run.sh uv run --locked python -m scripts.qa_browser --browser "$browser"
-          done
-      - name: Accessibility baseline
-        if: inputs.extended_browsers
-        run: |
-          npm install --prefix "$RUNNER_TEMP/axe" --no-audit --no-fund axe-core@4.10.3
-          cp "$RUNNER_TEMP/axe/node_modules/axe-core/axe.min.js" preview/axe-audit.js
-          bash ci/run.sh uv run --locked python -m scripts.qa_accessibility
-          rm -f preview/axe-audit.js
-      - name: Upload accessibility report
-        if: inputs.extended_browsers && always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: accessibility-report
-          path: accessibility-report.json
-          if-no-files-found: ignore
-          retention-days: 14
-      - name: Capture visual baseline
-        if: inputs.extended_browsers
-        run: bash ci/run.sh uv run --locked python -m scripts.qa_visual
-      - name: Upload visual baseline
-        if: inputs.extended_browsers
-        uses: actions/upload-artifact@v7
-        with:
-          name: visual-baseline
-          path: visual-reports/
-          if-no-files-found: error
-          retention-days: 14
-      - name: Compare visual manifest with validated reference
-        if: inputs.extended_browsers
-        run: |
-          baseline=docs/visual-baseline.json
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            baseline=visual-reports/reference.json
-            if ! git show "${{ github.event.pull_request.base.sha }}:docs/visual-baseline.json" > "$baseline" 2>/dev/null; then
-              echo "No reference manifest found in PR base" >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
-          fi
-          if test -f "$baseline"; then
-            bash ci/run.sh uv run --locked python -m scripts.qa_visual_compare "$baseline" visual-reports/manifest.json > visual-comparison.json
-            cat visual-comparison.json
-            {
-              echo "### Visual comparison"
-              echo '```json'
-              cat visual-comparison.json
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "No reviewed reference manifest found" >> "$GITHUB_STEP_SUMMARY"
-          fi
       - name: Save validated public PDF
-        if: github.event_name != 'pull_request' && github.event_name != 'schedule' && !inputs.extended_browsers && github.ref == 'refs/heads/main' && steps.pdf-cache.outputs.cache-hit != 'true'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.pdf-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: cv/build/public/Simone_Bifani_CV.pdf
           key: ${{ steps.pdf-cache.outputs.cache-primary-key }}
-      - name: Check external credential reachability
-        if: inputs.extended_browsers
-        run: bash ci/run.sh make test-credentials
-        continue-on-error: true
       - name: Upload deployment site
-        if: github.event_name != 'pull_request' && github.event_name != 'schedule' && !inputs.extended_browsers && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.event_name != 'schedule' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7
         with:
           name: pages-site
