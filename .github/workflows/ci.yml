@@ -18,5 +18,3 @@ jobs:
       contents: read
       packages: read
     uses: ./.github/workflows/build.yml
-    with:
-      extended_browsers: true
