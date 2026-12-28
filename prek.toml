@@ -1,0 +1,7 @@
+[[repos]]
+repo = "local"
+hooks = [
+  { id = "profile-validation", name = "Validate canonical public profile", entry = "uv run --locked python -m scripts.validate_profile", language = "system", pass_filenames = false, files = '^(profile/|scripts/validate_profile.py)' },
+  { id = "profile-tests", name = "Profile and generation tests", entry = "uv run --locked python -m pytest -q", language = "system", pass_filenames = false, files = '^(profile/|scripts/|templates/|tests/)' },
+  { id = "ruff", name = "Ruff lint", entry = "uv run --locked python -m ruff check", language = "system", types = ["python"] },
+]
