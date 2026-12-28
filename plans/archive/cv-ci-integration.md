@@ -1,4 +1,4 @@
-> **Archived plan:** This is the original CV and website integration plan, retained for historical context. Its phases, pending decisions and acceptance checklist describe the migration at that time; they are not a current backlog. For the later CI status snapshot, see [quality-engineering.md](../quality-engineering.md).
+> **Archived plan:** This is the original CV and website integration plan, retained for historical context. Its phases, pending decisions and acceptance checklist describe the migration at that time; they are not a current backlog. For the later CI status snapshot, see [quality-engineering status snapshot](quality-engineering-2026-12-09.md).
 
 # CV and website integration — implementation plan
 

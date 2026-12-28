@@ -1,3 +1,5 @@
+> **Archived status snapshot:** This plan records checks verified on 2026-12-09. Its workflow inventory and outstanding items have not been revalidated against the current `main`; treat them as historical evidence, not confirmed current status.
+
 # Lean CI/CD and repository simplification
 
 Approved 2026-12-08. Supersedes the previous enterprise-style roadmap. Preserve design, public/private boundaries, original media, existing deployment semantics and reproducible builds. Work through PRs; merge only after relevant checks pass.

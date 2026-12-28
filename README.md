@@ -109,12 +109,23 @@ https://github.com/bifani/photogallery.
 
 Run `make check` for lockfile verification, schema validation, tests and Ruff lint. Install local Git hooks with `uv run --locked prek install --overwrite`; run `uv run --locked prek run --all-files` to check them manually. The existing `.pre-commit-config.yaml` is shared with prek. Install Chromium with `uv run --locked python -m playwright install chromium` before running browser QA. CI also checks published PDF content and annotations, internal resources and responsive browser rendering. External credential validation is manual; a reachable page alone is not proof of certificate ownership.
 
-## Extended audits
+## Browser and security audits
 
-Run the **Extended browser QA** workflow manually from GitHub Actions or with
-`gh workflow run extended-browser.yml --ref main`. It produces PDF, accessibility,
-visual and cross-browser reports without deploying the site. The monthly
-**Security audit** workflow also supports manual runs.
+The pull request build runs responsive Chromium checks. Install Chromium with
+`uv run --locked python -m playwright install chromium`, then run
+`make test-browser`.
+
+For a visual capture, first run `make preview-build`, then:
+
+```sh
+uv run --locked python -m scripts.qa_visual
+uv run --locked python -m scripts.qa_visual_compare qa/visual-baseline.json visual-reports/manifest.json --strict
+```
+
+The security audit in `.github/workflows/audit.yml` runs on pull requests that
+change workflow, CI toolchain or dependency files. It audits locked
+dependencies, GitHub Actions workflows and the CI container image. No manually
+dispatched extended-browser workflow is currently defined.
 
 ## Change workflow
 
