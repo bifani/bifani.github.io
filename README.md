@@ -46,7 +46,7 @@ release if it is not already available.
 | `make generate` | Render public LaTeX and Hugo sources |
 | `make test` | Automated schema/generation tests |
 | `make cv-public` | `cv/build/public/Simone_Bifani_CV.pdf` |
-| `make cv-private` | Local-only private CV (see [cv/README.md](cv/README.md)) |
+| `make cv-private` | Local-only private CV at `cv/build/private/Simone_Bifani_CV_private.pdf` |
 | `make website` | Production site in `hugo/public/` |
 | `make preview-build` | Static preview in `preview/`, serve with `python -m http.server 8000 --directory preview` |
 | `make preview` | Hugo development server, including public CV |
@@ -57,6 +57,36 @@ The generator owns the specified root professional Markdown pages, the
 generated LaTeX entry points. It refuses to overwrite an unmarked existing file
 and only removes stale outputs carrying its generated marker. Other hand-authored
 sections and the theme submodule are not managed by the generator.
+
+## CV workflow
+
+The approved layout is in `templates/latex/Resume.tex.j2`; professional facts
+come from `profile/*.yaml`. The generator creates
+`cv/build/generated/Resume.tex`; do not edit generated TeX or PDFs directly.
+
+Run `make cv-public` to create
+`cv/build/public/Simone_Bifani_CV.pdf`. This public version omits phone and
+email. It is the only CV PDF staged into Hugo and published by CI.
+
+For a private local copy, create the ignored contact file from the example:
+
+```sh
+cp cv/personal.example.tex cv/personal.local.tex
+# Edit the two contact macros with your details.
+make cv-private
+```
+
+The private PDF is written to
+`cv/build/private/Simone_Bifani_CV_private.pdf`. Public builds never load
+`cv/personal.local.tex`, even when it exists. Never commit that file or the
+private PDF, or put private values in canonical YAML, GitHub Secrets, issues,
+pull requests or logs. Escape TeX-special characters in local contact values.
+CI checks both build modes with synthetic contacts only.
+
+To inspect reachable history for private filenames and selected credential
+signatures, run `uv run --locked python -m scripts.qa_privacy --history` in a
+full clone. This heuristic check does not cover deleted remote refs, external
+caches, forks or previously downloaded copies.
 
 ## Privacy and publication
 

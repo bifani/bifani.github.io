@@ -5,7 +5,10 @@ on:
     branches: [main]
     paths-ignore:
       - 'docs/**'
+      - 'plans/**'
+      - 'qa/**'
       - 'README.md'
+      - '.github/workflows/actions.yml'
       - '.github/copilot-instructions.md'
   workflow_dispatch:
 

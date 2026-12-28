@@ -21,5 +21,6 @@
   Never push routine changes directly to master. Verify deployment and branch
   cleanup after merge. Keep the public CV as a separate PR artifact; never
   upload the private CV.
-- Use focused atomic commits. Keep implementation plans under `docs/plans/`
-  updated with actual decisions, status and test outcomes.
+- Use focused atomic commits. Keep current implementation plans under `plans/`
+  and QA evidence under `qa/`. Label archived plans and date status snapshots;
+  update actionable status only after verifying the current main branch.

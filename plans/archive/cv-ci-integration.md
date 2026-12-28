@@ -1,3 +1,5 @@
+> **Archived plan:** This is the original CV and website integration plan, retained for historical context. Its phases, pending decisions and acceptance checklist describe the migration at that time; they are not a current backlog. For the later CI status snapshot, see [quality-engineering.md](../quality-engineering.md).
+
 # CV and website integration — implementation plan
 
 ## Scope and baseline
@@ -117,7 +119,7 @@ Confirm public email policy; default to omission. Inspect actual v7 source and c
 ## QA and hardening (2026-12-05)
 
 - Initial CI run 47561046639 passed: 18 tests; public/private CVs three pages; preview and public PDF uploaded; deployment skipped.
-- Reviewed approved v7 skills and removed three extra standalone items; GitLab retained as explicitly confirmed. See docs/qa/skills-review.md.
+- Reviewed approved v7 skills and removed three extra standalone items; GitLab retained as explicitly confirmed. See qa/skills-review.md.
 - Added PDF content/annotation, metadata/privacy, internal-resource and responsive browser regression checks. New CI results pending verification.
 - Removed references to nonexistent PNG favicons by overriding the pinned theme head partial; retain existing ICO.
 - Updated official Actions to Node 24 compatible majors; deployment action unchanged. Added Ruff config, local pre-commit hooks, Dependabot and EditorConfig.
