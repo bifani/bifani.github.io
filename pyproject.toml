@@ -14,7 +14,7 @@ dev = [
   "pytest==9.0.3",
   "ruff==0.17.8",
   "playwright==1.66.1",
-  "prek==0.5.11",
+  "prek==0.6.2",
 ]
 
 [tool.uv]
