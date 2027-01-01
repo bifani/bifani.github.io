@@ -38,7 +38,7 @@ jobs:
           echo "image_id=$(docker image inspect profile-ci:local --format '{{.Id}}' | cut -d: -f2)" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/profile-uv" "$RUNNER_TEMP/profile-playwright"
       - name: Restore uv cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/profile-uv
           key: uv-${{ runner.os }}-${{ steps.toolchain.outputs.image_id }}-${{ hashFiles('uv.lock') }}
@@ -56,7 +56,7 @@ jobs:
         run: bash ci/run.sh make generate
       - name: Restore validated public PDF
         id: pdf-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: cv/build/public/Simone_Bifani_CV.pdf
           key: public-cv-v1-${{ steps.toolchain.outputs.image_id }}-${{ hashFiles('cv/build/generated/Resume.tex', 'Makefile', 'uv.lock') }}
@@ -106,7 +106,7 @@ jobs:
           retention-days: 14
       - name: Restore Chromium cache
         if: github.event_name == 'pull_request'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/profile-playwright
           key: chromium-${{ runner.os }}-${{ steps.toolchain.outputs.image_id }}-${{ hashFiles('uv.lock') }}
@@ -118,7 +118,7 @@ jobs:
         run: bash ci/run.sh make test-browser
       - name: Save validated public PDF
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && steps.pdf-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: cv/build/public/Simone_Bifani_CV.pdf
           key: ${{ steps.pdf-cache.outputs.cache-primary-key }}
